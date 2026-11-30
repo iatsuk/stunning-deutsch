@@ -240,10 +240,16 @@ function VerbGame({ items, seed, onFinish }: { items: VerbItem[]; seed: string; 
   );
 }
 
-/** Кроссворд: буква в клетке, переход к следующей клетке слова; проверка подсвечивает неверные слова. */
+/**
+ * Кроссворд: буква в клетке, переход к следующей клетке слова; проверка подсвечивает неверные слова.
+ * Как в записи по образцу, со второй проверки у неверного слова открывается ответ: слово, которое не
+ * вспоминается, иначе не даёт закончить раунд.
+ */
 function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }) {
   const [letters, setLetters] = useState<Record<string, string>>({});
   const [wrong, setWrong] = useState<string[]>([]);
+  const [checks, setChecks] = useState(0);
+  const [revealed, setRevealed] = useState<string[]>([]);
   const [down, setDown] = useState(false);
   const missed = useRef(new Set<string>());
   const inputs = useRef(new Map<string, HTMLInputElement | null>());
@@ -262,6 +268,8 @@ function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }
     const bad = grid.words.filter((w) => cellsOf(w).some((c) => (letters[c.key] ?? "") !== c.ch)).map((w) => w.unit);
     bad.forEach((u) => missed.current.add(u));
     setWrong(bad);
+    if (checks > 0) setRevealed([...new Set([...revealed, ...bad])]);
+    setChecks(checks + 1);
     if (!bad.length) onFinish([...missed.current]);
   }
   return (
@@ -304,10 +312,21 @@ function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }
         {grid.words.map((w) => (
           <li key={w.unit} data-tone={wrong.includes(w.unit) ? "bad" : undefined}>
             {w.n} {w.down ? "↓" : "→"} {w.clue} <small>({w.word.length})</small>
+            {revealed.includes(w.unit) && (
+              <>
+                {" "}— <b lang="de"><Gendered text={w.unit} /></b>
+              </>
+            )}
           </li>
         ))}
       </ol>
-      {wrong.length > 0 && <p className="moin-chat-reaction">Неверные слова подсвечены. Исправьте и проверьте снова.</p>}
+      {wrong.length > 0 && (
+        <p className="moin-chat-reaction">
+          {checks > 1
+            ? "Ответ открыт рядом с подсказкой. Впишите его и проверьте снова."
+            : "Неверные слова подсвечены. Исправьте и проверьте снова. Если слово не вспоминается, следующая проверка покажет ответ."}
+        </p>
+      )}
       <div className="moin-drill-actions">
         <button type="button" className="primary" onClick={check}>
           Проверить
