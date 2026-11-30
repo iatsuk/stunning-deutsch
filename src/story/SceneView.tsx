@@ -4,6 +4,7 @@ import { PlayButton } from "../markup";
 import { nearMisses } from "../trainer/logic";
 import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { AUTOMATIC, ChallengeView } from "./ChallengeView";
+import { documents, type Doc } from "./documents";
 import { Gendered, Note, textInput, UmlautKeys, type GameProps } from "./games";
 import { phrases } from "./data";
 import { initialAnswer, isCorrect, mistake, phraseIds, solution } from "./logic";
@@ -563,12 +564,20 @@ function DoneNode({
           + В блокнот: <b>{node.title}</b>. {node.text}
         </p>
       );
-    case "game":
-      return node.c.kind === "spot" ? (
-        <Spotted task={node.task} c={node.c} />
+    case "game": {
+      const docs = documents(node.c);
+      const done = <p className="moin-play-note">✓ {node.task}</p>;
+      return docs.length ? (
+        <div className="moin-play-doc">
+          {done}
+          {docs.map((doc, i) => (
+            <Paper key={i} doc={doc} />
+          ))}
+        </div>
       ) : (
-        <p className="moin-play-note">✓ {node.task}</p>
+        done
       );
+    }
     case "go":
     case "when":
     case "pic":
@@ -1026,27 +1035,19 @@ function Looked({ node }: { node: Extract<SceneNode, { t: "look" }> }) {
   );
 }
 
-/**
- * Документ пройденной игры «найдите в тексте» остаётся в переписке: следующие задания опираются на
- * него, как на осмотренные предметы. Найденное игроком отмечено.
- */
-function Spotted({ task, c }: { task: string; c: Extract<Challenge, { kind: "spot" }> }) {
+/** Документ пройденной игры в истории: только чтение, найденное и вставленное игроком отмечено. */
+function Paper({ doc }: { doc: Doc }) {
   return (
-    <div className="moin-play-doc">
-      <p className="moin-play-note">✓ {task}</p>
-      <div className="moin-source">
-        <div className="kicker">{c.title}</div>
-        {c.lines.map((tokens, line) => (
-          <p key={line} lang="de">
-            {tokens.map((token, i) => (
-              <Fragment key={i}>
-                {i > 0 && " "}
-                {c.answer.includes(`${line}:${i}`) ? <mark>{token}</mark> : token}
-              </Fragment>
-            ))}
-          </p>
-        ))}
-      </div>
+    <div className="moin-source">
+      {doc.title && <div className="kicker">{doc.title}</div>}
+      {doc.lines.map((l, i) => (
+        <p key={i}>
+          {l.who && <b>{l.who}: </b>}
+          <span lang="de">
+            {l.parts.map((p, j) => (p.mark ? <mark key={j}>{p.text}</mark> : <Fragment key={j}>{p.text}</Fragment>))}
+          </span>
+        </p>
+      ))}
     </div>
   );
 }
