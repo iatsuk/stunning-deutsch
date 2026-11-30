@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { playAll, say } from "../hooks";
 import { PlayButton } from "../markup";
 import { nearMisses } from "../trainer/logic";
@@ -564,7 +564,11 @@ function DoneNode({
         </p>
       );
     case "game":
-      return <p className="moin-play-note">✓ {node.task}</p>;
+      return node.c.kind === "spot" ? (
+        <Spotted task={node.task} c={node.c} />
+      ) : (
+        <p className="moin-play-note">✓ {node.task}</p>
+      );
     case "go":
     case "when":
     case "pic":
@@ -1018,6 +1022,31 @@ function Looked({ node }: { node: Extract<SceneNode, { t: "look" }> }) {
         ))}
       </div>
       {open !== undefined && <ItemNote item={node.items[open]} />}
+    </div>
+  );
+}
+
+/**
+ * Документ пройденной игры «найдите в тексте» остаётся в переписке: следующие задания опираются на
+ * него, как на осмотренные предметы. Найденное игроком отмечено.
+ */
+function Spotted({ task, c }: { task: string; c: Extract<Challenge, { kind: "spot" }> }) {
+  return (
+    <div className="moin-play-doc">
+      <p className="moin-play-note">✓ {task}</p>
+      <div className="moin-source">
+        <div className="kicker">{c.title}</div>
+        {c.lines.map((tokens, line) => (
+          <p key={line} lang="de">
+            {tokens.map((token, i) => (
+              <Fragment key={i}>
+                {i > 0 && " "}
+                {c.answer.includes(`${line}:${i}`) ? <mark>{token}</mark> : token}
+              </Fragment>
+            ))}
+          </p>
+        ))}
+      </div>
     </div>
   );
 }

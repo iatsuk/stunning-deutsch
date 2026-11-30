@@ -1877,6 +1877,20 @@
   margin-top: 0;
   padding-left: 14px;
 }
+/* Документ пройденной игры: найденное отмечено тем же цветом, что выбранное в игре. */
+.moin-play-doc {
+  display: grid;
+  gap: 8px;
+}
+.moin-play-doc .moin-source {
+  margin: 0;
+}
+.moin-play-doc mark {
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #f2c14e;
+  color: inherit;
+}
 .moin-look {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
