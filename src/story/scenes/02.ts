@@ -41,6 +41,7 @@ const countdown: SceneNode[] = [
   narr("А на обороте доски — рекорды клуба: {tausend} лодок за сто лет и {million} рыбных булочек Фрауке."),
   {
     t: "game",
+    rule: ["zahlen/zehner-1"],
     task: "Мокрые карточки сохнут на причале. Послушайте число и закройте его на карточке.",
     hint: HINT_HEAR,
     c: bingo(["dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "sechzig", "siebzig", "tausend"]),
