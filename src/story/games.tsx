@@ -792,15 +792,18 @@ export function UmlautKeys({
   apply,
 }: {
   field: RefObject<HTMLInputElement | null>;
-  apply: (input: HTMLInputElement, text: string) => void;
+  /** text — значение поля со вставленной буквой; letter — сама буква. */
+  apply: (input: HTMLInputElement, text: string, letter: string) => void;
 }) {
   function insert(letter: string) {
     const input = field.current;
     if (!input) return;
     const start = input.selectionStart ?? input.value.length;
     const end = input.selectionEnd ?? start;
-    apply(input, input.value.slice(0, start) + letter + input.value.slice(end));
+    apply(input, input.value.slice(0, start) + letter + input.value.slice(end), letter);
     requestAnimationFrame(() => {
+      // Клетка кроссворда после буквы сама переводит курсор в следующую: туда фокус не возвращаем.
+      if (document.activeElement instanceof HTMLInputElement && document.activeElement !== input) return;
       input.focus();
       input.setSelectionRange(start + 1, start + 1);
     });

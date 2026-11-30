@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { say } from "../hooks";
 import { PlayButton } from "../markup";
 import { storyAudio, wordInfo } from "./audio";
-import { Bingo, Docks, Gendered, Gull, Letters, Lock, Pairs, Write } from "./games";
+import { Bingo, Docks, Gendered, Gull, Letters, Lock, Pairs, UmlautKeys, Write } from "./games";
 import { GullWord, Tail, Twenty } from "./minigames";
 import { initialAnswer, isCorrect, wrongAnswers } from "./logic";
 import { unitText, type ClozeItem, type Crossword, type Game, type Mech, type MistakeItem, type PluralItem, type Review, type Sources, type VerbItem, type HeardItem } from "./review";
@@ -253,6 +253,7 @@ function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }
   const [down, setDown] = useState(false);
   const missed = useRef(new Set<string>());
   const inputs = useRef(new Map<string, HTMLInputElement | null>());
+  const field = useRef<HTMLInputElement | null>(null);
   const cellsOf = (w: Crossword["words"][number]) => [...w.word].map((ch, i) => ({ key: `${w.down ? w.x : w.x + i},${w.down ? w.y + i : w.y}`, ch }));
   const solution = new Map(grid.words.flatMap((w) => cellsOf(w).map((c) => [c.key, c.ch] as const)));
   const numbers = new Map(grid.words.map((w) => [`${w.x},${w.y}`, w.n]));
@@ -263,6 +264,11 @@ function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }
     if (!word) return;
     const next = word.down ? `${x},${y + 1}` : `${x + 1},${y}`;
     inputs.current.get(next)?.focus();
+  }
+  function put(key: string, ch: string) {
+    setLetters({ ...letters, [key]: ch });
+    setWrong([]);
+    if (ch) move(key);
   }
   function check() {
     const bad = grid.words.filter((w) => cellsOf(w).some((c) => (letters[c.key] ?? "") !== c.ch)).map((w) => w.unit);
@@ -291,23 +297,21 @@ function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }
                   autoCapitalize="characters"
                   autoComplete="off"
                   aria-label={`Клетка ${x + 1}, ${y + 1}`}
-                  onFocus={() => {
+                  data-cell={key}
+                  onFocus={(e) => {
+                    field.current = e.currentTarget;
                     const across = grid.words.some((w) => !w.down && cellsOf(w).some((c) => c.key === key));
                     const vertical = grid.words.some((w) => w.down && cellsOf(w).some((c) => c.key === key));
                     if (across !== vertical) setDown(vertical);
                   }}
-                  onChange={(e) => {
-                    const ch = e.target.value.slice(-1).toUpperCase();
-                    setLetters({ ...letters, [key]: ch });
-                    setWrong([]);
-                    if (ch) move(key);
-                  }}
+                  onChange={(e) => put(key, e.target.value.slice(-1).toUpperCase())}
                 />
               </label>
             );
           }),
         )}
       </div>
+      <UmlautKeys field={field} apply={(input, _, letter) => put(input.dataset.cell!, letter.toUpperCase())} />
       <ol className="moin-cross-clues">
         {grid.words.map((w) => (
           <li key={w.unit} data-tone={wrong.includes(w.unit) ? "bad" : undefined}>
