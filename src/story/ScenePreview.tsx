@@ -484,6 +484,7 @@ export function ScenePreview({ training = false }: { training?: boolean }) {
                 world={before}
                 known={words}
                 rules={rulesSeen}
+                place={`Глава ${ci + 1}, сцена ${save.at - first + 1}`}
                 game={{
                   value,
                   seed: beat.id,

@@ -60,10 +60,13 @@ export function SceneView({
   world = {},
   known = [],
   rules = [],
+  place,
 }: GameProps & {
   c: Play;
   rich: Rich;
   world?: World;
+  /** Где сцена в курсе — «Глава 2, сцена 1»: начало адреса момента. */
+  place?: string;
   /** Слова, которые игрок уже видел в прошлых сценах главы: в рассказе они без перевода. */
   known?: string[];
   /** Правила, которые прошлые сцены главы уже показали: у задания они свёрнуты. */
@@ -77,6 +80,9 @@ export function SceneView({
   // Прошлое действие, которое игрок открыл ячейкой; без него виден текущий момент.
   const [view, setView] = useState<number>();
   const [notesOpen, setNotesOpen] = useState(false);
+  // Какой адрес момента уже в буфере обмена: у другого момента кнопка снова «Скопировать».
+  const [copied, setCopied] = useState<string>();
+  const addressText = useRef<HTMLSpanElement>(null);
   // Действие, на котором игрок ошибся: его знакомые правила раскрываются под заданием.
   const [missAt, setMissAt] = useState<string>();
   const here = spot(c.nodes, entries, open, state);
@@ -245,6 +251,10 @@ export function SceneView({
   );
   const currentBranch =
     here.at === "node" && here.branch ? branchOf(c.nodes, here.key) : undefined;
+  // Адрес момента одной строкой: открытый прошлый момент или текущее действие, в конце сцены —
+  // последнее. По нему игрок сообщает, о каком месте курса речь, одним копированием.
+  const momentNumber = view === undefined ? Math.min(played.length + 1, cells.length) : view + 1;
+  const address = [place, `момент действия ${momentNumber}`].filter(Boolean).join(", ");
 
   return (
     <div className="moin-play">
@@ -347,18 +357,35 @@ export function SceneView({
           )}
         </aside>
       )}
-      {view !== undefined && (
-        <p className="moin-play-past">
-          Момент действия {view + 1} из {played.length}.{" "}
-          <button
-            type="button"
-            className="link-button"
-            onClick={() => setView(undefined)}
-          >
-            Вернуться к текущему ▸
-          </button>
-        </p>
-      )}
+      <p className="moin-play-past">
+        <span ref={addressText}>{address}</span> из {cells.length}.{" "}
+        <button
+          type="button"
+          className="link-button"
+          onClick={() => {
+            // Браузер может не дать доступа к буферу: тогда адрес выделяется, и его копирует ⌘C / Ctrl+C.
+            const select = () => {
+              if (addressText.current) window.getSelection()?.selectAllChildren(addressText.current);
+            };
+            if (!navigator.clipboard) return select();
+            navigator.clipboard.writeText(address).then(() => setCopied(address), select);
+          }}
+        >
+          {copied === address ? "Скопировано ✓" : "Скопировать"}
+        </button>
+        {view !== undefined && (
+          <>
+            {" "}
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => setView(undefined)}
+            >
+              Вернуться к текущему ▸
+            </button>
+          </>
+        )}
+      </p>
       {moment && !shown.some((i) => i.pics.includes(moment)) && (
         <Pic node={moment} />
       )}
