@@ -2059,18 +2059,16 @@ function GullWordRound({
 
   return (
     <div className="moin-letters">
-      <div className="moin-gullword-track" aria-label={`Ошибок: ${wrong} из ${MAX_WRONG}`}>
-        <span
-          className="moin-gullword-bird"
-          style={{ left: `${(Math.min(wrong, MAX_WRONG) / MAX_WRONG) * 82}%` }}
-          aria-hidden="true"
-        >
+      {/* Счётчик стоит под дорожкой: без него чайку принимают за отдельную игру, а не за шкалу промахов. */}
+      <div className="moin-gullword-track" aria-hidden="true">
+        <span className="moin-gullword-bird" style={{ left: `calc((100% - 64px) * ${Math.min(wrong, MAX_WRONG) / MAX_WRONG})` }}>
           🐦
         </span>
-        <span className="moin-gullword-bun" aria-hidden="true">
-          🐟
-        </span>
+        <span className="moin-gullword-bun">🥪</span>
       </div>
+      <p className="moin-count">
+        Промахи: {wrong} из {MAX_WRONG}
+      </p>
       <p>
         {info?.ru} <PlayButton src={info?.audio} label="Послушать слово" />
       </p>
@@ -2119,9 +2117,6 @@ function GullWordRound({
               </div>
             ))}
           </div>
-          <p className="moin-count">
-            Промахи: {wrong} из {MAX_WRONG}
-          </p>
         </>
       )}
     </div>

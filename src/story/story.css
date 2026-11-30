@@ -2918,14 +2918,17 @@
 }
 .moin-gullword-track {
   position: relative;
-  height: 32px;
-  margin-bottom: 10px;
+  height: 40px;
   border-bottom: 2px dashed var(--line-strong);
+}
+.moin-gullword-track + .moin-count {
+  margin-top: 4px;
 }
 .moin-gullword-bird {
   position: absolute;
   bottom: 2px;
-  font-size: 22px;
+  font-size: 30px;
+  line-height: 1;
   scale: -1 1;
   transition: left 0.25s ease;
 }
@@ -2933,7 +2936,8 @@
   position: absolute;
   right: 0;
   bottom: 2px;
-  font-size: 20px;
+  font-size: 28px;
+  line-height: 1;
 }
 .moin-gullword-keys {
   display: grid;
