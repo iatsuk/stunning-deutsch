@@ -293,7 +293,6 @@ function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }
                     inputs.current.set(key, el);
                   }}
                   value={letters[key] ?? ""}
-                  maxLength={1}
                   autoCapitalize="characters"
                   autoComplete="off"
                   aria-label={`Клетка ${x + 1}, ${y + 1}`}
@@ -304,7 +303,17 @@ function CrosswordGame({ grid, onFinish }: { grid: Crossword; onFinish: Finish }
                     const vertical = grid.words.some((w) => w.down && cellsOf(w).some((c) => c.key === key));
                     if (across !== vertical) setDown(vertical);
                   }}
-                  onChange={(e) => put(key, e.target.value.slice(-1).toUpperCase())}
+                  onKeyDown={(e) => {
+                    // Клик ставит курсор и перед буквой: стирание не должно от этого зависеть.
+                    if (e.key !== "Backspace" || !letters[key]) return;
+                    e.preventDefault();
+                    put(key, "");
+                  }}
+                  onChange={(e) => {
+                    // Буква поверх буквы: в клетке на миг две буквы, и новая — та, что добавилась, где бы ни стоял курсор.
+                    const typed = e.target.value.replace(letters[key] ?? "", "") || e.target.value;
+                    put(key, typed.slice(-1).toUpperCase());
+                  }}
                 />
               </label>
             );
