@@ -123,6 +123,12 @@ export function DatenschutzPage() {
         löschen.
       </p>
       <p>
+        Auf Wunsch können Sie Ihren Lernfortschritt im Kurs A1 in einen anderen Browser übertragen. Die Website erzeugt
+        dafür einen Link, der den Fortschritt kodiert, aber nicht verschlüsselt, im Teil nach „#“ enthält. Dieser Teil
+        wird beim Öffnen weder an den Server noch an die Besuchsstatistik übertragen. Wohin Sie den Link weitergeben,
+        entscheiden Sie selbst; im Verlauf des Browsers kann er gespeichert bleiben.
+      </p>
+      <p>
         In der Lernspielübung „Vorlesen“ können Sie sich auf eigenen Wunsch selbst aufnehmen. Der Browser fragt dafür
         nach dem Zugriff auf das Mikrofon. Die Aufnahme bleibt nur im Arbeitsspeicher Ihres Browsers, wird nicht
         gespeichert und nicht übertragen und verschwindet beim Verlassen der Seite.

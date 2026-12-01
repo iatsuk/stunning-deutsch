@@ -1523,7 +1523,46 @@
   font-weight: 600;
 }
 .moin-preview-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
   margin: 18px 30px 24px;
+}
+/* Перенос прогресса: длинная ссылка живёт в поле, где её удобно выделить целиком. */
+.moin-transfer {
+  flex-basis: 100%;
+  display: grid;
+  gap: 8px;
+}
+.moin-transfer p {
+  margin: 0;
+}
+.moin-transfer textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: inherit;
+  font: 12px/1.4 ui-monospace, monospace;
+  word-break: break-all;
+  resize: vertical;
+}
+.moin-transfer-import {
+  margin: 0 0 20px;
+  padding: 18px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.moin-transfer-import h2 {
+  margin: 0;
+}
+.moin-transfer-import ul {
+  margin: 0;
+  padding-left: 18px;
 }
 .moin-preview-notebook {
   align-self: start;

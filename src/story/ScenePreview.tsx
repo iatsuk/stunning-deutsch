@@ -14,6 +14,8 @@ import { buildReview, dueUnits, MIN_DUE, reviewSources, SCENE_INTERVALS, sceneUn
 import { SceneReview, type ReviewReason } from "./ReviewView";
 import { playedGames, practiceGrade, returnMiss } from "./practice";
 import { PracticeView } from "./PracticeView";
+import type { Progress } from "./transfer";
+import { TransferImport, TransferLink } from "./TransferView";
 import { flatNodes, germanBefore, keyOf, nodeAt, sceneRules, shownWords, worldAfter } from "./scene";
 import { RuleCard } from "./RuleCard";
 import { caseNotes, dossier } from "./casebook";
@@ -124,6 +126,23 @@ function remembered(save: Save, day: number): Save {
   return cards === save.cards ? save : { ...save, cards };
 }
 
+/** Сохранение в хранилище: ответы — по отпечаткам узлов, место — по id сцены. false — записать не удалось. */
+function store(save: Save) {
+  try {
+    const drafts = Object.fromEntries(
+      Object.entries(save.drafts).map(([id, entries]) => {
+        const beat = scenes.find((b) => b.id === id);
+        return [id, beat ? toIds(beatNodes(beat), entries) : entries];
+      }),
+    );
+    localStorage.setItem(KEY, JSON.stringify({ ...save, v: 2, drafts, scene: scenes[save.at].id }));
+    return true;
+  } catch {
+    // Без хранилища игра работает до перезагрузки.
+    return false;
+  }
+}
+
 function load(): Save {
   const empty: Save = { at: 0, drafts: {}, passed: [], cards: {}, last: { step: 0, day: 0 }, chapters: [], recent: [] };
   try {
@@ -154,10 +173,24 @@ function load(): Save {
   return empty;
 }
 
-/** Страница курса A1; training — пришли со стола клуба на карте главной: открыть тренировку, если есть из чего её собрать. */
-export function ScenePreview({ training = false }: { training?: boolean }) {
+/**
+ * Страница курса A1; training — пришли со стола клуба на карте главной: открыть тренировку, если есть
+ * из чего её собрать; transfer — код из ссылки переноса прогресса.
+ */
+export function ScenePreview({ training = false, transfer }: { training?: boolean; transfer?: string }) {
   useTitle("Дело о пропавшем Moin · Курс A1 · Stunning Deutsch");
   const [save, setSave] = useState(load);
+  const [sharing, setSharing] = useState(false);
+  // Отказ от переноса — настоящий переход на адрес курса: тогда ту же ссылку можно открыть снова.
+  const leaveTransfer = () => location.replace("#/a1/moin");
+  // Прогресс из ссылки записывается в хранилище, и страница открывается заново: так ни повторение, ни
+  // сцена не держат состояние прежнего прогресса.
+  function acceptTransfer(progress: Progress) {
+    if (!store(remembered({ ...progress, recent: [] }, dayNumber()))) return false;
+    history.replaceState(null, "", "#/a1/moin");
+    location.reload();
+    return true;
+  }
   const canPractice = Object.keys(save.cards).length > 0 || playedGames(chapters, save.drafts).length > 0;
   const [practicing, setPracticing] = useState(training && canPractice);
   // Адрес тренировки нужен только для входа: дальше страница живёт по адресу курса, и перезагрузка не возвращает
@@ -187,17 +220,7 @@ export function ScenePreview({ training = false }: { training?: boolean }) {
   // его уже показали: среди новых слов реплик, при осмотре или в инвентаре.
   const known = new Set(scenes.slice(0, save.at).flatMap(beatPhrases));
   useEffect(() => {
-    try {
-      const drafts = Object.fromEntries(
-        Object.entries(save.drafts).map(([id, entries]) => {
-          const beat = scenes.find((b) => b.id === id);
-          return [id, beat ? toIds(beatNodes(beat), entries) : entries];
-        }),
-      );
-      localStorage.setItem(KEY, JSON.stringify({ ...save, v: 2, drafts, scene: scenes[save.at].id }));
-    } catch {
-      // Без хранилища игра работает до перезагрузки.
-    }
+    store(save);
   }, [save]);
   useEffect(() => () => stopAudio(), []);
 
@@ -351,6 +374,7 @@ export function ScenePreview({ training = false }: { training?: boolean }) {
             <h1>Дело о пропавшем Moin</h1>
           </div>
         </header>
+        {transfer && <TransferImport code={transfer} here={save} onAccept={acceptTransfer} onCancel={leaveTransfer} />}
         {/* У главы номер, тема урока и название — видно, какой урок нужен для главы. Пройденная
             глава получает ✓ рядом с номером, а не вместо него: номера нужны и после прохождения. */}
         <nav className="moin-chapters" aria-label="Главы">
@@ -550,6 +574,10 @@ export function ScenePreview({ training = false }: { training?: boolean }) {
               >
                 Начать главу заново
               </button>
+              <button type="button" className="link-button" aria-expanded={sharing} onClick={() => setSharing(!sharing)}>
+                Перенести прогресс в другой браузер
+              </button>
+              {sharing && <TransferLink progress={save} now={{ step: count, day: today }} />}
             </div>
           </section>
           <aside className="moin-preview-notebook">
