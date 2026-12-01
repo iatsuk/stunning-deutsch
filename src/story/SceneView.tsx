@@ -4,6 +4,7 @@ import { PlayButton } from "../markup";
 import { nearMisses } from "../trainer/logic";
 import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { AUTOMATIC, ChallengeView } from "./ChallengeView";
+import { clueTitle } from "./casebook";
 import { documents, type Doc } from "./documents";
 import { Gendered, Note, textInput, UmlautKeys, type GameProps } from "./games";
 import { phrases } from "./data";
@@ -487,7 +488,7 @@ function DoneNode({
     case "clue":
       return (
         <p className="moin-play-gain">
-          + В блокнот: <b>{node.title}</b>. {node.text}
+          + В блокнот: <b>{clueTitle(node.title)}</b> {node.text}
         </p>
       );
     case "game": {

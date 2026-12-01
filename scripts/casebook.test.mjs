@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { caseNotes, dossier, HEROES } from "../src/story/casebook.ts";
+import { caseNotes, clueTitle, dossier, HEROES } from "../src/story/casebook.ts";
 import { flatNodes, nodeAt, sceneKeys } from "../src/story/scene.ts";
 import { sceneChapters } from "../src/story/scenes/index.ts";
 
@@ -38,4 +38,10 @@ test("a fact and a clue open only once the player has passed them, grouped by ch
   const beat = sceneChapters[chapter].beats.find((b) => b.challenge.kind === "play" && flatNodes(b.challenge.nodes).some((n) => n.t === "clue"));
   const key = sceneKeys(beat.challenge.nodes).find((k) => nodeAt(beat.challenge.nodes, k)?.t === "clue");
   assert.deepEqual(caseNotes(sceneChapters, { [beat.id]: [key] }), [{ chapter: chapter + 1, notes: [nodeAt(beat.challenge.nodes, key)] }]);
+});
+
+test("a clue title gets a period unless it already ends with one or a question mark", () => {
+  assert.equal(clueTitle("Die Serviette"), "Die Serviette.");
+  assert.equal(clueTitle("Wer trinkt Tee?"), "Wer trinkt Tee?");
+  assert.equal(clueTitle("Kaffee? Ja."), "Kaffee? Ja.");
 });

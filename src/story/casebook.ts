@@ -4,6 +4,9 @@ import { keyOf, nodeAt } from "./scene.ts";
 import type { Episode, SceneNode } from "./types.ts";
 
 type Say = Extract<SceneNode, { t: "say" }>;
+
+/** Заголовок улики перед её текстом: точка после него, если заголовок сам не кончается точкой или вопросом. */
+export const clueTitle = (title: string) => (/[.?!…]$/.test(title) ? title : `${title}.`);
 export type Note = Extract<SceneNode, { t: "clue" } | { t: "item" }>;
 export type Fact = { de: string; ru: string; voice: string };
 

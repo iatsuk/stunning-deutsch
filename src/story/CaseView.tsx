@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PlayButton } from "../markup";
 import { storyAudio, wordInfo } from "./audio";
-import type { Fact, Note } from "./casebook";
+import { clueTitle, type Fact, type Note } from "./casebook";
 import { REPORTER, type Headline } from "./newspaper";
 import { postcardFile, savePostcard } from "./postcardImage";
 import { POSTCARDS, postcardPictures, type Postcard } from "./postcards";
@@ -15,7 +15,7 @@ export function NoteList({ notes }: { notes: Note[] }) {
         <li key={i}>
           {n.t === "clue" ? (
             <>
-              <b>{n.title}.</b> {n.text}
+              <b>{clueTitle(n.title)}</b> {n.text}
             </>
           ) : (
             <>
