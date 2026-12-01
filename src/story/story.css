@@ -77,9 +77,11 @@ html:has(.moin-page) {
 }
 /* Светлая тема курса — бумажный блокнот. Страница курса ставит выбранную тему на свой <main>
    (src/story/theme.ts), поэтому остальной сайт остаётся тёмным, а окна <dialog> берут тему сами.
-   Карточка правила — светлый лист и в тёмной теме, поэтому общие цвета светлой темы действуют и внутри неё. */
+   Карточка правила и документы сцен — светлые листы и в тёмной теме, поэтому общие цвета светлой темы
+   действуют и внутри них. */
 html:has(.moin-page[data-theme="light"]),
-html:has(.moin-page) .moin-rule {
+html:has(.moin-page) .moin-rule,
+html:has(.moin-page) .moin-source {
   color-scheme: light;
   --bg: #e9e3d8;
   --panel: #fbf8f1;
@@ -3300,4 +3302,8 @@ html:has(.moin-page) .moin-clip {
   stroke: var(--clip-shadow);
   stroke-width: 3;
   filter: blur(0.75px);
+}
+/* Подписи разделов в курсе приглушённые: золото — только у того, на что можно нажать, и у текущего. */
+.moin-page .kicker {
+  color: var(--muted);
 }
