@@ -853,7 +853,7 @@ const ninety: SceneNode[] = [
   {
     t: "game",
     rule: ["kennenlernen/wortstellung-3"],
-    task: "Соберите вопрос Opa.",
+    task: "Соберите вопрос Opa: «Наша табличка ещё на месте?» Слова: noch — «ещё», da — «там, на месте».",
     hint: "Глагол в вопросе «да или нет» — на первом месте.",
     c: order(["Ist", "unser", "Schild", "noch", "da?"], ["Schild", "da?", "unser", "Ist", "noch"]),
   },
@@ -872,7 +872,7 @@ const ninety: SceneNode[] = [
   {
     t: "clue",
     title: "Открытка из Киля",
-    text: "Opa Hansen сегодня девяносто. Весь клуб подписал ему открытку со словом MOIN — с ней ходил Йенсен. Opa спрашивает: «Ist unser Schild noch da?» Завтра Грета будет в кафе.",
+    text: "Opa Hansen сегодня девяносто. Весь клуб подписал ему открытку со словом MOIN — с ней ходил Йенсен. Opa спрашивает: «Ist unser Schild noch da?» — «Наша табличка ещё на месте?» Завтра Грета будет в кафе.",
   },
 ];
 
