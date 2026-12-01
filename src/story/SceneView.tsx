@@ -28,6 +28,7 @@ import {
 } from "./scene";
 import type { Answer, Challenge, Pick, SceneNode } from "./types";
 import { mnemonic } from "./mnemonics";
+import { tapeOf } from "./tape";
 import { RuleCard } from "./RuleCard";
 import { sound } from "./sfx";
 import { face } from "./faces";
@@ -514,8 +515,9 @@ function DoneNode({
 
 /** Иллюстрация сцены; файлы — public/story-img. */
 function Pic({ node }: { node: Extract<SceneNode, { t: "pic" }> }) {
+  const { angle, shift } = tapeOf(node.src);
   return (
-    <figure className="moin-play-pic">
+    <figure className="moin-play-pic" style={{ "--tape-angle": `${angle}deg`, "--tape-shift": `${shift}px` } as CSSProperties}>
       <img
         src={`${import.meta.env.BASE_URL}story-img/${node.src}`}
         alt={node.alt}
@@ -523,6 +525,7 @@ function Pic({ node }: { node: Extract<SceneNode, { t: "pic" }> }) {
         width={1280}
         height={720}
       />
+      <span className="moin-tape" aria-hidden="true" />
     </figure>
   );
 }
@@ -534,36 +537,41 @@ function SayLine({ node }: { node: Extract<SceneNode, { t: "say" }> }) {
   return (
     <Said who={node.who} de={node.de}>
     <div className="moin-bubble moin-play-say">
-      <small>{node.who}</small>
-      <p lang="de">
-        {node.de} <PlayButton src={storyAudio(node.de, node.voice)} />
-      </p>
-      {open ? (
-        <small>{node.ru}</small>
-      ) : (
-        <button
-          type="button"
-          className="link-button"
-          onClick={() => setOpen(true)}
-        >
-          Перевод
-        </button>
-      )}
-      {node.learn && (
-        <div className="moin-chips" aria-label="Новые слова">
-          {node.learn.map((w) => (
-            <button
-              type="button"
-              key={w}
-              lang="de"
-              aria-expanded={word === w}
-              onClick={() => setWord(word === w ? undefined : w)}
-            >
-              <Gendered text={w} />
-            </button>
-          ))}
+      <div className="moin-say-main">
+        <div>
+          <small>{node.who}</small>
+          <p lang="de">{node.de}</p>
         </div>
-      )}
+        <PlayButton src={storyAudio(node.de, node.voice)} size="md" />
+      </div>
+      <div className="moin-say-actions">
+        {open ? (
+          <small>{node.ru}</small>
+        ) : (
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => setOpen(true)}
+          >
+            Перевод
+          </button>
+        )}
+        {node.learn && (
+          <div className="moin-chips" aria-label="Новые слова">
+            {node.learn.map((w) => (
+              <button
+                type="button"
+                key={w}
+                lang="de"
+                aria-expanded={word === w}
+                onClick={() => setWord(word === w ? undefined : w)}
+              >
+                <Gendered text={w} />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
       {word && (
         <small className="moin-chip-info">
           <span lang="de">{word}</span> — {wordInfo(word)?.ru ?? "—"}{" "}

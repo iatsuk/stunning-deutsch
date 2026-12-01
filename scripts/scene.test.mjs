@@ -6,6 +6,7 @@ import { compoundOf, craftKey, craftMiss, decipher, gridSolutions, initialAnswer
 import { reviewSources } from "../src/story/review.ts";
 import { anweisung, answerSlots, arrange, flatNodes, flow, keyOf, lookOrder, nodeAt, outcomeOf, requiredKeys, sceneKeys, shownWords, spot, typedRight, worldAfter } from "../src/story/scene.ts";
 import { RACE_STAKES } from "../src/story/build.ts";
+import { tapeOf } from "../src/story/tape.ts";
 import { MNEMONICS } from "../src/story/mnemonics.ts";
 import { applyEffects, holds, TRACKS } from "../src/story/world.ts";
 import { sceneChapter1 } from "../src/story/scenes/01.ts";
@@ -1005,4 +1006,17 @@ test("tail cuts and retell/proofread options do not give away the answer by posi
   }
   assert.equal(new Set(retellIdx).size, 3, `retell индексы: ${retellIdx}`);
   assert.equal(new Set(proofIdx).size, 3, `proofread индексы: ${proofIdx}`);
+});
+
+test("each scene picture gets its own small tape angle, the same on every visit", () => {
+  const pics = [...new Set(sceneChapters.flatMap((c) => c.beats.flatMap((b) => (b.challenge.kind === "play" ? flatNodes(b.challenge.nodes) : []))).filter((n) => n.t === "pic").map((n) => n.src))];
+  assert.ok(pics.length > 50, `картинок: ${pics.length}`);
+  const tapes = pics.map(tapeOf);
+  for (const [i, { angle, shift }] of tapes.entries()) {
+    assert.ok(Math.abs(angle) <= 4 && Math.abs(shift) <= 18, `${pics[i]}: ${angle}° ${shift}px`);
+    assert.deepEqual(tapeOf(pics[i]), { angle, shift });
+  }
+  // Углы разные: у всех картинок одинаковый скотч выглядел бы штампом.
+  assert.ok(new Set(tapes.map((t) => t.angle)).size > pics.length / 3);
+  assert.ok(tapes.some((t) => t.angle < 0) && tapes.some((t) => t.angle > 0));
 });

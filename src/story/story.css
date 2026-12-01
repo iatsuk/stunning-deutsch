@@ -18,6 +18,14 @@ html:has(.moin-page) {
   --dot: rgb(236 232 224 / 9%);
   --control: #272b32;
   --sheet-shadow: 0 12px 28px -8px rgb(0 0 0 / 70%);
+  --photo-mat: #39383a;
+  --photo-edge: #515053;
+  --photo-shadow: 0 2px 4px rgb(0 0 0 / 36%), 0 8px 17px -5px rgb(0 0 0 / 58%);
+  --tape: rgb(212 208 198 / 52%);
+  --speech: #262a31;
+  --fine-line: #39404a;
+  --reply: #2b3441;
+  --reply-edge: #404d5e;
   --nb-1: #13151a;
   --nb-2: #22262d;
   --nb-3: #50535a;
@@ -91,6 +99,14 @@ html:has(.moin-page[data-theme="light"]) {
   --dot: rgb(68 58 45 / 8%);
   --control: #fffdf8;
   --sheet-shadow: 0 1px 2px rgb(43 38 32 / 8%), 0 12px 26px -8px rgb(43 38 32 / 22%);
+  --photo-mat: #fffcf6;
+  --photo-edge: #d7cfc2;
+  --photo-shadow: 0 2px 3px rgb(52 42 32 / 12%), 0 8px 18px -5px rgb(63 50 35 / 24%);
+  --tape: rgb(226 218 200 / 80%);
+  --speech: #fffdf8;
+  --fine-line: #e2dacf;
+  --reply: #e9edf0;
+  --reply-edge: #d2dbe1;
   --nb-1: #8c8172;
   --nb-2: #b2a898;
   --nb-3: #fffdf7;
@@ -197,6 +213,7 @@ html:has(.moin-page[data-theme="light"]) {
   cursor: pointer;
 }
 .moin-word.is-new {
+  border-bottom-color: var(--accent-line);
   color: var(--accent);
 }
 .moin-word:hover {
@@ -550,11 +567,12 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-bubble .link-button {
   font-size: 12px;
 }
+/* Ответ игрока — холодный серый: золото остаётся у того, на что можно нажать. */
 .moin-bubble.is-you {
   justify-self: end;
-  border-color: var(--accent-line);
+  border-color: var(--reply-edge);
   border-radius: 12px 12px 3px 12px;
-  background: var(--accent-soft);
+  background: var(--reply);
   font-family: var(--serif);
   font-size: 18px;
 }
@@ -1891,8 +1909,43 @@ html:has(.moin-drawer[open]) {
   font-size: 16px;
   line-height: 1.7;
 }
+/* Реплика героя: строка и кнопка прослушивания, под чертой — перевод и новые слова. */
 .moin-play-say {
   max-width: 92%;
+  padding: 9px 11px 5px;
+  background: var(--speech);
+}
+.moin-say-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fine-line);
+}
+.moin-say-main small {
+  font-weight: 600;
+}
+.moin-say-main p {
+  margin: 2px 0 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.moin-say-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 13px;
+  min-height: 40px;
+  padding-top: 2px;
+}
+.moin-say-actions .link-button {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.moin-say-actions .moin-chips {
+  margin-top: 0;
 }
 /* Реплика с портретом героя: лицо слева у нижнего края пузыря, как в переписке. */
 .moin-said {
@@ -2098,15 +2151,43 @@ html:has(.moin-drawer[open]) {
     padding: 10px;
   }
 }
+/* Картинка сцены — отпечаток, приклеенный к странице одной полоской скотча. Наклон и сдвиг скотча
+   у каждой картинки свои (src/story/tape.ts). */
 .moin-play-pic {
-  margin: 4px 0;
+  position: relative;
+  margin: 12px 2px 6px;
+  padding: 5px 5px 11px;
+  border: 1px solid var(--photo-edge);
+  border-radius: 2px;
+  background: var(--photo-mat);
+  box-shadow: var(--photo-shadow);
+  transform: rotate(-0.8deg);
 }
 .moin-play-pic img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 6px;
-  border: 1px solid var(--line);
+}
+.moin-tape {
+  position: absolute;
+  top: -10px;
+  left: calc(50% + var(--tape-shift));
+  width: 83px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-angle));
+  filter: drop-shadow(0 1px 1px rgb(36 30 25 / 24%));
+  pointer-events: none;
+}
+/* Рваные края и блеск ленты: край вырезан clip-path, поэтому тень даёт обёртка. */
+.moin-tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(1% 0, 98% 0, 97% 13%, 100% 29%, 98% 45%, 100% 62%, 97% 76%, 99% 100%, 1% 100%, 2% 83%, 0 68%, 2% 52%, 0 35%, 3% 18%);
+  background:
+    linear-gradient(178deg, rgb(255 255 255 / 54%), transparent 15% 76%, rgb(91 85 77 / 12%)),
+    repeating-linear-gradient(91deg, rgb(255 255 255 / 17%) 0 0.45px, transparent 1px 3.8px),
+    var(--tape);
 }
 /* Ячейки действий сцены — на всю ширину под шапкой: каждое действие заполняет свою,
    пройденная ячейка открывает свой момент, как шаги основной игры. */
