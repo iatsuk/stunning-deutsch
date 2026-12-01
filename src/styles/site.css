@@ -37,7 +37,8 @@
   width: 14px;
   height: 3px;
   border-radius: 2px;
-  background: var(--die);
+  /* Знак сайта — флаг: чёрная, красная и золотая полосы. */
+  background: var(--bad);
   box-shadow: 0 -5px 0 var(--faint), 0 5px 0 var(--accent);
 }
 

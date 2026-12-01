@@ -78,7 +78,6 @@ export function Note({ tone, children }: { tone?: Tone; children: ReactNode }) {
 }
 
 const ARTICLE = /^(der|die|das) /;
-/** Род существительного цветом, как в уроках: der синий, die красный, das зелёный. */
 /** Страны без артикля — среднего рода: (das) Deutschland. */
 const NEUTER = [
   "Deutschland",
@@ -93,6 +92,7 @@ const genderOf = (word: string) =>
     : NEUTER.includes(word)
       ? "das"
       : ARTICLE.exec(word)?.[1];
+/** Слово цветом своего рода; цвета задаёт тема. */
 export function Gendered({ text }: { text: string }) {
   const gender = genderOf(text);
   return gender ? (

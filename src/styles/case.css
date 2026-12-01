@@ -232,14 +232,14 @@
   display: inline-block;
   margin-bottom: 16px;
   padding: 6px 14px;
-  border: 3px solid var(--die);
+  border: 3px solid var(--bad);
   border-radius: 6px;
   font-family: var(--mono);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--die);
+  color: var(--bad);
   transform: rotate(-3deg);
   animation: stamp-in 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
@@ -327,13 +327,13 @@
 }
 
 .spy-line[data-state="spy"] {
-  border-color: var(--die);
+  border-color: var(--bad);
   background: rgb(255 123 134 / 0.1);
 }
 
 .spy-line[data-state="spy"] .spy-name::after {
   content: " · ошибка";
-  color: var(--die);
+  color: var(--bad);
 }
 
 .spy-line[data-state="innocent"] {
@@ -379,7 +379,7 @@
 }
 
 .spy-compare dd:first-of-type .de {
-  color: var(--die);
+  color: var(--bad);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
