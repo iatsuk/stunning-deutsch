@@ -189,7 +189,7 @@ export function Lift({ c, value, disabled, change, win, miss }: Game<"lift">) {
       </ul>
       <div className="moin-lift" role="group" aria-label="Кнопки лифта">
         {floors.map((floor) => (
-          <button type="button" key={floor} onClick={() => press(floor)}>
+          <button type="button" className="moin-key" key={floor} onClick={() => press(floor)}>
             {floorLabel(floor)}
           </button>
         ))}
@@ -214,7 +214,7 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
       </ul>
       <div className="moin-grid">
         {c.people.map((person) => (
-          <div key={person} className="moin-grid-row">
+          <div key={person} className="moin-grid-row moin-box">
             <b lang="de">{person}</b>
             {c.cols.map((col) => (
               <div key={col.id} role="group" aria-label={`${person}: ${col.label}`}>
@@ -223,6 +223,7 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
                   <button
                     type="button"
                     key={v}
+                    className="moin-slip"
                     lang="de"
                     disabled={disabled}
                     aria-pressed={record[gridKey(person, col.id)] === v}
@@ -326,6 +327,7 @@ export function Planner({ c, value, disabled, checked, change }: Game<"planner">
                   <td key={cell}>
                     <button
                       type="button"
+                      className="moin-key"
                       disabled={disabled}
                       data-mark={mark || undefined}
                       data-wrong={(checked && mark === "star" && plannerWho(c, cell).length > 0) || undefined}
@@ -371,6 +373,7 @@ export function Ads({ c, value, disabled, change }: Game<"ads">) {
               <button
                 type="button"
                 key={id}
+                className="moin-slip"
                 disabled={disabled}
                 aria-pressed={record[p.id] === id}
                 onClick={() => change({ ...record, [p.id]: id })}
@@ -405,6 +408,7 @@ export function Cipher({ c, value, disabled, change }: Game<"cipher">) {
       <label className="moin-cipher-input">
         Расшифровка
         <input
+          className="moin-field"
           type="text"
           lang="de"
           autoComplete="off"
@@ -439,7 +443,7 @@ export function Tree({ c, value, seed, disabled, checked, change }: Game<"tree">
   const slot = (s: TreeSlot) => {
     if (s.given)
       return (
-        <span className="moin-tree-slot" data-given="">
+        <span className="moin-tree-slot moin-zone" data-given="">
           {s.icon && <span aria-hidden="true">{s.icon}</span>}
           <b lang="de">{s.given}</b>
         </span>
@@ -448,7 +452,7 @@ export function Tree({ c, value, seed, disabled, checked, change }: Game<"tree">
     return (
       <button
         type="button"
-        className="moin-tree-slot"
+        className="moin-tree-slot moin-zone"
         disabled={disabled}
         data-wrong={(checked && name !== undefined && name !== c.answer[s.id]) || undefined}
         aria-label={name ? `Клетка: ${name}` : "Пустая клетка"}
@@ -583,7 +587,7 @@ export function Portrait({ c, value, disabled, checked, change }: Game<"portrait
           {c.parts.map((part) => (
             <div
               key={part.id}
-              className="moin-grid-row"
+              className="moin-grid-row moin-box"
               role="group"
               aria-label={part.label}
               data-wrong={(checked && look[part.id] !== undefined && look[part.id] !== c.answer[part.id]) || undefined}
@@ -594,6 +598,7 @@ export function Portrait({ c, value, disabled, checked, change }: Game<"portrait
                   <button
                     type="button"
                     key={o}
+                    className="moin-slip"
                     lang="de"
                     disabled={disabled}
                     aria-pressed={look[part.id] === o}
@@ -738,6 +743,7 @@ export function Twenty({ c, value, seed, disabled, change, win, miss }: Game<"tw
           <button
             type="button"
             key={card.id}
+            className="moin-slip"
             lang="de"
             aria-pressed={crossed.includes(card.id)}
             disabled={crossed.includes(card.id)}
@@ -751,7 +757,7 @@ export function Twenty({ c, value, seed, disabled, change, win, miss }: Game<"tw
       <ul className="moin-twenty-questions">
         {questions.map(({ q, i }) => (
           <li key={q.de}>
-            <button type="button" lang="de" onClick={() => ask(i)}>
+            <button type="button" className="moin-slip" lang="de" onClick={() => ask(i)}>
               {q.de}
             </button>
             {asked.includes(i) ? (
@@ -804,7 +810,7 @@ export function Weather({ c, value, disabled, change, win, miss }: Game<"weather
   return (
     <>
       <div className="moin-program-run moin-weather-play">
-        <button type="button" onClick={() => playAll(lines)}>
+        <button type="button" className="moin-key" onClick={() => playAll(lines)}>
           ▶ Слушать прогноз
         </button>
         {lines.map((src, i) => (
@@ -819,6 +825,7 @@ export function Weather({ c, value, disabled, change, win, miss }: Game<"weather
               <button
                 type="button"
                 key={sky.id}
+                className="moin-slip"
                 aria-pressed={record[day] === sky.id}
                 aria-label={sky.ru}
                 title={sky.ru}
@@ -834,7 +841,7 @@ export function Weather({ c, value, disabled, change, win, miss }: Game<"weather
         </div>
       ))}
       <div className="moin-program-run">
-        <button type="button" onClick={check}>
+        <button type="button" className="moin-key" onClick={check}>
           Проверить
         </button>
       </div>
@@ -918,7 +925,7 @@ export function Algo({ c, value, disabled, change }: Game<"algo">) {
         ))}
       </div>
       <div className="moin-program-run">
-        <button type="button" disabled={disabled || !program.length} onClick={run}>
+        <button type="button" className="moin-key" disabled={disabled || !program.length} onClick={run}>
           ▶ Пуск
         </button>
         <button type="button" className="link-button" disabled={disabled || !program.length} onClick={() => edit([])}>
@@ -982,7 +989,7 @@ function SpringRoundView({
   }
   return (
     <>
-      <div className="moin-spring-base">
+      <div className="moin-spring-base moin-box">
         <small>Было:</small> <span lang="de">{round.base.join(" ")}</span>{" "}
         <b lang="de" className="moin-spring-trigger">
           + {round.trigger}
@@ -1005,10 +1012,10 @@ function SpringRoundView({
       <div className="moin-spring-tools">
         {picked !== null && (
           <>
-            <button type="button" disabled={picked === 0} onClick={() => shift(-1)} aria-label="Сдвинуть влево">
+            <button type="button" className="moin-key" disabled={picked === 0} onClick={() => shift(-1)} aria-label="Сдвинуть влево">
               ←
             </button>
-            <button type="button" disabled={picked === tiles.length - 1} onClick={() => shift(1)} aria-label="Сдвинуть вправо">
+            <button type="button" className="moin-key" disabled={picked === tiles.length - 1} onClick={() => shift(1)} aria-label="Сдвинуть вправо">
               →
             </button>
           </>
@@ -1097,7 +1104,7 @@ export function Room({ c, value, disabled, checked, change }: Game<"room">) {
               type="button"
               key={s.id}
               disabled={disabled}
-              className="moin-room-spot"
+              className="moin-room-spot moin-zone"
               style={{ left: `${(s.x / 320) * 100}%`, top: `${(s.y / 200) * 100}%` }}
               data-filled={Boolean(item) || undefined}
               data-wrong={(checked && item && c.answer[item.id] !== s.id) || undefined}
@@ -1166,7 +1173,7 @@ export function Torn({ c, value, seed, disabled, change }: Game<"torn">) {
 
   return (
     <>
-      <div className="moin-torn-sheet">
+      <div className="moin-torn-sheet moin-zone">
         <div className="kicker">{c.title}</div>
         {order.length ? (
           <ol className="moin-torn-list">
@@ -1175,15 +1182,16 @@ export function Torn({ c, value, seed, disabled, change }: Game<"torn">) {
               if (!strip) return null;
               return (
                 <li key={id} className="moin-torn-row">
-                  <button type="button" lang="de" disabled={disabled} onClick={() => change(order.filter((x) => x !== id))}>
+                  <button type="button" className="moin-slip" lang="de" disabled={disabled} onClick={() => change(order.filter((x) => x !== id))}>
                     {strip.de}
                   </button>
                   <div className="moin-torn-arrows">
-                    <button type="button" disabled={disabled || i === 0} aria-label="Выше" onClick={() => move(i, -1)}>
+                    <button type="button" className="moin-key" disabled={disabled || i === 0} aria-label="Выше" onClick={() => move(i, -1)}>
                       ↑
                     </button>
                     <button
                       type="button"
+                      className="moin-key"
                       disabled={disabled || i === order.length - 1}
                       aria-label="Ниже"
                       onClick={() => move(i, 1)}
@@ -1207,6 +1215,7 @@ export function Torn({ c, value, seed, disabled, change }: Game<"torn">) {
             <div key={strip.id} className="moin-torn-pick">
               <button
                 type="button"
+                className="moin-slip"
                 lang="de"
                 disabled={disabled || used}
                 onClick={() => change([...order, strip.id])}
@@ -1263,7 +1272,7 @@ export function Contrast({ c, value, seed, disabled, change, win, miss }: Game<"
   return (
     <>
       {item && !disabled && (
-        <div className="moin-contrast-card">
+        <div className="moin-contrast-card moin-box">
           <b lang="de">{item.text}</b>
           {item.ru && <small>{item.ru}</small>}
         </div>
@@ -1422,7 +1431,7 @@ export function Protocol({ c, value, seed, disabled, checked, change }: Game<"pr
           </div>
         ))}
       </div>
-      <div className="moin-protocol-doc">
+      <div className="moin-protocol-doc moin-box">
         <div className="kicker">{c.title}</div>
         <p lang="de" className="moin-gaps moin-zone">
           {c.parts.map((part, i) => {
@@ -1477,7 +1486,7 @@ export function Budget({ c, value, disabled, checked, change }: Game<"budget">) 
 
   return (
     <>
-      <div className="moin-budget-rules">
+      <div className="moin-budget-rules moin-box">
         <div className="kicker">Итого: {preis(check.cents)}</div>
         <ul>
           {check.results.map(({ rule, ok }, i) => (
@@ -1597,7 +1606,7 @@ export function GroupChat({ c, value, seed, disabled, change, win, miss }: Game<
                 {open ? "Скрыть перевод" : "Перевод"}
               </button>
               {step && !disabled && !readyToPick && (
-                <button type="button" onClick={() => chooseMsg(m.id)}>
+                <button type="button" className="moin-key" onClick={() => chooseMsg(m.id)}>
                   Ответить
                 </button>
               )}
@@ -1682,7 +1691,7 @@ export function Comic({ c, value, seed, disabled, checked, change }: Game<"comic
           return (
             <div
               key={p.id}
-              className="moin-comic-panel"
+              className="moin-comic-panel moin-box"
               data-active={active === p.id || undefined}
               data-wrong={(checked && fill && fill !== p.answer) || undefined}
             >
@@ -1702,7 +1711,7 @@ export function Comic({ c, value, seed, disabled, checked, change }: Game<"comic
               <button
                 type="button"
                 lang={fill ? "de" : undefined}
-                className="moin-comic-bubble"
+                className="moin-comic-bubble moin-zone"
                 disabled={disabled}
                 onClick={() => tapPanel(p)}
               >
@@ -1775,7 +1784,7 @@ export function Retell({ c, value, seed, disabled, checked, change }: Game<"rete
           </button>
         </div>
       </div>
-      <div className="moin-retell-box">
+      <div className="moin-retell-box moin-box">
         <div className="kicker">В блокнот (3-е лицо)</div>
         <p lang="de" className="moin-gaps moin-zone">
           {c.tokens.map((tok, i) => {
@@ -1855,7 +1864,7 @@ function RadioRoundView({
 
   return (
     <>
-      <div className="moin-radio-screen">
+      <div className="moin-radio-screen moin-box">
         <div className="kicker">📻 {round.who}</div>
         <p lang="de">
           {round.before && <>{round.before} </>}
@@ -2114,6 +2123,7 @@ function GullWordRound({
                     <button
                       type="button"
                       key={ch}
+                      className="moin-key"
                       disabled={used}
                       data-hit={(used && needed.has(lower)) || undefined}
                       data-wrong={(used && !needed.has(lower)) || undefined}
@@ -2183,7 +2193,7 @@ export function Proofread({ c, value, seed, disabled, checked, change }: Game<"p
 
   return (
     <>
-      <div className="moin-proof-check">
+      <div className="moin-proof-check moin-box">
         <div className="kicker">Чеклист</div>
         <ul>
           {c.checklist.map((line, i) => (
@@ -2191,7 +2201,7 @@ export function Proofread({ c, value, seed, disabled, checked, change }: Game<"p
           ))}
         </ul>
       </div>
-      <div className="moin-proof-doc">
+      <div className="moin-proof-doc moin-box">
         <div className="kicker">Черновик · {c.author}</div>
         <p lang="de" className="moin-gaps moin-zone">
           {c.segments.map((seg, i) => {

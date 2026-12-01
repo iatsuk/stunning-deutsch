@@ -210,6 +210,63 @@ html:has(.moin-page[data-theme="light"]) {
   line-height: 1.6;
   margin-top: 22px;
 }
+/* Детали набора. Игра ставит класс детали элементу и оставляет себе только раскладку: отступ и размер,
+   если иначе не помещается её сетка. Набор стоит до правил игр, чтобы правило игры перекрывало его отступ.
+   Блёклость у игр своя: истраченное слово и оконченная игра — не одно. */
+/* Полоска — немецкое слово или фраза, которую нажимают или кладут. */
+.moin-slip {
+  padding: 10px 14px;
+  border: 1px solid var(--slip-edge);
+  border-radius: 2px;
+  background: var(--slip);
+  box-shadow: 0 1px 0 var(--slip-edge), 0 2px 3px var(--inset-shadow);
+  cursor: pointer;
+}
+/* Ячейка — место, куда кладут; заполненная обведена сплошной линией. */
+.moin-zone {
+  border: 1px dashed var(--dash);
+  border-radius: 7px;
+  background: var(--zone);
+}
+.moin-zone[data-filled] {
+  border-style: solid;
+}
+/* Клавиша — управление без слова: стрелки, плюс и минус, цифры, умлауты, «Пуск». */
+.moin-key {
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--control);
+  cursor: pointer;
+}
+/* Вкладыш — документ, ряд или панель внутри карточки игры. */
+.moin-box {
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--panel-2);
+}
+/* Поле — строка, куда пишут ответ. */
+.moin-field {
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+/* Выбранное — текущее, поэтому золото; верно и ошибка — зелёный и красный. */
+:is(.moin-slip, .moin-key, .moin-zone, .moin-box)[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+:is(.moin-slip, .moin-key, .moin-zone, .moin-box)[data-done] {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+:is(.moin-slip, .moin-key, .moin-zone, .moin-box, .moin-field)[data-wrong] {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
 /* Сцена — страница блокнота: бумага в точку, пружина сверху (поэтому отступ над страницей). */
 .moin-scene {
   position: relative;
@@ -1993,10 +2050,6 @@ html:has(.moin-drawer[open]) {
 .moin-play-type input {
   flex: 1;
   min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--serif);
   font-size: 18px;
@@ -2077,9 +2130,6 @@ html:has(.moin-drawer[open]) {
   gap: 4px;
   min-height: 84px;
   padding: 10px 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  background: var(--panel-2);
   cursor: pointer;
 }
 .moin-look button span {
@@ -2092,10 +2142,6 @@ html:has(.moin-drawer[open]) {
 }
 .moin-look button[data-seen] {
   border-color: var(--accent-line);
-}
-.moin-look button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
 }
 .moin-play-game {
   padding: 14px;
@@ -2294,9 +2340,7 @@ html:has(.moin-drawer[open]) {
 }
 .moin-lift button {
   height: 64px;
-  border: 2px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--panel-2);
   font-family: var(--sans);
   font-size: 20px;
   font-weight: 600;
@@ -2310,8 +2354,6 @@ html:has(.moin-drawer[open]) {
   display: grid;
   gap: 6px;
   padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
 }
 .moin-grid-row > b {
   font-family: var(--serif);
@@ -2332,18 +2374,9 @@ html:has(.moin-drawer[open]) {
 .moin-grid-row button,
 .moin-ads-person button {
   padding: 7px 11px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-2);
   font-family: var(--serif);
   font-size: 15px;
   cursor: pointer;
-}
-.moin-grid-row button[aria-pressed="true"],
-.moin-ads-person button[aria-pressed="true"] {
-  border-color: var(--accent-line);
-  color: var(--accent);
-  background: var(--panel);
 }
 .moin-contra {
   display: grid;
@@ -2366,9 +2399,6 @@ html:has(.moin-drawer[open]) {
 .moin-planner td button {
   width: 44px;
   height: 36px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-2);
   font-size: 18px;
   cursor: pointer;
 }
@@ -2429,9 +2459,6 @@ html:has(.moin-drawer[open]) {
 }
 .moin-cipher-input input {
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-2);
   color: var(--text);
   font-family: var(--serif);
   font-size: 18px;
@@ -2513,9 +2540,6 @@ html:has(.moin-drawer[open]) {
   gap: 2px;
   min-width: 74px;
   padding: 6px 6px 7px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 6px;
-  background: var(--panel-2);
   color: var(--text);
   font-size: 18px;
   cursor: pointer;
@@ -2606,9 +2630,6 @@ html:has(.moin-drawer[open]) {
   justify-items: center;
   gap: 2px;
   padding: 8px 4px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  background: var(--panel);
   color: inherit;
   font-family: var(--serif);
   font-size: 14px;
@@ -2634,9 +2655,6 @@ html:has(.moin-drawer[open]) {
 .moin-twenty-questions button {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  background: transparent;
   color: inherit;
   font-family: var(--serif);
   font-size: 15px;
@@ -2676,9 +2694,6 @@ html:has(.moin-drawer[open]) {
 }
 .moin-program-run > button:first-child {
   padding: 8px 14px;
-  border: 1px solid var(--accent-line);
-  border-radius: 4px;
-  background: var(--panel-2);
   color: var(--accent);
   cursor: pointer;
 }
@@ -2745,9 +2760,6 @@ html:has(.moin-drawer[open]) {
   gap: 6px;
   margin-bottom: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
 }
 .moin-spring-base small {
   color: var(--muted);
@@ -2769,9 +2781,6 @@ html:has(.moin-drawer[open]) {
 .moin-spring-tools button:not(.link-button):not(.primary) {
   min-width: 40px;
   min-height: 36px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-2);
   color: inherit;
   cursor: pointer;
 }
@@ -2810,9 +2819,6 @@ html:has(.moin-drawer[open]) {
   gap: 1px;
   min-width: 56px;
   padding: 4px 6px;
-  border: 1px dashed var(--accent-line);
-  border-radius: 5px;
-  background: var(--panel);
   color: inherit;
   font: inherit;
   font-size: 11px;
@@ -2832,9 +2838,6 @@ html:has(.moin-drawer[open]) {
 .moin-torn-sheet {
   margin-bottom: 10px;
   padding: 12px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
 }
 .moin-torn-list {
   display: grid;
@@ -2850,9 +2853,6 @@ html:has(.moin-drawer[open]) {
 .moin-torn-row > button {
   flex: 1;
   padding: 6px 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel);
   color: inherit;
   font-family: var(--serif);
   text-align: left;
@@ -2865,9 +2865,6 @@ html:has(.moin-drawer[open]) {
 .moin-torn-arrows button {
   min-width: 30px;
   min-height: 30px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel);
   color: inherit;
   cursor: pointer;
 }
@@ -2881,9 +2878,6 @@ html:has(.moin-drawer[open]) {
 }
 .moin-torn-pick > button:not(.link-button) {
   padding: 8px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
   color: inherit;
   font-family: var(--serif);
   text-align: left;
@@ -2901,9 +2895,6 @@ html:has(.moin-drawer[open]) {
   gap: 2px;
   margin-bottom: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
   text-align: center;
 }
 .moin-contrast-card b {
@@ -2946,10 +2937,6 @@ html:has(.moin-drawer[open]) {
 .moin-budget-rules,
 .moin-radio-screen {
   margin-bottom: 10px;
-  padding: 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
 }
 .moin-budget-rules ul,
 .moin-proof-check ul {
@@ -2973,9 +2960,6 @@ html:has(.moin-drawer[open]) {
 }
 .moin-groupchat-actions > button:not(.link-button) {
   padding: 4px 10px;
-  border: 1px solid var(--accent-line);
-  border-radius: 4px;
-  background: var(--panel);
   color: var(--accent);
   font-size: 13px;
   cursor: pointer;
@@ -3001,9 +2985,6 @@ html:has(.moin-drawer[open]) {
   display: grid;
   gap: 6px;
   padding: 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  background: var(--panel-2);
 }
 .moin-comic-panel[data-active] {
   border-color: var(--accent);
@@ -3022,9 +3003,6 @@ html:has(.moin-drawer[open]) {
 }
 .moin-comic-bubble {
   padding: 8px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 6px;
-  background: var(--panel);
   color: inherit;
   font-family: var(--serif);
   font-size: 15px;
@@ -3095,9 +3073,6 @@ html:has(.moin-drawer[open]) {
   min-width: 28px;
   min-height: 36px;
   padding: 0 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-2);
   color: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -3128,62 +3103,6 @@ html:has(.moin-drawer[open]) {
 .moin-play-game .moin-play-next {
   justify-self: stretch;
   min-height: 44px;
-}
-/* Детали набора. Игра ставит класс детали элементу и оставляет себе только раскладку: отступ и размер,
-   если иначе не помещается её сетка. Блёклость у игр своя: истраченное слово и оконченная игра — не одно. */
-/* Полоска — немецкое слово или фраза, которую нажимают или кладут. */
-.moin-slip {
-  padding: 10px 14px;
-  border: 1px solid var(--slip-edge);
-  border-radius: 2px;
-  background: var(--slip);
-  box-shadow: 0 1px 0 var(--slip-edge), 0 2px 3px var(--inset-shadow);
-  cursor: pointer;
-}
-/* Ячейка — место, куда кладут; заполненная обведена сплошной линией. */
-.moin-zone {
-  border: 1px dashed var(--dash);
-  border-radius: 7px;
-  background: var(--zone);
-}
-.moin-zone[data-filled] {
-  border-style: solid;
-}
-/* Клавиша — управление без слова: стрелки, плюс и минус, цифры, умлауты, «Пуск». */
-.moin-key {
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background: var(--control);
-  cursor: pointer;
-}
-/* Вкладыш — документ, ряд или панель внутри карточки игры. */
-.moin-box {
-  padding: 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
-  background: var(--panel-2);
-}
-/* Поле — строка, куда пишут ответ. */
-.moin-field {
-  padding: 11px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-}
-/* Выбранное — текущее, поэтому золото; верно и ошибка — зелёный и красный. */
-:is(.moin-slip, .moin-key, .moin-zone, .moin-box)[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-:is(.moin-slip, .moin-key, .moin-zone, .moin-box)[data-done] {
-  border-color: var(--ok);
-  background: var(--ok-soft);
-}
-:is(.moin-slip, .moin-key, .moin-zone, .moin-box, .moin-field)[data-wrong] {
-  border-color: var(--bad);
-  background: var(--bad-soft);
 }
 /* Главная кнопка курса — прямоугольник со скруглением, как в карточках блокнота. */
 .moin-page .primary {

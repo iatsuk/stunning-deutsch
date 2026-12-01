@@ -860,6 +860,7 @@ function Typed({
       <div className="moin-play-type">
         <input
           {...textInput}
+          className="moin-field"
           ref={field}
           aria-label={node.task}
           value={text}
@@ -899,6 +900,7 @@ function Look({
         {lookOrder(node.items, seed).map((i) => (
           <button
             type="button"
+            className="moin-slip"
             key={i}
             aria-pressed={focus === i}
             data-seen={seen.includes(i) || undefined}
