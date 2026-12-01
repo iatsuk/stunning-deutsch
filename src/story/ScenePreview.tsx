@@ -20,6 +20,7 @@ import { flatNodes, germanBefore, keyOf, nodeAt, sceneRules, shownWords, worldAf
 import { RuleCard } from "./RuleCard";
 import { Drawer } from "./Drawer";
 import { VOICE_KEY, voiceOn } from "./sfx";
+import { currentTheme } from "./theme";
 import { caseNotes, dossier } from "./casebook";
 import { CaseNotes, Dossier, Newspaper, NoteList, Postcards } from "./CaseView";
 import { newspaper } from "./newspaper";
@@ -209,6 +210,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
   const [quiet, setQuiet] = useState(() => readOn(QUIET));
   const [slow, setSlow] = useState(() => readOn(SLOW));
   const [voice, setVoice] = useState(voiceOn);
+  const [theme] = useState(currentTheme);
   // Открытая панель поверх страницы: меню курса или блокнот.
   const [panel, setPanel] = useState<"menu" | "notebook">();
   // Какое место уже в буфере обмена: у другого места отметки нет.
@@ -431,7 +433,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
           { label: "Moin" },
         ]}
       />
-      <main className="moin-page">
+      <main className="moin-page" data-theme={theme}>
         <h1 className="moin-hidden-label">Дело о пропавшем Moin</h1>
         {transfer && <TransferImport code={transfer} here={save} onAccept={acceptTransfer} onCancel={leaveTransfer} />}
         <section className="moin-scene" aria-label={beat.title}>

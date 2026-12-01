@@ -21,6 +21,21 @@
   --question: #ff9f6b;
   --ok: #5fd49c;
   --bad: #ff7b86;
+  /* Подложки и края проверки, заливка главной кнопки, немецкий текст и панель сайта: у страницы курса
+     есть светлая тема, и она переопределяет эти токены (src/story/story.css). */
+  --ok-soft: #5fd49c14;
+  --ok-tint: #5fd49c0b;
+  --ok-edge: #5fd49c55;
+  --bad-soft: rgb(255 123 134 / 0.12);
+  --bad-tint: rgb(255 123 134 / 0.08);
+  --bad-edge: rgb(255 123 134 / 0.45);
+  --bad-fill: #ffb3b9;
+  --accent-fill: var(--accent);
+  --de-ink: #f6e2b3;
+  --de-word: #f5dfb0;
+  --de-word-line: #b9a16c;
+  --topbar-bg: rgb(14 15 18 / 0.86);
+  --notebook-line: #3a464b;
   --sans: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
   /* Немецкий текст набран антиквой — так его видно среди русского. */
   --serif: "Literata Variable", "Literata", Georgia, serif;
@@ -83,7 +98,7 @@ p .de,
 li .de,
 h3 .de,
 .stage-title .de {
-  color: #f6e2b3;
+  color: var(--de-ink);
   font-size: 1.04em;
 }
 
@@ -145,7 +160,7 @@ h3 .de,
   padding: 9px 18px;
   border: 0;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #1b1405;
   font-weight: 620;
   font-size: 15px;

@@ -11,6 +11,42 @@ html:has(.moin-page) {
 html:has(.moin-page) .topbar {
   position: static;
 }
+/* Светлая тема курса — бумажный блокнот. Страница курса ставит выбранную тему на свой <main>
+   (src/story/theme.ts), поэтому остальной сайт остаётся тёмным, а окна <dialog> берут тему сами. */
+html:has(.moin-page[data-theme="light"]) {
+  color-scheme: light;
+  --bg: #e9e3d8;
+  --panel: #fbf8f1;
+  --panel-2: #f3eee4;
+  --line: #e2dacf;
+  --line-strong: #cec4b5;
+  --text: #2b2620;
+  --muted: #60584d;
+  --faint: #685f53;
+  --accent: #7a5810;
+  --accent-soft: rgb(201 150 42 / 0.16);
+  --accent-line: rgb(122 88 16 / 0.45);
+  --accent-fill: #f2c14e;
+  --der: #235780;
+  --die: #873461;
+  --das: #4e5e72;
+  --plural: #5f4596;
+  --question: #964719;
+  --ok: #276b45;
+  --bad: #b3263a;
+  --ok-soft: rgb(39 107 69 / 0.08);
+  --ok-tint: rgb(39 107 69 / 0.05);
+  --ok-edge: rgb(39 107 69 / 0.35);
+  --bad-soft: rgb(179 38 58 / 0.1);
+  --bad-tint: rgb(179 38 58 / 0.06);
+  --bad-edge: rgb(179 38 58 / 0.4);
+  --bad-fill: #f6c9cd;
+  --de-ink: #4a3a1c;
+  --de-word: #4a3a1c;
+  --de-word-line: #a38c5a;
+  --topbar-bg: rgb(233 227 216 / 0.9);
+  --notebook-line: #d8cfc0;
+}
 .moin-stamp {
   margin: 4px 0 0 auto;
   width: fit-content;
@@ -68,9 +104,9 @@ html:has(.moin-page) .topbar {
   display: inline;
   padding: 0 1px;
   border: 0;
-  border-bottom: 1px dotted #b9a16c;
+  border-bottom: 1px dotted var(--de-word-line);
   background: none;
-  color: #f5dfb0;
+  color: var(--de-word);
   font-family: var(--serif);
   font-size: 1em;
   line-height: inherit;
@@ -333,7 +369,7 @@ html:has(.moin-page) .topbar {
 .moin-turn button[data-wrong],
 .moin-drill button[data-wrong] {
   border-color: var(--bad);
-  background: rgb(255 123 134 / 0.12);
+  background: var(--bad-soft);
   animation: moin-shake 0.3s;
 }
 @keyframes moin-shake {
@@ -598,10 +634,10 @@ html:has(.moin-page) .topbar {
   cursor: pointer;
 }
 .moin-token[aria-pressed="true"] {
-  background: #f2c14e;
+  background: var(--accent-fill);
 }
 .moin-token[data-wrong] {
-  background: #ffb3b9;
+  background: var(--bad-fill);
 }
 .moin-memory {
   display: grid;
@@ -917,7 +953,7 @@ html:has(.moin-page) .topbar {
 .moin-odd [data-done],
 .moin-scene-grid [data-done] {
   border-color: var(--ok);
-  background: #5fd49c14;
+  background: var(--ok-soft);
   cursor: default;
 }
 .moin-scene-grid {
@@ -1272,8 +1308,8 @@ html:has(.moin-page) .topbar {
   padding: 18px 20px;
   margin: 24px 0 0;
   border-radius: 4px;
-  background: rgb(255 123 134 / 0.08);
-  border: 1px solid rgb(255 123 134 / 0.45);
+  background: var(--bad-tint);
+  border: 1px solid var(--bad-edge);
   font-size: 15px;
 }
 .moin-feedback > strong {
@@ -1289,8 +1325,8 @@ html:has(.moin-page) .topbar {
   margin: 8px 0 0;
 }
 .moin-feedback.is-correct {
-  border-color: #5fd49c55;
-  background: #5fd49c0b;
+  border-color: var(--ok-edge);
+  background: var(--ok-tint);
 }
 .moin-feedback.is-correct > strong {
   color: var(--ok);
@@ -1395,7 +1431,7 @@ html:has(.moin-page) .topbar {
 }
 .moin-notebook-tabs button {
   padding: 4px 10px;
-  border: 1px solid #3a464b;
+  border: 1px solid var(--notebook-line);
   border-radius: 999px;
   background: transparent;
   color: inherit;
@@ -1452,7 +1488,7 @@ html:has(.moin-page) .topbar {
   display: grid;
   place-items: center;
   aspect-ratio: 3 / 2.6;
-  border: 1px dashed #3a464b;
+  border: 1px dashed var(--notebook-line);
   border-radius: 6px;
   color: var(--muted);
   font-family: var(--serif);
