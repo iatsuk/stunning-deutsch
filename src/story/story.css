@@ -78,7 +78,7 @@ html:has(.moin-page) {
 /* Светлая тема курса — бумажный блокнот. Страница курса ставит выбранную тему на свой <main>
    (src/story/theme.ts), поэтому остальной сайт остаётся тёмным, а окна <dialog> берут тему сами.
    Карточка правила и документы сцен — светлые листы и в тёмной теме, поэтому общие цвета светлой темы
-   действуют и внутри них. */
+   и детали набора (полоска, ячейка, клавиша, карточка) действуют и внутри них. */
 html:has(.moin-page[data-theme="light"]),
 html:has(.moin-page) .moin-rule,
 html:has(.moin-page) .moin-source {
@@ -112,6 +112,14 @@ html:has(.moin-page) .moin-source {
   --de-ink: #4a3a1c;
   --de-word: #4a3a1c;
   --de-word-line: #a38c5a;
+  --control: #fffdf8;
+  --card: #fffdf8;
+  --card-rule: #9dbbe0;
+  --slip: #f6efe1;
+  --slip-edge: #cbb68a;
+  --inset-shadow: rgb(63 52 41 / 8%);
+  --zone: #fcf9f2;
+  --dash: #8d8171;
 }
 /* Бумага, предметы и детали страницы в светлой теме. */
 html:has(.moin-page[data-theme="light"]) {
@@ -119,7 +127,6 @@ html:has(.moin-page[data-theme="light"]) {
   --notebook-line: #d8cfc0;
   --page: #fbf8f1;
   --dot: rgb(68 58 45 / 8%);
-  --control: #fffdf8;
   --sheet-shadow: 0 1px 2px rgb(43 38 32 / 8%), 0 12px 26px -8px rgb(43 38 32 / 22%);
   --photo-mat: #fffcf6;
   --photo-edge: #d7cfc2;
@@ -162,13 +169,6 @@ html:has(.moin-page[data-theme="light"]) {
   --nb-o1: .22;
   --nb-o2: .19;
   --nb-o3: .42;
-  --card: #fffdf8;
-  --card-rule: #9dbbe0;
-  --slip: #f6efe1;
-  --slip-edge: #cbb68a;
-  --inset-shadow: rgb(63 52 41 / 8%);
-  --zone: #fcf9f2;
-  --dash: #8d8171;
   --rule-paper: #fffdf7;
   --rule-paper-edge: #e0d6c4;
   --rule-lines: rgb(157 187 224 / 35%);
@@ -3226,6 +3226,62 @@ html:has(.moin-drawer[open]) {
   justify-self: stretch;
   min-height: 44px;
 }
+/* Детали набора. Игра ставит класс детали элементу и оставляет себе только раскладку: отступ и размер,
+   если иначе не помещается её сетка. Блёклость у игр своя: истраченное слово и оконченная игра — не одно. */
+/* Полоска — немецкое слово или фраза, которую нажимают или кладут. */
+.moin-slip {
+  padding: 10px 14px;
+  border: 1px solid var(--slip-edge);
+  border-radius: 2px;
+  background: var(--slip);
+  box-shadow: 0 1px 0 var(--slip-edge), 0 2px 3px var(--inset-shadow);
+  cursor: pointer;
+}
+/* Ячейка — место, куда кладут; заполненная обведена сплошной линией. */
+.moin-zone {
+  border: 1px dashed var(--dash);
+  border-radius: 7px;
+  background: var(--zone);
+}
+.moin-zone[data-filled] {
+  border-style: solid;
+}
+/* Клавиша — управление без слова: стрелки, плюс и минус, цифры, умлауты, «Пуск». */
+.moin-key {
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--control);
+  cursor: pointer;
+}
+/* Вкладыш — документ, ряд или панель внутри карточки игры. */
+.moin-box {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel-2);
+}
+/* Поле — строка, куда пишут ответ. */
+.moin-field {
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+/* Выбранное — текущее, поэтому золото; верно и ошибка — зелёный и красный. */
+:is(.moin-slip, .moin-key, .moin-zone, .moin-box)[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+:is(.moin-slip, .moin-key, .moin-zone, .moin-box)[data-done] {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+:is(.moin-slip, .moin-key, .moin-zone, .moin-box, .moin-field)[data-wrong] {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
 /* Главная кнопка курса — прямоугольник со скруглением, как в карточках блокнота. */
 .moin-page .primary {
   border-radius: 8px;
@@ -3279,7 +3335,7 @@ html:has(.moin-page) .moin-rule-card summary .kicker {
   width: calc(100% - 1.2em);
   padding-bottom: 6px;
   margin-bottom: 4px;
-  border-bottom: 1.5px solid #9dbbe0;
+  border-bottom: 1.5px solid var(--card-rule);
   color: var(--muted);
 }
 html:has(.moin-page) .moin-rule-point {
