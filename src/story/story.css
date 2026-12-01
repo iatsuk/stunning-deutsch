@@ -11,6 +11,47 @@ html:has(.moin-page) {
 html:has(.moin-page) .topbar {
   position: static;
 }
+/* Страница блокнота и предметы на ней: тёмная тема по умолчанию, светлая переопределяет ниже.
+   --nb-* — цвета пружины и закладки (src/story/NotebookEdge.tsx). */
+html:has(.moin-page) {
+  --page: #1f2228;
+  --dot: rgb(236 232 224 / 9%);
+  --control: #272b32;
+  --sheet-shadow: 0 12px 28px -8px rgb(0 0 0 / 70%);
+  --nb-1: #13151a;
+  --nb-2: #22262d;
+  --nb-3: #50535a;
+  --nb-4: #42444b;
+  --nb-5: #2b2c32;
+  --nb-6: #101115;
+  --nb-7: #08090d;
+  --nb-8: #777c84;
+  --nb-9: #656b74;
+  --nb-10: #50555f;
+  --nb-11: #787d86;
+  --nb-12: #9ba0a9;
+  --nb-13: #959ba4;
+  --nb-14: #7c818a;
+  --nb-15: #373b44;
+  --nb-16: #d0d5e0;
+  --nb-17: #08090d;
+  --nb-18: #3f454e;
+  --nb-19: #555a64;
+  --nb-20: #344c6e;
+  --nb-21: #20324e;
+  --nb-22: #0e192c;
+  --nb-23: #121f35;
+  --nb-24: #203554;
+  --nb-25: #334d73;
+  --nb-26: #273f62;
+  --nb-27: #2c4569;
+  --nb-28: #1b2e4a;
+  --nb-29: #9ab4d6;
+  --nb-30: #060e20;
+  --nb-o1: .43;
+  --nb-o2: .24;
+  --nb-o3: .69;
+}
 /* Светлая тема курса — бумажный блокнот. Страница курса ставит выбранную тему на свой <main>
    (src/story/theme.ts), поэтому остальной сайт остаётся тёмным, а окна <dialog> берут тему сами. */
 html:has(.moin-page[data-theme="light"]) {
@@ -46,6 +87,43 @@ html:has(.moin-page[data-theme="light"]) {
   --de-word-line: #a38c5a;
   --topbar-bg: rgb(233 227 216 / 0.9);
   --notebook-line: #d8cfc0;
+  --page: #fbf8f1;
+  --dot: rgb(68 58 45 / 8%);
+  --control: #fffdf8;
+  --sheet-shadow: 0 1px 2px rgb(43 38 32 / 8%), 0 12px 26px -8px rgb(43 38 32 / 22%);
+  --nb-1: #8c8172;
+  --nb-2: #b2a898;
+  --nb-3: #fffdf7;
+  --nb-4: #9b8e79;
+  --nb-5: #6b6050;
+  --nb-6: #373027;
+  --nb-7: #28221c;
+  --nb-8: #adaa9e;
+  --nb-9: #9a978d;
+  --nb-10: #8a877d;
+  --nb-11: #aca99f;
+  --nb-12: #c2c0b7;
+  --nb-13: #b7b6ac;
+  --nb-14: #a19f96;
+  --nb-15: #605c52;
+  --nb-16: #ece9e0;
+  --nb-17: #443a2d;
+  --nb-18: #78756b;
+  --nb-19: #747268;
+  --nb-20: #2e4361;
+  --nb-21: #17283e;
+  --nb-22: #111e30;
+  --nb-23: #111f38;
+  --nb-24: #1b3050;
+  --nb-25: #2a4268;
+  --nb-26: #21395c;
+  --nb-27: #263e61;
+  --nb-28: #1a2c49;
+  --nb-29: #8eabc9;
+  --nb-30: #071225;
+  --nb-o1: .22;
+  --nb-o2: .19;
+  --nb-o3: .42;
 }
 .moin-stamp {
   margin: 4px 0 0 auto;
@@ -79,12 +157,18 @@ html:has(.moin-page[data-theme="light"]) {
   line-height: 1.6;
   margin-top: 22px;
 }
+/* Сцена — страница блокнота: бумага в точку, пружина сверху (поэтому отступ над страницей). */
 .moin-scene {
+  position: relative;
   max-width: 760px;
-  margin: 0 auto;
-  background: var(--panel);
+  margin: 30px auto 0;
+  background-color: var(--page);
+  background-image: radial-gradient(circle, var(--dot) 0.78px, transparent 1.12px);
+  background-position: 8px 8px;
+  background-size: 16px 16px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 3px 3px 8px 8px;
+  box-shadow: var(--sheet-shadow);
   min-width: 0;
   scroll-margin-top: 76px;
   overflow-wrap: anywhere;
@@ -1605,22 +1689,53 @@ html:has(.moin-drawer[open]) {
   margin: 22px 0 6px;
 }
 /* Шапка сцены: место в курсе, а справа блокнот и меню. Нажатие по месту копирует его для отзыва. */
+/* Пружина — полоса витков с постоянным шагом 15 px: ширина округляется вниз до целого витка, чтобы у края
+   не было обрезанного. Закладка — в левом углу, где витков нет. */
+.moin-binding {
+  position: absolute;
+  top: -15px;
+  left: 40px;
+  width: calc(100% - 50px);
+  width: round(down, calc(100% - 50px), 15px);
+  height: 39px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.moin-binding svg {
+  display: block;
+}
+.moin-ribbon {
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  display: block;
+  pointer-events: none;
+}
+/* Шапка начинается правее закладки в левом углу. */
 .moin-scene-head {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding-left: 24px;
 }
 .moin-scene-place {
   flex: 1;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 0;
   border: 0;
   background: none;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--accent);
   text-align: left;
   cursor: copy;
   user-select: text;
+}
+.moin-scene-place svg {
+  flex: none;
 }
 .moin-scene-place span[role="status"] {
   color: var(--muted);
@@ -1633,8 +1748,8 @@ html:has(.moin-drawer[open]) {
   flex: none;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: transparent;
-  font-size: 17px;
+  background: var(--control);
+  color: var(--text);
   cursor: pointer;
 }
 .moin-head-button:hover {
@@ -1998,7 +2113,7 @@ html:has(.moin-drawer[open]) {
 .moin-play-cells {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 3px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2015,16 +2130,18 @@ html:has(.moin-drawer[open]) {
 .moin-play-cells button::before {
   content: "";
   display: block;
-  height: 6px;
-  border-radius: 3px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--line-strong);
   transition: background 0.3s ease, height 0.2s ease;
 }
+/* Пройденные ячейки серые: золото — только у текущей. */
 .moin-play-cells button[data-done]::before {
-  background: var(--accent-line);
+  background: var(--muted);
 }
 .moin-play-cells button[aria-current="step"]::before {
-  height: 10px;
+  height: 8px;
+  border-radius: 4px;
   background: var(--accent);
 }
 .moin-play-cells button:disabled {

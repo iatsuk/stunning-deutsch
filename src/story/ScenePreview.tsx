@@ -19,6 +19,7 @@ import { TransferImport, TransferLink } from "./TransferView";
 import { flatNodes, germanBefore, keyOf, nodeAt, sceneRules, shownWords, worldAfter } from "./scene";
 import { RuleCard } from "./RuleCard";
 import { Drawer } from "./Drawer";
+import { NotebookEdge } from "./NotebookEdge";
 import { VOICE_KEY, voiceOn } from "./sfx";
 import { currentTheme } from "./theme";
 import { caseNotes, dossier } from "./casebook";
@@ -386,13 +387,24 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
           onClick={(e) => copyPlace(address, e.currentTarget.firstElementChild as HTMLElement)}
         >
           <span>{address}</span>
-          {copied === address && <span role="status"> ✓ скопировано</span>}
+          {copied === address ? (
+            <span role="status"> ✓ скопировано</span>
+          ) : (
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+              <rect x="5.25" y="5.25" width="8" height="8" rx="1.5" />
+              <path d="M10.75 5.25v-1a1.5 1.5 0 0 0-1.5-1.5h-5a1.5 1.5 0 0 0-1.5 1.5v5a1.5 1.5 0 0 0 1.5 1.5h1" />
+            </svg>
+          )}
         </button>
         <button type="button" className="moin-head-button" aria-label="Блокнот" onClick={() => setPanel("notebook")}>
-          📓
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 3.5h10.5A2.5 2.5 0 0 1 19 6v14.5H7.5A2.5 2.5 0 0 1 5 18V4.5a1 1 0 0 1 1-1zM5 18a2.5 2.5 0 0 1 2.5-2.5H19M14 3.5v6l-2-1.5-2 1.5v-6" />
+          </svg>
         </button>
         <button type="button" className="moin-head-button" aria-label="Меню курса" onClick={() => setPanel("menu")}>
-          ☰
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M5 7h14M5 12h14M5 17h14" />
+          </svg>
         </button>
       </div>
     );
@@ -437,6 +449,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
         <h1 className="moin-hidden-label">Дело о пропавшем Moin</h1>
         {transfer && <TransferImport code={transfer} here={save} onAccept={acceptTransfer} onCancel={leaveTransfer} />}
         <section className="moin-scene" aria-label={beat.title}>
+          <NotebookEdge />
           <div className="moin-turn">
             {practicing ? (
               <>
