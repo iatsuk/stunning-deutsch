@@ -67,7 +67,7 @@ export function Sounds({ c, value, seed, disabled, change, win, miss }: Game<"so
       </div>
       <div className="moin-odd">
         {options.map((word) => (
-          <button type="button" key={word} lang="de" onClick={() => pick(word)}>
+          <button type="button" className="moin-slip" key={word} lang="de" onClick={() => pick(word)}>
             <Gendered text={word} />
           </button>
         ))}
@@ -125,6 +125,7 @@ export function Compound({ c, value, seed, disabled, change, win, miss }: Game<"
         {tiles.map((part, i) => (
           <button
             type="button"
+            className="moin-slip"
             key={`${part}-${i}`}
             lang="de"
             disabled={ready || used.includes(i)}
@@ -143,7 +144,7 @@ export function Compound({ c, value, seed, disabled, change, win, miss }: Game<"
         <div className="moin-docks moin-compound-articles">
           {["der", "die", "das"].map((article) => (
             <div key={article} data-gender={article}>
-              <button type="button" lang="de" onClick={() => choose(article)}>
+              <button type="button" className="moin-zone" lang="de" onClick={() => choose(article)}>
                 {article}
               </button>
             </div>
@@ -481,6 +482,7 @@ export function Tree({ c, value, seed, disabled, checked, change }: Game<"tree">
         {names.map((name) => (
           <button
             type="button"
+            className="moin-slip"
             key={name}
             lang="de"
             disabled={disabled}
@@ -910,7 +912,7 @@ export function Algo({ c, value, disabled, change }: Game<"algo">) {
       </ol>
       <div className="moin-walk-moves" role="group" aria-label="Карточки">
         {MOVES.map((move) => (
-          <button type="button" key={move} lang="de" disabled={disabled || full} onClick={() => edit([...program, move])}>
+          <button type="button" className="moin-key" key={move} lang="de" disabled={disabled || full} onClick={() => edit([...program, move])}>
             {COMMAND[move]}
           </button>
         ))}
@@ -990,6 +992,7 @@ function SpringRoundView({
         {tiles.map((t, i) => (
           <button
             type="button"
+            className="moin-slip"
             key={`${t}-${i}`}
             lang="de"
             aria-pressed={picked === i}
@@ -1119,6 +1122,7 @@ export function Room({ c, value, disabled, checked, change }: Game<"room">) {
           return (
             <button
               type="button"
+              className="moin-slip"
               key={item.id}
               disabled={disabled}
               aria-pressed={active === item.id}
@@ -1270,7 +1274,7 @@ export function Contrast({ c, value, seed, disabled, change, win, miss }: Game<"
       >
         {c.bays.map((bay) => (
           <div key={bay.id} className="moin-contrast-bay">
-            <button type="button" lang="de" disabled={disabled} onClick={() => tap(bay.id)}>
+            <button type="button" className="moin-zone" lang="de" disabled={disabled} onClick={() => tap(bay.id)}>
               {bay.label}
               {bay.sub && <small>{bay.sub}</small>}
             </button>
@@ -1346,7 +1350,7 @@ function TailRoundView({
       {!cutDone ? (
         <div className="moin-tiles">
           {cuts.map((pos) => (
-            <button type="button" key={pos} lang="de" onClick={() => cutAt(pos)}>
+            <button type="button" className="moin-slip" key={pos} lang="de" onClick={() => cutAt(pos)}>
               ✂ {bare.slice(0, pos)} | {bare.slice(pos)}
             </button>
           ))}
@@ -1355,7 +1359,7 @@ function TailRoundView({
         <div className="moin-docks moin-compound-articles">
           {["der", "die", "das"].map((article) => (
             <div key={article} data-gender={article}>
-              <button type="button" lang="de" onClick={() => pickArticle(article)}>
+              <button type="button" className="moin-zone" lang="de" onClick={() => pickArticle(article)}>
                 {article}
               </button>
             </div>
@@ -1420,7 +1424,7 @@ export function Protocol({ c, value, seed, disabled, checked, change }: Game<"pr
       </div>
       <div className="moin-protocol-doc">
         <div className="kicker">{c.title}</div>
-        <p lang="de" className="moin-gaps">
+        <p lang="de" className="moin-gaps moin-zone">
           {c.parts.map((part, i) => {
             if (typeof part === "string") return <Fragment key={i}>{part}</Fragment>;
             const fill = record[part.slot] ? String(record[part.slot]) : "";
@@ -1451,6 +1455,7 @@ export function Protocol({ c, value, seed, disabled, checked, change }: Game<"pr
         {bank.map((word) => (
           <button
             type="button"
+            className="moin-slip"
             key={word}
             lang="de"
             disabled={disabled || !active || used.has(word)}
@@ -1500,6 +1505,7 @@ export function Budget({ c, value, disabled, checked, change }: Game<"budget">) 
               <div>
                 <button
                   type="button"
+                  className="moin-key"
                   aria-label={`Уменьшить ${item.de}`}
                   disabled={disabled || count <= 0}
                   onClick={() => change({ ...record, [item.id]: count - 1 })}
@@ -1509,6 +1515,7 @@ export function Budget({ c, value, disabled, checked, change }: Game<"budget">) 
                 <output aria-label={`Количество ${item.de}`}>{count}</output>
                 <button
                   type="button"
+                  className="moin-key"
                   aria-label={`Добавить ${item.de}`}
                   disabled={disabled || count >= item.max}
                   onClick={() => change({ ...record, [item.id]: count + 1 })}
@@ -1722,6 +1729,7 @@ export function Comic({ c, value, seed, disabled, checked, change }: Game<"comic
         {bubbles.map((text) => (
           <button
             type="button"
+            className="moin-slip"
             key={text}
             lang="de"
             disabled={disabled || !active || used.has(text)}
@@ -1769,7 +1777,7 @@ export function Retell({ c, value, seed, disabled, checked, change }: Game<"rete
       </div>
       <div className="moin-retell-box">
         <div className="kicker">В блокнот (3-е лицо)</div>
-        <p lang="de" className="moin-gaps">
+        <p lang="de" className="moin-gaps moin-zone">
           {c.tokens.map((tok, i) => {
             if (typeof tok === "string") return <Fragment key={i}>{tok}</Fragment>;
             const fill = record[tok.id] ? String(record[tok.id]) : "";
@@ -1795,6 +1803,7 @@ export function Retell({ c, value, seed, disabled, checked, change }: Game<"rete
           {slotOptions(activeSlot, seed).map((opt) => (
             <button
               type="button"
+              className="moin-slip"
               key={opt}
               lang="de"
               aria-pressed={record[activeSlot.id] === opt}
@@ -1988,15 +1997,15 @@ export function Craft({ c, value, disabled, change, win, miss }: Game<"craft">) 
       )}
       <div className="moin-tiles" role="group" aria-label="Полка">
         {c.shelf.map((i) => (
-          <button type="button" key={i.id} lang="de" onClick={() => put(i.id)}>
+          <button type="button" className="moin-slip" key={i.id} lang="de" onClick={() => put(i.id)}>
             <span aria-hidden="true">{i.icon}</span> {i.de}
           </button>
         ))}
       </div>
-      <div className="moin-sentence" aria-live="polite" aria-label="Стол">
+      <div className="moin-sentence moin-zone" aria-live="polite" aria-label="Стол">
         {Object.keys(tray).length ? (
           Object.entries(tray).map(([id, n]) => (
-            <button type="button" key={id} lang="de" aria-label={`Убрать: ${item(id).de}`} onClick={() => takeBack(id)}>
+            <button type="button" className="moin-slip" key={id} lang="de" aria-label={`Убрать: ${item(id).de}`} onClick={() => takeBack(id)}>
               <span aria-hidden="true">{item(id).icon}</span> {item(id).de} × {n}
             </button>
           ))
@@ -2184,7 +2193,7 @@ export function Proofread({ c, value, seed, disabled, checked, change }: Game<"p
       </div>
       <div className="moin-proof-doc">
         <div className="kicker">Черновик · {c.author}</div>
-        <p lang="de" className="moin-gaps">
+        <p lang="de" className="moin-gaps moin-zone">
           {c.segments.map((seg, i) => {
             if (typeof seg === "string") return <Fragment key={i}>{seg}</Fragment>;
             const shown = String(record[seg.id] ?? seg.draft);
@@ -2211,6 +2220,7 @@ export function Proofread({ c, value, seed, disabled, checked, change }: Game<"p
           {slotOptions(activeSeg, seed).map((opt) => (
             <button
               type="button"
+              className="moin-slip"
               key={opt}
               lang="de"
               aria-pressed={(record[activeSeg.id] ?? activeSeg.draft) === opt}

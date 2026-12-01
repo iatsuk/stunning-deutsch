@@ -171,7 +171,7 @@ export function ChallengeView({
       {c.kind === "order" && (
         <div className="moin-order">
           <div
-            className="moin-sentence"
+            className="moin-sentence moin-zone"
             aria-label="Собранная фраза"
             aria-live="polite"
           >
@@ -179,6 +179,7 @@ export function ChallengeView({
               list.map((t, i) => (
                 <button
                   type="button"
+                  className="moin-slip"
                   disabled={disabled}
                   key={i}
                   onClick={() => change(list.filter((_, j) => j !== i))}
@@ -199,6 +200,7 @@ export function ChallengeView({
               return (
                 <button
                   type="button"
+                  className="moin-slip"
                   key={i}
                   disabled={disabled || used}
                   onClick={() => change([...list, t])}
@@ -226,6 +228,7 @@ export function ChallengeView({
               <div>
                 <button
                   type="button"
+                  className="moin-key"
                   aria-label={`Уменьшить ${i.text}`}
                   disabled={disabled || Number(record[i.id] ?? 0) <= 0}
                   onClick={() =>
@@ -239,6 +242,7 @@ export function ChallengeView({
                 </output>
                 <button
                   type="button"
+                  className="moin-key"
                   aria-label={`Добавить ${i.text}`}
                   disabled={disabled || Number(record[i.id] ?? 0) >= i.max}
                   onClick={() =>
@@ -258,6 +262,7 @@ export function ChallengeView({
             {c.label ?? (c.length > 2 ? "Номер телефона" : "Номер ячейки")}
             <input
               type="text"
+              className="moin-field"
               inputMode="numeric"
               autoComplete="off"
               disabled={disabled}
@@ -274,6 +279,7 @@ export function ChallengeView({
             {["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((n) => (
               <button
                 type="button"
+                className="moin-key"
                 key={n}
                 disabled={disabled || String(shown).length >= c.length}
                 onClick={() => {
@@ -286,6 +292,7 @@ export function ChallengeView({
             ))}
             <button
               type="button"
+              className="moin-key"
               disabled={disabled}
               aria-label="Удалить последнюю цифру"
               onClick={() => change(String(shown).slice(0, -1))}

@@ -316,9 +316,6 @@ html:has(.moin-page[data-theme="light"]) {
   gap: 8px;
   padding: 14px;
   align-items: center;
-  background: var(--bg);
-  border: 1px dashed var(--line-strong);
-  border-radius: 5px;
 }
 .moin-sentence > span {
   font-size: 13px;
@@ -341,9 +338,6 @@ html:has(.moin-page[data-theme="light"]) {
   max-width: 100%;
   padding: 8px;
   color: var(--text);
-  background: var(--panel-2);
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
   font: inherit;
 }
 .moin-practice-games {
@@ -361,17 +355,9 @@ html:has(.moin-page[data-theme="light"]) {
 }
 .moin-sentence button,
 .moin-tiles button {
-  padding: 10px 14px;
-  border: 1px solid var(--line-strong);
-  background: var(--panel-2);
-  border-radius: 4px;
   cursor: pointer;
   font-family: var(--serif);
   font-size: 17px;
-}
-.moin-sentence button {
-  border-color: var(--accent-line);
-  color: var(--accent);
 }
 .moin-sentence button span {
   font-family: var(--sans);
@@ -386,9 +372,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-dial input {
   font: inherit;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
   padding: 12px;
   min-width: 0;
   width: 100%;
@@ -410,9 +393,7 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-quantities button {
   width: 40px;
   height: 40px;
-  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--panel-2);
   cursor: pointer;
   font-size: 22px;
 }
@@ -443,10 +424,7 @@ html:has(.moin-page[data-theme="light"]) {
   gap: 8px;
 }
 .moin-keypad button {
-  background: var(--panel-2);
-  border: 1px solid var(--line-strong);
   padding: 10px;
-  border-radius: 4px;
   cursor: pointer;
   font-family: var(--mono);
   font-size: 20px;
@@ -550,18 +528,9 @@ html:has(.moin-page[data-theme="light"]) {
   align-items: center;
   gap: 8px;
   min-height: 52px;
-  padding: 8px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
   font-size: 15px;
   text-align: left;
   cursor: pointer;
-}
-.moin-matches button[aria-pressed="true"],
-.moin-tiles button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
 }
 .moin-matches button[data-joined] {
   border-color: var(--accent-line);
@@ -650,10 +619,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-verdict li {
   display: grid;
   gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
 }
 .moin-verdict p {
   margin: 0;
@@ -690,9 +655,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-gaps {
   margin: 0 0 16px;
   padding: 14px 16px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 5px;
-  background: var(--bg);
   font-family: var(--serif);
   font-size: 19px;
   line-height: 2.3;
@@ -725,8 +687,6 @@ html:has(.moin-page[data-theme="light"]) {
   display: flex;
   flex-direction: column;
   min-height: 118px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 6px;
   overflow: hidden;
 }
 .moin-bin > button {
@@ -754,9 +714,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-bin > div button {
   min-height: 38px;
   padding: 6px 8px;
-  border: 1px solid var(--accent-line);
-  border-radius: 4px;
-  background: transparent;
   color: var(--accent);
   font-family: var(--serif);
   font-size: 15px;
@@ -839,9 +796,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-calendar button {
   min-height: 44px;
   min-width: 44px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-2);
   font-family: var(--mono);
   font-size: 15px;
   cursor: pointer;
@@ -924,9 +878,6 @@ html:has(.moin-page[data-theme="light"]) {
   align-items: center;
   margin-top: 12px;
   padding: 10px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 6px;
-  background: var(--bg);
 }
 .moin-tray span {
   font-size: 13px;
@@ -949,11 +900,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-days button {
   min-width: 0;
 }
-.moin-calendar button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
 @media (prefers-reduced-motion: reduce) {
   .moin-walker {
     transition: none;
@@ -963,9 +909,6 @@ html:has(.moin-page[data-theme="light"]) {
   display: grid;
   gap: 12px;
   padding: 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
 }
 .moin-write .kicker {
   font-size: 10px;
@@ -981,10 +924,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-oral-typed input {
   width: 100%;
   min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--serif);
   font-size: 18px;
@@ -999,9 +938,6 @@ html:has(.moin-page[data-theme="light"]) {
   min-width: 0;
   min-height: 42px;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel);
   font-family: var(--serif);
   font-size: 17px;
   cursor: pointer;
@@ -1019,9 +955,6 @@ html:has(.moin-page[data-theme="light"]) {
   justify-self: start;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--panel-2);
   font-size: 14px;
   cursor: pointer;
 }
@@ -1072,9 +1005,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-odd button {
   min-height: 62px;
   padding: 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
   font-family: var(--serif);
   font-size: 15px;
   line-height: 1.2;
@@ -1092,13 +1022,6 @@ html:has(.moin-page[data-theme="light"]) {
   font-size: 11px;
   color: var(--muted);
 }
-.moin-bingo [data-done],
-.moin-odd [data-done],
-.moin-scene-grid [data-done] {
-  border-color: var(--ok);
-  background: var(--ok-soft);
-  cursor: default;
-}
 .moin-scene-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1107,9 +1030,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-scene-grid button {
   min-height: 84px;
   padding: 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
   cursor: pointer;
 }
 .moin-scene-grid button > span {
@@ -1165,15 +1085,6 @@ html:has(.moin-page[data-theme="light"]) {
   padding: 0;
   list-style: none;
 }
-.moin-speak li {
-  padding: 12px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
-}
-.moin-speak li[data-done] {
-  border-color: var(--ok);
-}
 .moin-speak li small {
   display: block;
   font-size: 13px;
@@ -1195,14 +1106,12 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-speak-tools > button:not(.primary) {
   min-height: 42px;
   padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: transparent;
   font-size: 14px;
   cursor: pointer;
 }
 .moin-speak-tools > button[aria-pressed="true"] {
   border-color: var(--bad);
+  background: var(--bad-soft);
   color: var(--bad);
 }
 .moin-boat {
@@ -1221,9 +1130,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-docks button {
   width: 100%;
   min-height: 62px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
   font-family: var(--serif);
   font-size: 22px;
   cursor: pointer;
@@ -1378,9 +1284,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-oral-card {
   margin-bottom: 14px;
   padding: 18px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--panel-2);
   font-family: var(--serif);
   font-size: 22px;
   line-height: 1.3;
@@ -3256,7 +3159,7 @@ html:has(.moin-drawer[open]) {
 /* Вкладыш — документ, ряд или панель внутри карточки игры. */
 .moin-box {
   padding: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 3px;
   background: var(--panel-2);
 }
@@ -3285,25 +3188,6 @@ html:has(.moin-drawer[open]) {
 /* Главная кнопка курса — прямоугольник со скруглением, как в карточках блокнота. */
 .moin-page .primary {
   border-radius: 8px;
-}
-/* Слова для сборки и сортировки — бумажные полоски. */
-.moin-sentence button,
-.moin-tiles button {
-  border-color: var(--slip-edge);
-  border-radius: 2px;
-  background: var(--slip);
-  box-shadow: 0 1px 0 var(--slip-edge), 0 2px 3px var(--inset-shadow);
-}
-/* Поле сборки фразы и причалы для артиклей — пунктирные ячейки. */
-.moin-sentence {
-  border-color: var(--dash);
-  border-radius: 7px;
-  background: var(--zone);
-}
-.moin-docks button {
-  border-style: dashed;
-  border-radius: 7px;
-  background: var(--zone);
 }
 /* Правило в курсе — лист из картотеки со скрепкой; в тёмной теме он остаётся светлым.
    В справочнике нет .moin-page, и там остаётся простая карточка из rule-card.css. */

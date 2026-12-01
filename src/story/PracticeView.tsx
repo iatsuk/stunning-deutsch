@@ -114,7 +114,7 @@ export function PracticeView({
           <h2>{kind ? KIND_NAMES[kind] : "Игры без сюжета"}</h2>
           <label className="moin-practice-filter">
             Главы
-            <select value={filter} onChange={(e) => {
+            <select className="moin-field" value={filter} onChange={(e) => {
               stopAudio();
               setFilter(Number(e.target.value));
               setKind(null);
@@ -127,7 +127,7 @@ export function PracticeView({
             <>
               <div className="moin-tiles moin-practice-games">
                 {games.filter((g) => g.node.c.kind === kind).map((g) => (
-                  <button type="button" key={`${g.scene}-${g.key}`} onClick={() => {
+                  <button type="button" className="moin-slip" key={`${g.scene}-${g.key}`} onClick={() => {
                     stopAudio();
                     setSelected(g);
                     setFinished(false);
@@ -144,7 +144,7 @@ export function PracticeView({
               <h3>Слова и фразы</h3>
               <div className="moin-tiles moin-practice-games">
                 {mechs.map((m) => (
-                  <button type="button" key={m} onClick={() => {
+                  <button type="button" className="moin-slip" key={m} onClick={() => {
                     stopAudio();
                     setMech(m);
                   }}>{FRAMES[m].title}</button>
@@ -154,7 +154,7 @@ export function PracticeView({
               <h3>Игры сцен</h3>
               <div className="moin-tiles moin-practice-games">
                 {kinds.map((k) => (
-                  <button type="button" key={k} onClick={() => {
+                  <button type="button" className="moin-slip" key={k} onClick={() => {
                     stopAudio();
                     setKind(k);
                   }}>

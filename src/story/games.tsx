@@ -127,7 +127,7 @@ function Together({ model, own }: { model?: string; own?: string }) {
     setOn(true);
   }
   return (
-    <button type="button" aria-pressed={on} onClick={toggle}>
+    <button type="button" className="moin-key" aria-pressed={on} onClick={toggle}>
       {on ? "■ Стоп" : "▶ Вместе с образцом"}
     </button>
   );
@@ -161,6 +161,7 @@ export function Pairs({
         {c.left.map((i, n) => (
           <button
             type="button"
+            className="moin-slip"
             key={i.id}
             disabled={disabled}
             aria-pressed={active === i.id}
@@ -179,6 +180,7 @@ export function Pairs({
         {right.map((r) => (
           <button
             type="button"
+            className="moin-slip"
             key={r.id}
             disabled={disabled}
             data-joined={number(r.id) > 0 || undefined}
@@ -296,7 +298,7 @@ export function Verdict({
           record[item.id] &&
           (record[item.id] === "yes") !== item.answer;
         return (
-          <li key={item.id} data-wrong={wrong || undefined}>
+          <li key={item.id} className="moin-box" data-wrong={wrong || undefined}>
             <p lang={lang(item.text)}>{item.text}</p>
             <div role="group" aria-label={item.text}>
               {(["yes", "no"] as const).map((stamp, i) => (
@@ -348,7 +350,7 @@ export function Gaps({
   let gap = -1;
   return (
     <>
-      <p className="moin-gaps" lang="de">
+      <p className="moin-gaps moin-zone" lang="de">
         {c.parts.map((part, i) => {
           if (part !== null) return <Fragment key={i}>{part}</Fragment>;
           const index = ++gap;
@@ -377,6 +379,7 @@ export function Gaps({
         {bank.map((word) => (
           <button
             type="button"
+            className="moin-slip"
             key={word}
             lang="de"
             disabled={disabled || filled.includes(word)}
@@ -420,6 +423,7 @@ export function Sort({
           pool.map((card) => (
             <button
               type="button"
+              className="moin-slip"
               key={card.id}
               lang={lang(card.text)}
               disabled={disabled}
@@ -436,7 +440,7 @@ export function Sort({
       </div>
       <div className="moin-bins">
         {c.bins.map((bin) => (
-          <div className="moin-bin" key={bin.id}>
+          <div className="moin-bin moin-zone" key={bin.id}>
             <button
               type="button"
               lang={lang(bin.text)}
@@ -455,6 +459,7 @@ export function Sort({
                 .map((card) => (
                   <button
                     type="button"
+                    className="moin-slip"
                     key={card.id}
                     lang={lang(card.text)}
                     disabled={disabled}
@@ -601,6 +606,7 @@ export function ClockGame({ c, value, disabled, change }: Game<"clock">) {
           <span>Часы</span>
           <button
             type="button"
+            className="moin-key"
             disabled={disabled}
             aria-label="На час назад"
             onClick={() => shift(-60)}
@@ -609,6 +615,7 @@ export function ClockGame({ c, value, disabled, change }: Game<"clock">) {
           </button>
           <button
             type="button"
+            className="moin-key"
             disabled={disabled}
             aria-label="На час вперёд"
             onClick={() => shift(60)}
@@ -620,6 +627,7 @@ export function ClockGame({ c, value, disabled, change }: Game<"clock">) {
           <span>Минуты</span>
           <button
             type="button"
+            className="moin-key"
             disabled={disabled}
             aria-label={`Убавить ${c.step} минут`}
             onClick={() => shift(-c.step)}
@@ -628,6 +636,7 @@ export function ClockGame({ c, value, disabled, change }: Game<"clock">) {
           </button>
           <button
             type="button"
+            className="moin-key"
             disabled={disabled}
             aria-label={`Добавить ${c.step} минут`}
             onClick={() => shift(c.step)}
@@ -713,7 +722,7 @@ export function Coins({ c, value, disabled, change }: Game<"coins">) {
           </button>
         ))}
       </div>
-      <div className="moin-tray" aria-label="На сдачу">
+      <div className="moin-tray moin-zone" aria-label="На сдачу">
         {c.coins.flatMap((coin) =>
           Array.from({ length: count(coin) }, (_, i) => (
             <button
@@ -754,6 +763,7 @@ export function Calendar({
         {c.months.map((m) => (
           <button
             type="button"
+            className="moin-key"
             key={m.name}
             lang="de"
             disabled={disabled}
@@ -770,6 +780,7 @@ export function Calendar({
           return (
             <button
               type="button"
+              className="moin-key"
               key={day}
               disabled={disabled}
               aria-pressed={chosen}
@@ -814,6 +825,7 @@ export function UmlautKeys({
       {UMLAUTS.map((letter) => (
         <button
           type="button"
+          className="moin-key"
           key={letter}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => insert(letter)}
@@ -846,7 +858,7 @@ export function Write({
   const record = asRecord(value);
   const field = useRef<HTMLInputElement | null>(null);
   return (
-    <div className="moin-write">
+    <div className="moin-write moin-box">
       <div className="kicker">{c.title}</div>
       {c.fields.map((f) => {
         const wrong =
@@ -856,6 +868,7 @@ export function Write({
             <span lang="de">{f.label}</span>
             <input
               {...textInput}
+              className="moin-field"
               data-field={f.id}
               disabled={disabled}
               value={String(record[f.id] ?? "")}
@@ -924,6 +937,7 @@ function Dictation({
       {showRu && ru && !done && <small>{ru}</small>}
       <input
         {...textInput}
+        className="moin-field"
         ref={field}
         aria-label="Запишите услышанное"
         disabled={done}
@@ -939,7 +953,7 @@ function Dictation({
         <UmlautKeys field={field} apply={(_, value) => setText(value)} />
       )}
       {!done && (
-        <button type="submit" disabled={!text.trim()}>
+        <button type="submit" className="moin-key" disabled={!text.trim()}>
           Проверить
         </button>
       )}
@@ -1014,6 +1028,7 @@ export function Bingo({
           return (
             <button
               type="button"
+              className="moin-slip"
               key={word}
               lang="de"
               disabled={disabled || done}
@@ -1074,6 +1089,7 @@ export function Scene({
           return (
             <button
               type="button"
+              className="moin-slip"
               key={word}
               disabled={disabled || done}
               data-done={done || undefined}
@@ -1122,6 +1138,7 @@ function OddRound({
         {words.map((word) => (
           <button
             type="button"
+            className="moin-slip"
             key={word}
             lang="de"
             disabled={right || missed.includes(word)}
@@ -1230,6 +1247,7 @@ function LetterWord({
           {pool.map((letter, i) => (
             <button
               type="button"
+              className="moin-slip"
               key={i}
               disabled={used.includes(i)}
               data-wrong={miss === i || undefined}
@@ -1334,7 +1352,7 @@ function useRecorder() {
 function RecordButton({ rec }: { rec: ReturnType<typeof useRecorder> }) {
   if (!rec.available) return null;
   return (
-    <button type="button" aria-pressed={rec.recording} onClick={rec.toggle}>
+    <button type="button" className="moin-key" aria-pressed={rec.recording} onClick={rec.toggle}>
       {rec.recording ? "■ Стоп" : "● Записать себя"}
     </button>
   );
@@ -1355,7 +1373,7 @@ function SpeakLine({
   // Без голоса фраза записывается на слух: текст скрыт, иначе это было бы переписывание.
   if (quiet && !done)
     return (
-      <li>
+      <li className="moin-box">
         <Dictation
           de={line}
           ru={wordInfo(line)?.ru}
@@ -1366,7 +1384,7 @@ function SpeakLine({
       </li>
     );
   return (
-    <li data-done={done || undefined}>
+    <li className="moin-box" data-done={done || undefined}>
       <div>
         <Word word={line} />
         <small>{wordInfo(line)?.ru}</small>
@@ -1481,6 +1499,7 @@ export function Docks({
           <div key={article} data-gender={article}>
             <button
               type="button"
+              className="moin-zone"
               lang="de"
               disabled={disabled}
               onClick={() => tap(article)}
@@ -1553,6 +1572,7 @@ function GullRound({
         {options.map((option) => (
           <button
             type="button"
+            className="moin-slip"
             key={option}
             lang="de"
             onClick={() => onPick(option)}
@@ -1822,7 +1842,7 @@ export function Letter({
           </p>
         ))}
       </div>
-      <div className="moin-write">
+      <div className="moin-write moin-box">
         <div className="kicker">Письмо · {c.to}</div>
         {c.fields.map((f) => {
           const wrong = checked && !disabled && verdict(f) !== "right";
@@ -1831,6 +1851,7 @@ export function Letter({
               <span lang="de">{f.label}</span>
               <input
                 {...textInput}
+                className="moin-field"
                 data-field={f.id}
                 disabled={disabled}
                 value={text(f.id)}
@@ -1899,7 +1920,7 @@ function OralTurn({
       <p>{round.task}</p>
       {round.card && (
         <div
-          className="moin-oral-card"
+          className="moin-oral-card moin-box"
           lang="de"
           data-picture={!/\p{L}/u.test(round.card) || undefined}
         >
@@ -1943,6 +1964,7 @@ function OralTurn({
             </button>
             <button
               type="button"
+              className="moin-key"
               onClick={() => {
                 stopAudio();
                 rec.clear();
@@ -1960,6 +1982,7 @@ function OralTurn({
               <span>Ваш ответ</span>
               <input
                 {...textInput}
+                className="moin-field"
                 value={typed}
                 onChange={(event) => setTyped(event.target.value)}
               />
@@ -1973,7 +1996,7 @@ function OralTurn({
             </span>
           )}
           {round.hint && !hint && (
-            <button type="button" onClick={() => setHint(true)}>
+            <button type="button" className="moin-key" onClick={() => setHint(true)}>
               Начало фразы
             </button>
           )}
