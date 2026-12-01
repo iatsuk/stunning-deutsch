@@ -440,6 +440,7 @@ export function Sort({
             <button
               type="button"
               lang={lang(bin.text)}
+              data-gender={bin.gender}
               disabled={disabled || !active}
               aria-label={
                 active ? `Положить ${active.text} в ${bin.text}` : bin.text

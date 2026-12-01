@@ -118,7 +118,8 @@ export type Challenge =
   | { kind: "gaps"; parts: (string | null)[]; bank: string[]; answer: string[] }
   | {
       kind: "sort";
-      bins: { id: string; text: string }[];
+      /** gender — род, если корзина — артикль: подпись окрашена цветом рода (m, f, n — как data-gender темы). */
+      bins: { id: string; text: string; gender?: "m" | "f" | "n" }[];
       cards: { id: string; text: string; icon?: string }[];
       answer: Record<string, string>;
     }

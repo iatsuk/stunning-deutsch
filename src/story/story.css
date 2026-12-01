@@ -18,6 +18,21 @@ html:has(.moin-page) {
   --dot: rgb(236 232 224 / 9%);
   --control: #272b32;
   --sheet-shadow: 0 12px 28px -8px rgb(0 0 0 / 70%);
+  --card: #1c1f25;
+  --card-rule: #4f6f96;
+  --slip: #2a2e36;
+  --slip-edge: #4a4f5c;
+  --inset-shadow: rgb(0 0 0 / 24%);
+  --zone: #1e2127;
+  --dash: #7a7f89;
+  --rule-paper: #f5efe3;
+  --rule-paper-edge: #f5efe3;
+  --rule-lines: rgb(157 187 224 / 40%);
+  --rule-shadow: 0 6px 18px rgb(0 0 0 / 50%);
+  --clip-edge: #373941;
+  --clip-bright: #c5c8cf;
+  --clip-mid: #737982;
+  --clip-shadow: rgb(0 0 0 / 62%);
   --photo-mat: #39383a;
   --photo-edge: #515053;
   --photo-shadow: 0 2px 4px rgb(0 0 0 / 36%), 0 8px 17px -5px rgb(0 0 0 / 58%);
@@ -61,8 +76,10 @@ html:has(.moin-page) {
   --nb-o3: .69;
 }
 /* Светлая тема курса — бумажный блокнот. Страница курса ставит выбранную тему на свой <main>
-   (src/story/theme.ts), поэтому остальной сайт остаётся тёмным, а окна <dialog> берут тему сами. */
-html:has(.moin-page[data-theme="light"]) {
+   (src/story/theme.ts), поэтому остальной сайт остаётся тёмным, а окна <dialog> берут тему сами.
+   Карточка правила — светлый лист и в тёмной теме, поэтому общие цвета светлой темы действуют и внутри неё. */
+html:has(.moin-page[data-theme="light"]),
+html:has(.moin-page) .moin-rule {
   color-scheme: light;
   --bg: #e9e3d8;
   --panel: #fbf8f1;
@@ -93,6 +110,9 @@ html:has(.moin-page[data-theme="light"]) {
   --de-ink: #4a3a1c;
   --de-word: #4a3a1c;
   --de-word-line: #a38c5a;
+}
+/* Бумага, предметы и детали страницы в светлой теме. */
+html:has(.moin-page[data-theme="light"]) {
   --topbar-bg: rgb(233 227 216 / 0.9);
   --notebook-line: #d8cfc0;
   --page: #fbf8f1;
@@ -140,6 +160,21 @@ html:has(.moin-page[data-theme="light"]) {
   --nb-o1: .22;
   --nb-o2: .19;
   --nb-o3: .42;
+  --card: #fffdf8;
+  --card-rule: #9dbbe0;
+  --slip: #f6efe1;
+  --slip-edge: #cbb68a;
+  --inset-shadow: rgb(63 52 41 / 8%);
+  --zone: #fcf9f2;
+  --dash: #8d8171;
+  --rule-paper: #fffdf7;
+  --rule-paper-edge: #e0d6c4;
+  --rule-lines: rgb(157 187 224 / 35%);
+  --rule-shadow: 0 1px 2px rgb(43 38 32 / 12%), 0 6px 14px rgb(43 38 32 / 10%);
+  --clip-edge: #4c504e;
+  --clip-bright: #f3f5ef;
+  --clip-mid: #9b9e97;
+  --clip-shadow: rgb(22 24 24 / 32%);
 }
 .moin-stamp {
   margin: 4px 0 0 auto;
@@ -700,6 +735,10 @@ html:has(.moin-page[data-theme="light"]) {
   font-family: var(--serif);
   font-size: 16px;
   cursor: pointer;
+}
+/* Корзина-артикль подписана цветом рода: --g задаёт data-gender (src/styles/theme.css). */
+.moin-bin > button[data-gender] {
+  color: var(--g);
 }
 .moin-bin > button:not(:disabled):hover {
   background: var(--accent-soft);
@@ -3154,4 +3193,111 @@ html:has(.moin-drawer[open]) {
 .moin-gullword-keys button:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+/* ───────────── Набор деталей блокнота: карточка задания, полоска слова, ячейка, кнопка, правило ───────────── */
+/* Игра в сцене — карточка из картотеки: условие отчёркнуто синей линейкой. */
+.moin-play-game {
+  padding: 14px 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--card);
+  box-shadow: 0 1px 2px var(--inset-shadow), 0 3px 8px var(--inset-shadow);
+}
+.moin-play-game > .moin-play-ask {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--card-rule);
+}
+.moin-play-game .moin-play-next {
+  justify-self: stretch;
+  min-height: 44px;
+}
+/* Главная кнопка курса — прямоугольник со скруглением, как в карточках блокнота. */
+.moin-page .primary {
+  border-radius: 8px;
+}
+/* Слова для сборки и сортировки — бумажные полоски. */
+.moin-sentence button,
+.moin-tiles button {
+  border-color: var(--slip-edge);
+  border-radius: 2px;
+  background: var(--slip);
+  box-shadow: 0 1px 0 var(--slip-edge), 0 2px 3px var(--inset-shadow);
+}
+/* Поле сборки фразы и причалы для артиклей — пунктирные ячейки. */
+.moin-sentence {
+  border-color: var(--dash);
+  border-radius: 7px;
+  background: var(--zone);
+}
+.moin-docks button {
+  border-style: dashed;
+  border-radius: 7px;
+  background: var(--zone);
+}
+/* Правило в курсе — лист из картотеки со скрепкой; в тёмной теме он остаётся светлым.
+   В справочнике карточка прежняя: там нет .moin-page. */
+html:has(.moin-page) .moin-rule {
+  position: relative;
+  isolation: isolate;
+  margin-top: 22px;
+}
+html:has(.moin-page) .moin-rule-card {
+  position: relative;
+  z-index: 1;
+  border-color: var(--rule-paper-edge);
+  border-radius: 3px;
+  background: var(--rule-paper);
+  box-shadow: var(--rule-shadow);
+  color: var(--text);
+}
+/* Строки картотеки — под тезисом; объяснение и таблица ниже идут по чистому листу. */
+html:has(.moin-page) .moin-rule-card summary {
+  background-image: linear-gradient(var(--rule-paper), var(--rule-paper)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 21px, var(--rule-lines) 21px, var(--rule-lines) 22px);
+  background-size: 100% 44px, auto;
+  background-repeat: no-repeat, repeat;
+  background-position: 0 0, 0 43px;
+}
+/* Подпись идёт в строку с треугольником раскрытия и отчёркнута линейкой до края карточки. */
+html:has(.moin-page) .moin-rule-card summary .kicker {
+  display: inline-block;
+  width: calc(100% - 1.2em);
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  border-bottom: 1.5px solid #9dbbe0;
+  color: var(--muted);
+}
+html:has(.moin-page) .moin-rule-point {
+  line-height: 22px;
+}
+html:has(.moin-page) .moin-clip {
+  position: absolute;
+  top: -11px;
+  right: 15px;
+  display: block;
+  width: 24px;
+  height: 45px;
+  overflow: visible;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+.moin-clip-back {
+  z-index: 0;
+}
+.moin-clip-front {
+  z-index: 2;
+}
+.moin-wire-outline {
+  stroke: var(--clip-edge);
+  stroke-width: 2.8;
+}
+.moin-wire-glint {
+  stroke: var(--clip-bright);
+  stroke-width: 0.54;
+}
+.moin-wire-shadow {
+  stroke: var(--clip-shadow);
+  stroke-width: 3;
+  filter: blur(0.75px);
 }

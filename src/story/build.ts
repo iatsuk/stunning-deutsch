@@ -82,10 +82,10 @@ export const spot = (title: string, text: string[], answer: string[]): Challenge
   };
   return { kind: "spot", title, lines, answer: answer.map(id) };
 };
-/** Раскладка карточек: [id, текст, корзина, значок?]. */
-export const sort = (bins: [string, string][], cards: [string, string, string, string?][]): Challenge => ({
+/** Раскладка карточек: корзины [id, текст, род?], карточки [id, текст, корзина, значок?]. */
+export const sort = (bins: [string, string, ("m" | "f" | "n")?][], cards: [string, string, string, string?][]): Challenge => ({
   kind: "sort",
-  bins: bins.map(([id, text]) => ({ id, text })),
+  bins: bins.map(([id, text, gender]) => ({ id, text, ...(gender ? { gender } : {}) })),
   cards: cards.map(([id, text, , icon]) => ({ id, text, ...(icon ? { icon } : {}) })),
   answer: Object.fromEntries(cards.map(([id, , bin]) => [id, bin])),
 });

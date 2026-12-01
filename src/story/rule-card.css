@@ -14,6 +14,10 @@
 .moin-rule-point {
   display: block;
 }
+/* Скрепку показывает только курс (src/story/story.css); в справочнике карточка без неё. */
+.moin-clip {
+  display: none;
+}
 /* Узкая таблица прокручивается: немецкие слова в ней нельзя рвать посередине. */
 .moin-rule-card .gtable {
   overflow-wrap: normal;
