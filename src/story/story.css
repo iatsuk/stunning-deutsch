@@ -212,6 +212,7 @@ html:has(.moin-page[data-theme="light"]) {
 /* Полоска — немецкое слово или фраза, которую нажимают или кладут. */
 .moin-slip {
   padding: 10px 14px;
+  hyphens: auto;
   border: 1px solid var(--slip-edge);
   border-radius: 2px;
   background: var(--slip);
@@ -230,6 +231,7 @@ html:has(.moin-page[data-theme="light"]) {
 /* Клавиша — управление без слова: стрелки, плюс и минус, цифры, умлауты, «Пуск». */
 .moin-key {
   border: 1px solid var(--line-strong);
+  hyphens: auto;
   border-radius: 8px;
   background: var(--control);
   cursor: pointer;
@@ -725,6 +727,7 @@ html:has(.moin-page[data-theme="light"]) {
   color: var(--accent);
   font: inherit;
   line-height: 1.2;
+  hyphens: auto;
   cursor: pointer;
 }
 .moin-gap[data-active] {
@@ -1066,6 +1069,13 @@ html:has(.moin-page[data-theme="light"]) {
   overflow-wrap: anywhere;
   cursor: pointer;
 }
+@media (max-width: 360px) {
+  .moin-bingo button,
+  .moin-odd button {
+    padding: 6px 3px;
+    font-size: 14px;
+  }
+}
 .moin-bingo small,
 .moin-odd small,
 .moin-scene-grid small {
@@ -1312,6 +1322,7 @@ html:has(.moin-page[data-theme="light"]) {
     grid-auto-columns: minmax(0, 1fr);
   }
   .moin-reels output {
+    hyphens: auto;
     overflow-wrap: anywhere;
   }
 }
@@ -2174,6 +2185,10 @@ html:has(.moin-drawer[open]) {
     repeating-linear-gradient(91deg, rgb(255 255 255 / 17%) 0 0.45px, transparent 1px 3.8px),
     var(--tape);
 }
+/* Время на часах — одно целое: 12:00 не переносится. */
+.moin-scene .clock-digital {
+  white-space: nowrap;
+}
 /* Ячейки действий сцены — на всю ширину под шапкой: каждое действие заполняет свою,
    пройденная ячейка открывает свой момент, как шаги основной игры. */
 .moin-play-cells {
@@ -2365,10 +2380,13 @@ html:has(.moin-drawer[open]) {
   display: grid;
   gap: 10px;
 }
+/* Колонки таблицы — по ширине целых слов: сцена разрешает рвать слово где угодно, и без этого таблица
+   сжимала дни недели до одной буквы в строке. */
 .moin-planner {
   border-collapse: collapse;
   margin: 4px 0 8px;
   font-size: 14px;
+  overflow-wrap: normal;
 }
 .moin-planner th {
   padding: 4px 6px;
@@ -2570,6 +2588,11 @@ html:has(.moin-drawer[open]) {
   gap: 8px;
   margin: 10px 0;
 }
+@media (max-width: 360px) {
+  .moin-spy {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .moin-spy button {
   display: grid;
   justify-items: center;
@@ -2577,6 +2600,7 @@ html:has(.moin-drawer[open]) {
   padding: 8px 4px 6px;
   border: 1px solid var(--line-strong);
   border-radius: 3px;
+  hyphens: auto;
   background: #e9e3d3;
   color: #2b2f36;
   font-family: var(--serif);
