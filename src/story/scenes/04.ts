@@ -66,7 +66,7 @@ const stands: SceneNode[] = [
     t: "game",
     rule: ["essen/akkusativ-3"],
     task: "Матео разливает напитки и путает артикли. Разложите заказы: einen, eine или ein?",
-    hint: "Меняется только мужской род: der Kaffee → einen Kaffee. die Cola → eine Cola, das Wasser → ein Wasser.",
+    hint: "Из артиклей меняется только мужской род: der Kaffee → einen Kaffee. die Cola → eine Cola, das Wasser → ein Wasser.",
     c: sort([["einen", "einen …"], ["eine", "eine …"], ["ein", "ein …"]], [
       ["kaffee", "Kaffee", "einen", "☕"],
       ["tee", "Tee", "einen", "🍵"],
