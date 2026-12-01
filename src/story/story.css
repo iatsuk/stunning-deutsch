@@ -1723,7 +1723,7 @@ html:has(.moin-drawer[open]) {
 .moin-notebook > .kicker {
   margin: 22px 0 6px;
 }
-/* Шапка сцены: место в курсе, а справа блокнот и меню. Нажатие по месту копирует его для отзыва. */
+/* Шапка сцены: глава, а справа блокнот и меню. */
 /* Пружина — полоса витков с постоянным шагом 15 px: ширина округляется вниз до целого витка, чтобы у края
    не было обрезанного. Закладка — в левом углу, где витков нет. */
 .moin-binding {
@@ -1756,24 +1756,15 @@ html:has(.moin-drawer[open]) {
 .moin-scene-place {
   flex: 1;
   min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  margin: 0;
   padding: 6px 0;
-  border: 0;
-  background: none;
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
-  text-align: left;
-  cursor: copy;
+  color: var(--muted);
   user-select: text;
 }
-.moin-scene-place svg {
-  flex: none;
-}
 .moin-scene-place span[role="status"] {
-  color: var(--muted);
+  color: var(--text);
 }
 .moin-head-button {
   display: grid;

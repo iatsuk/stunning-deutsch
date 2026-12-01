@@ -237,8 +237,29 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
   }, [theme]);
   // Открытая панель поверх страницы: меню курса или блокнот.
   const [panel, setPanel] = useState<"menu" | "notebook">();
-  // Какое место уже в буфере обмена: у другого места отметки нет.
-  const [copied, setCopied] = useState<string>();
+  // Что скопировала клавиша места и удалось ли: шапка показывает это пару секунд.
+  const [copied, setCopied] = useState<{ text: string; ok: boolean }>();
+  // Полное место (глава, сцена, действие) нужно только для отзыва автору, поэтому его копирует клавиша
+  // Alt+Shift+C, а игроку в шапке хватает главы. Место берётся из шапки: номер действия знает только сцена.
+  useEffect(() => {
+    const copyPlace = (e: KeyboardEvent) => {
+      if (!e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey || e.code !== "KeyC") return;
+      const text = document.querySelector<HTMLElement>(".moin-scene-head")?.dataset.place;
+      if (!text) return;
+      e.preventDefault();
+      const done = (ok: boolean) => () => setCopied({ text, ok });
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done(true), done(false));
+      else done(false)();
+    };
+    window.addEventListener("keydown", copyPlace);
+    return () => window.removeEventListener("keydown", copyPlace);
+  }, []);
+  useEffect(() => {
+    if (!copied) return;
+    // Не скопированное место висит дольше: его надо успеть выделить руками.
+    const hide = setTimeout(() => setCopied(undefined), copied.ok ? 2500 : 10000);
+    return () => clearTimeout(hide);
+  }, [copied]);
   const [tab, setTab] = useState<NotebookTab>("chapter");
   useEffect(() => {
     setPlaybackRate(slow ? SLOW_RATE : 1);
@@ -390,35 +411,19 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
     });
   }
 
-  // Место в курсе одной строкой: по нему игрок сообщает, о каком моменте речь, одним нажатием.
   const place = `Глава ${ci + 1} · Сцена ${save.at - first + 1}`;
-  function copyPlace(address: string, text: HTMLElement) {
-    // Браузер может не дать доступа к буферу: тогда место выделяется, и его копирует ⌘C / Ctrl+C.
-    const select = () => window.getSelection()?.selectAllChildren(text);
-    if (!navigator.clipboard) return select();
-    navigator.clipboard.writeText(address).then(() => setCopied(address), select);
-  }
-  /** Шапка сцены: место, а справа блокнот и меню курса. Номер действия знает только сцена. */
+  /** Шапка сцены: глава, а справа блокнот и меню курса. Полное место лежит в data-place для клавиши места. */
   function headLine(action?: number) {
-    const address = action ? `${place} · Действие ${action}` : place;
     return (
-      <div className="moin-scene-head">
-        <button
-          type="button"
-          className="moin-scene-place"
-          title="Скопировать место"
-          onClick={(e) => copyPlace(address, e.currentTarget.firstElementChild as HTMLElement)}
-        >
-          <span>{address}</span>
-          {copied === address ? (
-            <span role="status"> ✓ скопировано</span>
+      <div className="moin-scene-head" data-place={action ? `${place} · Действие ${action}` : place}>
+        <p className="moin-scene-place">
+          {copied ? (
+            // Без доступа к буферу место остаётся на виду: его можно выделить и скопировать руками.
+            <span role="status">{copied.ok ? "✓ скопировано: " : "скопируйте: "}{copied.text}</span>
           ) : (
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
-              <rect x="5.25" y="5.25" width="8" height="8" rx="1.5" />
-              <path d="M10.75 5.25v-1a1.5 1.5 0 0 0-1.5-1.5h-5a1.5 1.5 0 0 0-1.5 1.5v5a1.5 1.5 0 0 0 1.5 1.5h1" />
-            </svg>
+            `Глава ${ci + 1} · ${chapters[ci].title}`
           )}
-        </button>
+        </p>
         <button type="button" className="moin-head-button" aria-label="Блокнот" onClick={() => setPanel("notebook")}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M6 3.5h10.5A2.5 2.5 0 0 1 19 6v14.5H7.5A2.5 2.5 0 0 1 5 18V4.5a1 1 0 0 1 1-1zM5 18a2.5 2.5 0 0 1 2.5-2.5H19M14 3.5v6l-2-1.5-2 1.5v-6" />
