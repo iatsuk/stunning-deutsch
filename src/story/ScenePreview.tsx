@@ -21,7 +21,7 @@ import { RuleCard } from "./RuleCard";
 import { Drawer } from "./Drawer";
 import { NotebookEdge } from "./NotebookEdge";
 import { VOICE_KEY, voiceOn } from "./sfx";
-import { currentTheme } from "./theme";
+import { DARK_QUERY, readChoice, resolveTheme, saveChoice, systemDark, type ThemeChoice } from "./theme";
 import { caseNotes, dossier } from "./casebook";
 import { CaseNotes, Dossier, Newspaper, NoteList, Postcards } from "./CaseView";
 import { newspaper } from "./newspaper";
@@ -55,6 +55,8 @@ const saveOn = (key: string, on: boolean) => {
   }
 };
 const chapters = sceneChapters;
+/** Выбор темы в меню курса. */
+const THEMES: [ThemeChoice, string][] = [["system", "Как в системе"], ["light", "Светлая"], ["dark", "Тёмная"]];
 /** Вкладки блокнота: текущая глава, всё дело по главам, досье героев, открытки о Германии. */
 const NOTEBOOK_TABS = [["chapter", "Глава"], ["case", "Всё дело"], ["dossier", "Досье"], ["postcards", "Открытки"]] as const;
 /** Газета выходит, когда пройдена глава 12. */
@@ -211,7 +213,17 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
   const [quiet, setQuiet] = useState(() => readOn(QUIET));
   const [slow, setSlow] = useState(() => readOn(SLOW));
   const [voice, setVoice] = useState(voiceOn);
-  const [theme] = useState(currentTheme);
+  const [themeChoice, setThemeChoice] = useState(readChoice);
+  const [darkSystem, setDarkSystem] = useState(systemDark);
+  // При «как в системе» тема меняется вместе с системной: например, вечером телефон переходит на тёмную.
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const query = matchMedia(DARK_QUERY);
+    const follow = () => setDarkSystem(query.matches);
+    query.addEventListener("change", follow);
+    return () => query.removeEventListener("change", follow);
+  }, []);
+  const theme = resolveTheme(themeChoice, darkSystem);
   // Открытая панель поверх страницы: меню курса или блокнот.
   const [panel, setPanel] = useState<"menu" | "notebook">();
   // Какое место уже в буфере обмена: у другого места отметки нет.
@@ -618,6 +630,23 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
             {setting(VOICE_KEY, voice, setVoice, "Озвучивать реплики")}
             {setting(QUIET, quiet, setQuiet, "Не могу говорить вслух — отвечаю письменно")}
             {setting(SLOW, slow, setSlow, <><span lang="de">Langsam, bitte</span> — записи звучат медленнее</>)}
+            <fieldset className="moin-setting-group">
+              <legend>Тема</legend>
+              {THEMES.map(([value, label]) => (
+                <label className="moin-setting" key={value}>
+                  <input
+                    type="radio"
+                    name="moin-theme"
+                    checked={themeChoice === value}
+                    onChange={() => {
+                      setThemeChoice(value);
+                      saveChoice(value);
+                    }}
+                  />{" "}
+                  {label}
+                </label>
+              ))}
+            </fieldset>
             <div className="moin-menu-actions">
               <button
                 type="button"

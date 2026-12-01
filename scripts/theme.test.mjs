@@ -11,9 +11,9 @@ test("the player's choice wins, and the system decides only when asked to", () =
   assert.equal(resolveTheme("system", false), "light");
 });
 
-test("an empty or unknown stored choice falls back to the dark theme", () => {
-  assert.equal(parseChoice(null), "dark");
-  assert.equal(parseChoice("sepia"), "dark");
+test("an empty or unknown stored choice follows the system", () => {
+  assert.equal(parseChoice(null), "system");
+  assert.equal(parseChoice("sepia"), "system");
   assert.equal(parseChoice("light"), "light");
-  assert.equal(parseChoice("system"), "system");
+  assert.equal(parseChoice("dark"), "dark");
 });
