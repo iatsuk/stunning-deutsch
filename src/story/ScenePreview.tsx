@@ -224,6 +224,17 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
     return () => query.removeEventListener("change", follow);
   }, []);
   const theme = resolveTheme(themeChoice, darkSystem);
+  // Панель браузера на телефоне — в цвете стола темы: index.html задаёт тёмный цвет сайта, и над светлой
+  // страницей курса панель осталась бы тёмной. Уходя со страницы, возвращаем цвет сайта.
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) return;
+    const site = meta.content;
+    meta.content = getComputedStyle(document.body).backgroundColor;
+    return () => {
+      meta.content = site;
+    };
+  }, [theme]);
   // Открытая панель поверх страницы: меню курса или блокнот.
   const [panel, setPanel] = useState<"menu" | "notebook">();
   // Какое место уже в буфере обмена: у другого места отметки нет.

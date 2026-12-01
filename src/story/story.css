@@ -3250,7 +3250,7 @@ html:has(.moin-drawer[open]) {
   background: var(--zone);
 }
 /* Правило в курсе — лист из картотеки со скрепкой; в тёмной теме он остаётся светлым.
-   В справочнике карточка прежняя: там нет .moin-page. */
+   В справочнике нет .moin-page, и там остаётся простая карточка из rule-card.css. */
 html:has(.moin-page) .moin-rule {
   position: relative;
   isolation: isolate;
