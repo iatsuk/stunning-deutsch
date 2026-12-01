@@ -94,7 +94,8 @@ export function ChallengeView({
   world,
   known,
   rules,
-  place,
+  heading,
+  voice,
 }: {
   c: Challenge;
   game: GameProps;
@@ -105,8 +106,10 @@ export function ChallengeView({
   known?: string[];
   /** Правила, которые прошлые сцены главы уже показали. */
   rules?: string[];
-  /** Где сцена в курсе — «Глава 2, сцена 1»: начало адреса момента. */
-  place?: string;
+  /** Шапка сцены с номером действия. */
+  heading?: (action: number) => ReactNode;
+  /** Реплики героев звучат сами. */
+  voice?: boolean;
 }) {
   const shown: Answer = game.value;
   const list = Array.isArray(shown) ? shown : [];
@@ -115,7 +118,7 @@ export function ChallengeView({
   const { disabled, change } = game;
   return (
     <>
-      {c.kind === "play" && <SceneView c={c} {...game} rich={rich} world={world} known={known} rules={rules} place={place} />}
+      {c.kind === "play" && <SceneView c={c} {...game} rich={rich} world={world} known={known} rules={rules} heading={heading} voice={voice} />}
       {c.kind === "match" && <Pairs c={c} {...game} />}
       {c.kind === "write" && <Write c={c} {...game} />}
       {c.kind === "bingo" && <Bingo c={c} {...game} />}

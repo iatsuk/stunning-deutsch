@@ -19,27 +19,6 @@
   color: var(--text);
   font-weight: 500;
 }
-.moin-game-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.moin-game-heading h1 {
-  font-family: var(--serif);
-  font-size: clamp(25px, 3vw, 38px);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  margin: 8px 0;
-}
-.moin-layout {
-  display: grid;
-  grid-template-columns: 235px minmax(0, 760px);
-  gap: 36px;
-  align-items: start;
-  justify-content: center;
-}
 /* Глава позади, но в ней ждут шаги: шарик вместо галочки. */
 .moin-oral-typed {
   display: grid;
@@ -57,6 +36,8 @@
   margin-top: 22px;
 }
 .moin-scene {
+  max-width: 760px;
+  margin: 0 auto;
   background: var(--panel);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
@@ -67,46 +48,12 @@
 .moin-scene:focus {
   outline: 0;
 }
-.moin-scene-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 28px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.moin-chapter-title {
-  margin: 28px 30px 8px;
-  font-size: 12px;
-  color: var(--accent);
-}
-.moin-day {
-  margin: -4px 30px 10px;
-  font-size: 12px;
-  color: var(--muted);
-}
-/* В прототипе сцен день стоит сразу под полосой главы, а номер сцены — над её ячейками. */
-.moin-preview .moin-day {
-  margin-top: 18px;
-}
-.moin-preview .moin-chapter-title {
-  margin-top: 14px;
-}
-.moin-day b {
-  font-family: var(--mono);
-  font-weight: 500;
-  color: var(--text);
-}
 .moin-scene h2 {
   font-family: var(--serif);
   font-size: clamp(25px, 3vw, 34px);
   font-weight: 500;
   line-height: 1.3;
-  margin: 0 30px 20px;
+  margin: 10px 0 8px;
   letter-spacing: -0.02em;
 }
 .moin-word {
@@ -171,8 +118,7 @@
   border-bottom-color: #766027;
 }
 .moin-turn {
-  padding: 26px 30px 0;
-  border-top: 1px solid var(--line);
+  padding: 18px 30px 0;
 }
 .moin-turn h3 {
   margin: 0 0 20px;
@@ -395,62 +341,10 @@
     animation: none;
   }
 }
-.moin-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  gap: 3px;
-  margin: 0 30px 18px;
-  padding: 0;
-  list-style: none;
-}
-.moin-steps button {
-  display: block;
-  width: 100%;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.moin-steps button::before {
-  content: "";
-  display: block;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--line-strong);
-}
-.moin-steps button[data-done]::before {
-  background: var(--accent-line);
-}
-/* Открытый, но не пройденный шаг: пропущенный или добавленный позже — пустая ячейка. */
-.moin-steps button:not([data-done]):not(:disabled):not([aria-current])::before {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-}
-/* Пройденная сцена, в которую позже добавили действие: под полоской точка, новое ждёт ответа. */
-.moin-steps button[data-new]::after {
-  content: "";
-  display: block;
-  width: 6px;
-  height: 6px;
-  margin: 3px auto 0;
-  border-radius: 50%;
-  background: var(--accent);
-}
 .moin-new-note {
   color: var(--accent);
   font-size: 14px;
   margin: 0 0 12px;
-}
-.moin-steps button[aria-current="step"]::before {
-  height: 10px;
-  background: var(--accent);
-}
-.moin-steps button:disabled {
-  cursor: default;
-}
-.moin-steps button:disabled::before {
-  opacity: 0.45;
 }
 .moin-turn .moin-source {
   margin: 0;
@@ -1320,8 +1214,9 @@
 .moin-feedback + .moin-rule-card {
   margin-top: 18px;
 }
+/* Повторение и тренировка стоят в той же колонке, что и сцена: отступы по бокам даёт .moin-turn. */
 .moin-drill {
-  padding: 26px 30px;
+  padding: 14px 0 26px;
 }
 .moin-scene .moin-drill h2 {
   margin: 6px 0 10px;
@@ -1391,30 +1286,12 @@
 .moin-feedback.is-correct > strong {
   color: var(--ok);
 }
-@media (max-width: 1100px) {
-  .moin-layout {
-    gap: 22px;
-  }
-}
 @media (max-width: 860px) {
-  .moin-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
   .moin-route-note {
     margin: 12px 0;
   }
-  .moin-game-heading {
-    align-items: flex-start;
-  }
   .moin-page {
     padding-top: 26px;
-  }
-  .moin-game-heading .kicker {
-    font-size: 10px;
-  }
-  .moin-game-heading h1 {
-    font-size: 25px;
   }
 }
 @media (max-width: 520px) {
@@ -1422,30 +1299,8 @@
     padding-left: 14px;
     padding-right: 14px;
   }
-  .moin-game-heading {
-    display: block;
-  }
-  .moin-scene-top {
-    padding: 14px 18px;
-    font-size: 9px;
-  }
-  .moin-chapter-title {
-    margin: 22px 18px 8px;
-    font-size: 11px;
-  }
-  .moin-day {
-    margin-left: 18px;
-    margin-right: 18px;
-    font-size: 11px;
-  }
   .moin-scene h2 {
-    margin-left: 18px;
-    margin-right: 18px;
     font-size: 27px;
-  }
-  .moin-steps {
-    margin-left: 18px;
-    margin-right: 18px;
   }
   .moin-source {
     margin-left: 18px;
@@ -1454,10 +1309,7 @@
     font-size: 15px;
   }
   .moin-turn {
-    padding: 22px 18px 0;
-  }
-  .moin-drill {
-    padding: 22px 18px;
+    padding: 14px 18px 0;
   }
   .moin-turn h3 {
     font-size: 17px;
@@ -1470,64 +1322,10 @@
 }
 
 /* ───────────── Сцены: разговор с действиями (прототип #/a1/moin-neu) ───────────── */
-.moin-preview {
-  grid-template-columns: minmax(0, 760px) 260px;
-}
 .moin-preview-lede {
-  margin: -6px 30px 18px;
+  margin: 0 0 6px;
   color: var(--muted);
   font-size: 14px;
-}
-/* Переключатель глав прототипа: глава открывается на первой непройденной сцене. */
-.moin-chapters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: -8px 0 18px;
-}
-.moin-chapters button {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 6px 14px 6px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--panel);
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-  line-height: 1.25;
-  text-align: left;
-  cursor: pointer;
-}
-.moin-chapters-num {
-  min-width: 18px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-}
-.moin-chapters-done {
-  margin-left: 4px;
-  color: var(--accent);
-}
-.moin-chapters small {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-}
-.moin-chapters button[aria-current="page"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-}
-.moin-preview-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 18px;
-  margin: 18px 30px 24px;
 }
 /* Перенос прогресса: длинная ссылка живёт в поле, где её удобно выделить целиком. */
 .moin-transfer {
@@ -1564,21 +1362,13 @@
   margin: 0;
   padding-left: 18px;
 }
-.moin-preview-notebook {
-  align-self: start;
-  padding: 22px;
-  border: 1px solid #3a464b;
-  border-radius: 5px;
-  background: #202528;
-  font-size: 14px;
-}
-.moin-preview-notebook ul {
+.moin-notebook ul {
   margin: 12px 0 0;
   padding-left: 18px;
   font-size: 13px;
   line-height: 1.5;
 }
-.moin-preview-notebook li + li {
+.moin-notebook li + li {
   margin-top: 8px;
 }
 /* Кнопки-ссылки блокнота стоят в строку: без промежутка соседние подписи сливаются в одно слово. */
@@ -1625,7 +1415,7 @@
   padding: 0;
   list-style: none;
 }
-.moin-preview-notebook .moin-postcards li + li {
+.moin-notebook .moin-postcards li + li {
   margin-top: 0;
 }
 .moin-postcards button {
@@ -1709,6 +1499,195 @@
   color: #1d3a5f;
 }
 
+/* Меню курса и блокнот: панель у правого края на всю высоту экрана. */
+.moin-drawer {
+  width: min(420px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  overscroll-behavior: contain;
+  animation: moin-drawer-in 0.2s ease-out;
+}
+/* Модальное окно не останавливает прокрутку страницы под собой: пока панель открыта, страница стоит. */
+html:has(.moin-drawer[open]) {
+  overflow: hidden;
+}
+.moin-drawer::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+/* Внутренний блок закрывает всю панель: так нажатие мимо него приходится только на затемнение. */
+.moin-drawer-body {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 14px 22px 32px;
+}
+.moin-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.moin-drawer-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.moin-drawer-close:hover {
+  color: var(--text);
+}
+@keyframes moin-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+.moin-drawer-body > .kicker,
+.moin-notebook > .kicker {
+  margin: 22px 0 6px;
+}
+/* Шапка сцены: место в курсе, а справа блокнот и меню. Нажатие по месту копирует его для отзыва. */
+.moin-scene-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.moin-scene-place {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--accent);
+  text-align: left;
+  cursor: copy;
+  user-select: text;
+}
+.moin-scene-place span[role="status"] {
+  color: var(--muted);
+}
+.moin-head-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 17px;
+  cursor: pointer;
+}
+.moin-head-button:hover {
+  border-color: var(--accent-line);
+}
+.moin-play-back {
+  margin: 0;
+  font-size: 13px;
+}
+/* Меню курса: текущая глава со сценами, все главы, настройки. */
+.moin-menu-chapter h2 {
+  margin: 10px 0 2px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+.moin-menu-chapter p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.moin-menu-chapter b {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--text);
+}
+.moin-menu-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.moin-menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.moin-menu-list button:hover:not(:disabled) {
+  background: var(--panel-2);
+}
+.moin-menu-list button[aria-current] {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.moin-menu-list button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.moin-menu-list small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.moin-menu-num {
+  min-width: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+.moin-menu-done {
+  margin-left: auto;
+  color: var(--accent);
+}
+/* Точка: в пройденную сцену добавили новое действие, оно ждёт ответа. */
+.moin-menu-new {
+  font-size: 9px;
+  color: var(--accent);
+}
+.moin-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.moin-setting input {
+  accent-color: var(--accent);
+}
+.moin-menu-actions {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 22px;
+}
+.moin-menu-actions .moin-transfer {
+  justify-self: stretch;
+}
 /* Газета Kieler Woche после главы 12: шапка и первая новость крупно, как на газетной полосе. */
 .moin-newspaper {
   margin-top: 12px;
@@ -1741,18 +1720,6 @@
   display: grid;
   gap: 12px;
   padding-bottom: 8px;
-}
-.moin-play-voice {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-}
-.moin-play-voice input {
-  accent-color: var(--accent);
 }
 .moin-play-log,
 .moin-play-log > div {
@@ -1966,20 +1933,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 6px;
 }
-@media (max-width: 860px) {
-  .moin-preview {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .moin-preview-notebook {
-    order: 2;
-  }
-}
 @media (max-width: 520px) {
-  .moin-preview-lede,
-  .moin-preview-tools {
-    margin-left: 18px;
-    margin-right: 18px;
-  }
   .moin-play-game {
     padding: 10px;
   }
@@ -1994,17 +1948,9 @@
   border-radius: 6px;
   border: 1px solid var(--line);
 }
-.moin-play-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px 12px;
-}
-/* Ячейки действий сцены — на всю ширину, над переключателями: каждое действие заполняет свою,
+/* Ячейки действий сцены — на всю ширину под шапкой: каждое действие заполняет свою,
    пройденная ячейка открывает свой момент, как шаги основной игры. */
 .moin-play-cells {
-  flex: 1 1 100%;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 3px;
@@ -2042,11 +1988,6 @@
 .moin-play-cells button:disabled::before {
   opacity: 0.45;
 }
-.moin-play-past {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-}
 /* Рассказ и реплики потока появляются по очереди, затем — действие. */
 .moin-rise {
   animation: moin-rise 0.35s ease-out both;
@@ -2063,33 +2004,6 @@
   .moin-rise {
     animation: none;
   }
-}
-.moin-play-notes-button {
-  min-height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--accent-line);
-  border-radius: 999px;
-  background: transparent;
-  font-size: 13px;
-  cursor: pointer;
-}
-.moin-play-notes-button[aria-expanded="true"] {
-  background: var(--accent-soft);
-}
-.moin-play-notes {
-  padding: 12px 14px;
-  border: 1px solid #3a464b;
-  border-radius: 6px;
-  background: #202528;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.moin-play-notes ul {
-  margin: 8px 0 0;
-  padding-left: 18px;
-}
-.moin-play-notes li + li {
-  margin-top: 6px;
 }
 /* Ветка развилки — заметный блок: в развёрнутом разговоре открывается по нажатию. */
 .moin-play-group {
@@ -2143,19 +2057,9 @@
   color: var(--muted);
 }
 .moin-pov {
-  margin: -4px 30px 10px;
+  margin: -4px 0 8px;
   font-size: 12px;
   color: var(--accent);
-}
-.moin-preview-quiet {
-  justify-content: flex-start;
-  margin: -8px 30px 16px;
-}
-@media (max-width: 520px) {
-  .moin-preview-quiet {
-    margin-left: 18px;
-    margin-right: 18px;
-  }
 }
 
 /* Новые мини-игры (A1-PLOT.md, «Новые мини-игры»). */
@@ -2633,7 +2537,6 @@
   display: grid;
   gap: 4px;
 }
-
 
 /* «Пружина», «Комната», «Записка» и следующие мини-игры: вёрстка от 375 px на переменных темы. */
 .moin-spring-base {

@@ -28,10 +28,10 @@ import {
 import type { Answer, Challenge, Pick, SceneNode } from "./types";
 import { mnemonic } from "./mnemonics";
 import { RuleCard } from "./RuleCard";
-import { sound, VOICE_KEY, voiceOn } from "./sfx";
+import { sound } from "./sfx";
 import { face } from "./faces";
 import { speakerOf } from "./speakers";
-import { effectText, holds, TRACKS, type World } from "./world";
+import { effectText, holds, type World } from "./world";
 
 // Сцена: разговор и осмотр места, в который вплетены действия. Сцена помещается на экран:
 // видны картинка момента, ответ на прошлое действие, новый поток реплик и текущее действие.
@@ -60,13 +60,19 @@ export function SceneView({
   world = {},
   known = [],
   rules = [],
-  place,
+  heading,
+  voice = true,
 }: GameProps & {
   c: Play;
   rich: Rich;
   world?: World;
-  /** Где сцена в курсе — «Глава 2, сцена 1»: начало адреса момента. */
-  place?: string;
+  /**
+   * Шапка сцены над ячейками действий. Номер действия знает только сцена: открытый прошлый момент
+   * или текущее действие, в конце сцены — последнее.
+   */
+  heading?: (action: number) => ReactNode;
+  /** Реплики героев звучат сами. */
+  voice?: boolean;
   /** Слова, которые игрок уже видел в прошлых сценах главы: в рассказе они без перевода. */
   known?: string[];
   /** Правила, которые прошлые сцены главы уже показали: у задания они свёрнуты. */
@@ -76,13 +82,8 @@ export function SceneView({
   // Мир к этому моменту: что было до сцены и последствия уже пройденных узлов.
   const state = worldAfter(c.nodes, entries, world);
   const [open, setOpen] = useState<string>();
-  const [voice, setVoice] = useState(voiceOn);
   // Прошлое действие, которое игрок открыл ячейкой; без него виден текущий момент.
   const [view, setView] = useState<number>();
-  const [notesOpen, setNotesOpen] = useState(false);
-  // Какой адрес момента уже в буфере обмена: у другого момента кнопка снова «Скопировать».
-  const [copied, setCopied] = useState<string>();
-  const addressText = useRef<HTMLSpanElement>(null);
   // Действие, на котором игрок ошибся: его знакомые правила раскрываются под заданием.
   const [missAt, setMissAt] = useState<string>();
   const here = spot(c.nodes, entries, open, state);
@@ -243,149 +244,47 @@ export function SceneView({
   const taskRules = here.at === "node" ? (here.node.rule ?? []) : [];
   // Как в основной игре: перед заданием открыто одно правило — первое новое; остальные под заданием.
   const firstNew = taskRules.find((id) => !seenRules.includes(id));
-  // Часы и отношения, которые уже сдвинулись: их показывает блокнот сцены.
-  const tracks = Object.entries(state).filter(([q, v]) => v > 0 && TRACKS[q]);
-  // Блокнот сцены: улики и предметы под рукой, чтобы не искать их в разговоре.
-  const notes = items.flatMap((i) =>
-    i.node.t === "clue" || i.node.t === "item" ? [i.node] : [],
-  );
   const currentBranch =
     here.at === "node" && here.branch ? branchOf(c.nodes, here.key) : undefined;
-  // Адрес момента одной строкой: открытый прошлый момент или текущее действие, в конце сцены —
-  // последнее. По нему игрок сообщает, о каком месте курса речь, одним копированием.
   const momentNumber = view === undefined ? Math.min(played.length + 1, cells.length) : view + 1;
-  const address = [place, `момент действия ${momentNumber}`].filter(Boolean).join(", ");
 
   return (
     <div className="moin-play">
-      <div className="moin-play-bar">
-        <ol
-          className="moin-play-cells"
-          aria-label={`Действий в сцене: ${played.length} из ${cells.length}`}
-        >
-          {cells.map((k, i) => (
-            <li key={k}>
-              <button
-                type="button"
-                aria-label={
-                  i < played.length
-                    ? `Действие ${i + 1}: открыть этот момент`
-                    : i === played.length
-                      ? `Действие ${i + 1}: текущее`
-                      : `Действие ${i + 1}: впереди`
-                }
-                aria-current={
-                  (view === undefined ? i === played.length : i === view)
-                    ? "step"
-                    : undefined
-                }
-                data-done={i < played.length || undefined}
-                disabled={i > played.length}
-                onClick={() => setView(i < played.length ? i : undefined)}
-              />
-            </li>
-          ))}
-        </ol>
-        <label className="moin-play-voice">
-          <input
-            type="checkbox"
-            checked={voice}
-            onChange={(e) => {
-              setVoice(e.target.checked);
-              try {
-                localStorage.setItem(
-                  VOICE_KEY,
-                  e.target.checked ? "on" : "off",
-                );
-              } catch {
-                // Без хранилища настройка живёт до перезагрузки.
-              }
-            }}
-          />{" "}
-          Озвучивать реплики
-        </label>
-        {notes.length + tracks.length + seenRules.length > 0 && (
-          <button
-            type="button"
-            className="moin-play-notes-button"
-            aria-expanded={notesOpen}
-            onClick={() => setNotesOpen(!notesOpen)}
-          >
-            📓 {notes.length + tracks.length + seenRules.length}
-          </button>
-        )}
-      </div>
-      {notesOpen && (
-        <aside className="moin-play-notes" aria-label="Блокнот сцены">
-          <div className="kicker">Блокнот сцены</div>
-          {tracks.length > 0 && (
-            <ul className="moin-play-tracks">
-              {tracks.map(([q, v]) => (
-                <li key={q}>
-                  {TRACKS[q].icon} {TRACKS[q].label}{" "}
-                  <span aria-label={`${v} из ${TRACKS[q].size ?? v}`}>
-                    {TRACKS[q].size
-                      ? "●".repeat(v) + "○".repeat(TRACKS[q].size! - v)
-                      : "●".repeat(v)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul>
-            {notes.map((n, i) => (
-              <li key={i}>
-                {n.t === "clue" ? (
-                  <>
-                    <b>{n.title}.</b> {n.text}
-                  </>
-                ) : (
-                  <>
-                    {n.icon} <span lang="de">{n.de}</span> — {n.ru}
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-          {seenRules.length > 0 && (
-            <>
-              <div className="kicker">Правила главы</div>
-              {seenRules.map((id) => (
-                <RuleCard key={id} id={id} open={false} />
-              ))}
-            </>
-          )}
-        </aside>
-      )}
-      <p className="moin-play-past">
-        <span ref={addressText}>{address}</span> из {cells.length}.{" "}
-        <button
-          type="button"
-          className="link-button"
-          onClick={() => {
-            // Браузер может не дать доступа к буферу: тогда адрес выделяется, и его копирует ⌘C / Ctrl+C.
-            const select = () => {
-              if (addressText.current) window.getSelection()?.selectAllChildren(addressText.current);
-            };
-            if (!navigator.clipboard) return select();
-            navigator.clipboard.writeText(address).then(() => setCopied(address), select);
-          }}
-        >
-          {copied === address ? "Скопировано ✓" : "Скопировать"}
-        </button>
-        {view !== undefined && (
-          <>
-            {" "}
+      {heading?.(momentNumber)}
+      <ol
+        className="moin-play-cells"
+        aria-label={`Действий в сцене: ${played.length} из ${cells.length}`}
+      >
+        {cells.map((k, i) => (
+          <li key={k}>
             <button
               type="button"
-              className="link-button"
-              onClick={() => setView(undefined)}
-            >
-              Вернуться к текущему ▸
-            </button>
-          </>
-        )}
-      </p>
+              aria-label={
+                i < played.length
+                  ? `Действие ${i + 1}: открыть этот момент`
+                  : i === played.length
+                    ? `Действие ${i + 1}: текущее`
+                    : `Действие ${i + 1}: впереди`
+              }
+              aria-current={
+                (view === undefined ? i === played.length : i === view)
+                  ? "step"
+                  : undefined
+              }
+              data-done={i < played.length || undefined}
+              disabled={i > played.length}
+              onClick={() => setView(i < played.length ? i : undefined)}
+            />
+          </li>
+        ))}
+      </ol>
+      {view !== undefined && (
+        <p className="moin-play-back">
+          <button type="button" className="link-button" onClick={() => setView(undefined)}>
+            Вернуться к текущему ▸
+          </button>
+        </p>
+      )}
       {moment && !shown.some((i) => i.pics.includes(moment)) && (
         <Pic node={moment} />
       )}

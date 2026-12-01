@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Footer, Topbar, useTitle } from "../App";
 import { say, setPlaybackRate, stopAudio } from "../hooks";
-import { PlayButton, plural } from "../markup";
+import { PlayButton } from "../markup";
 import { allWords, phraseAudio, wordInfo } from "./audio";
 import { ChallengeView } from "./ChallengeView";
 import { phrases } from "./data";
@@ -18,6 +18,8 @@ import type { Progress } from "./transfer";
 import { TransferImport, TransferLink } from "./TransferView";
 import { flatNodes, germanBefore, keyOf, nodeAt, sceneRules, shownWords, worldAfter } from "./scene";
 import { RuleCard } from "./RuleCard";
+import { Drawer } from "./Drawer";
+import { VOICE_KEY, voiceOn } from "./sfx";
 import { caseNotes, dossier } from "./casebook";
 import { CaseNotes, Dossier, Newspaper, NoteList, Postcards } from "./CaseView";
 import { newspaper } from "./newspaper";
@@ -204,9 +206,13 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
   const chapter = chapters[ci];
   const first = firstOf(ci);
   const last = first + chapter.beats.length - 1;
-  // Где нужно говорить вслух, можно отвечать письменно: например, в офисе.
   const [quiet, setQuiet] = useState(() => readOn(QUIET));
   const [slow, setSlow] = useState(() => readOn(SLOW));
+  const [voice, setVoice] = useState(voiceOn);
+  // Открытая панель поверх страницы: меню курса или блокнот.
+  const [panel, setPanel] = useState<"menu" | "notebook">();
+  // Какое место уже в буфере обмена: у другого места отметки нет.
+  const [copied, setCopied] = useState<string>();
   const [tab, setTab] = useState<NotebookTab>("chapter");
   useEffect(() => {
     setPlaybackRate(slow ? SLOW_RATE : 1);
@@ -341,6 +347,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
     stopAudio();
     setPracticing(false);
     setReviewing(null);
+    setPanel(undefined);
     setSave((s) => ({ ...s, at }));
     window.scrollTo({ top: 0 });
   }
@@ -357,6 +364,65 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
     });
   }
 
+  // Место в курсе одной строкой: по нему игрок сообщает, о каком моменте речь, одним нажатием.
+  const place = `Глава ${ci + 1} · Сцена ${save.at - first + 1}`;
+  function copyPlace(address: string, text: HTMLElement) {
+    // Браузер может не дать доступа к буферу: тогда место выделяется, и его копирует ⌘C / Ctrl+C.
+    const select = () => window.getSelection()?.selectAllChildren(text);
+    if (!navigator.clipboard) return select();
+    navigator.clipboard.writeText(address).then(() => setCopied(address), select);
+  }
+  /** Шапка сцены: место, а справа блокнот и меню курса. Номер действия знает только сцена. */
+  function headLine(action?: number) {
+    const address = action ? `${place} · Действие ${action}` : place;
+    return (
+      <div className="moin-scene-head">
+        <button
+          type="button"
+          className="moin-scene-place"
+          title="Скопировать место"
+          onClick={(e) => copyPlace(address, e.currentTarget.firstElementChild as HTMLElement)}
+        >
+          <span>{address}</span>
+          {copied === address && <span role="status"> ✓ скопировано</span>}
+        </button>
+        <button type="button" className="moin-head-button" aria-label="Блокнот" onClick={() => setPanel("notebook")}>
+          📓
+        </button>
+        <button type="button" className="moin-head-button" aria-label="Меню курса" onClick={() => setPanel("menu")}>
+          ☰
+        </button>
+      </div>
+    );
+  }
+  const intro = (
+    <div className="moin-scene-intro">
+      <h2>{beat.title}</h2>
+      {beat.pov && <p className="moin-pov">Тем временем · {beat.pov}</p>}
+      {save.passed.includes(beat.id) && !complete(save, save.at) && (
+        <p className="moin-new-note" role="status">
+          В пройденную сцену добавлено новое. Пройденное сохранено, новое ждёт ниже.
+        </p>
+      )}
+      <p className="moin-preview-lede">{beat.prompt}</p>
+    </div>
+  );
+  /** Настройка с флажком: значение живёт в хранилище под своим ключом. */
+  const setting = (key: string, on: boolean, set: (on: boolean) => void, label: ReactNode) => (
+    <label className="moin-setting">
+      <input
+        type="checkbox"
+        checked={on}
+        onChange={(e) => {
+          set(e.target.checked);
+          saveOn(key, e.target.checked);
+        }}
+      />{" "}
+      {label}
+    </label>
+  );
+  const closePanel = () => setPanel(undefined);
+
   return (
     <>
       <Topbar
@@ -366,113 +432,13 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
         ]}
       />
       <main className="moin-page">
-        <header className="moin-game-heading">
-          <div>
-            <div className="kicker">
-              Курс A1 · {plural(chapters.length, ["глава", "главы", "глав"])}
-            </div>
-            <h1>Дело о пропавшем Moin</h1>
-          </div>
-        </header>
+        <h1 className="moin-hidden-label">Дело о пропавшем Moin</h1>
         {transfer && <TransferImport code={transfer} here={save} onAccept={acceptTransfer} onCancel={leaveTransfer} />}
-        {/* У главы номер, тема урока и название — видно, какой урок нужен для главы. Пройденная
-            глава получает ✓ рядом с номером, а не вместо него: номера нужны и после прохождения. */}
-        <nav className="moin-chapters" aria-label="Главы">
-          {chapters.map((c, i) => {
-            const from = firstOf(i);
-            const complete = c.beats.every((_, k) => solved(from + k));
-            return (
-              <button
-                type="button"
-                key={c.id}
-                aria-current={i === ci ? "page" : undefined}
-                aria-label={`Глава ${i + 1}: ${c.topic} · ${c.title}${complete ? ", пройдена" : ""}`}
-                onClick={() => {
-                  // Глава открывается на первой непройденной сцене: так легко продолжить.
-                  const open = c.beats.findIndex((_, k) => !solved(from + k));
-                  go(from + (open < 0 ? 0 : open));
-                }}
-              >
-                <span className="moin-chapters-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                  {complete && <span className="moin-chapters-done">✓</span>}
-                </span>
-                <span aria-hidden="true">
-                  {c.topic}
-                  <small>{c.title}</small>
-                </span>
-              </button>
-            );
-          })}
-        </nav>
-        <div className="moin-layout moin-preview">
-          <section className="moin-scene" aria-label={beat.title}>
-            {/* Сверху вниз — от крупного к мелкому: глава и её день, сцена, затем шаги сцены. */}
-            <div className="moin-scene-top">
-              <span>
-                Глава {ci + 1} · {chapter.title}
-              </span>
-              <span>{chapter.place}</span>
-            </div>
-            {chapter.day && (
-              <div className="moin-day">
-                <b lang="de">{chapter.day.de}</b> · {chapter.day.ru}
-              </div>
-            )}
-            <div className="moin-chapter-title">
-              Сцена {save.at - first + 1} / {chapter.beats.length}
-            </div>
-            <ol className="moin-steps" aria-label="Сцены главы">
-              {chapter.beats.map((s, k) => {
-                const i = first + k;
-                return (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      aria-label={`Сцена ${k + 1}: ${s.title}`}
-                      aria-current={i === save.at ? "step" : undefined}
-                      data-done={solved(i) || undefined}
-                      data-new={(save.passed.includes(s.id) && !complete(save, i)) || undefined}
-                      title={save.passed.includes(s.id) && !complete(save, i) ? "В пройденной сцене появилось новое" : undefined}
-                      disabled={k > 0 && !solved(i - 1) && i !== save.at}
-                      onClick={() => go(i)}
-                    />
-                  </li>
-                );
-              })}
-            </ol>
-            <h2>{beat.title}</h2>
-            {beat.pov && <p className="moin-pov">Тем временем · {beat.pov}</p>}
-            {save.passed.includes(beat.id) && !complete(save, save.at) && (
-              <p className="moin-new-note" role="status">
-                В пройденную сцену добавлено новое. Пройденное сохранено, новое ждёт ниже.
-              </p>
-            )}
-            <p className="moin-preview-lede">{beat.prompt}</p>
-            <label className="moin-play-voice moin-preview-quiet">
-              <input
-                type="checkbox"
-                checked={quiet}
-                onChange={(e) => {
-                  setQuiet(e.target.checked);
-                  saveOn(QUIET, e.target.checked);
-                }}
-              />{" "}
-              Не могу говорить вслух — отвечаю письменно
-            </label>
-            <label className="moin-play-voice moin-preview-quiet">
-              <input
-                type="checkbox"
-                checked={slow}
-                onChange={(e) => {
-                  setSlow(e.target.checked);
-                  saveOn(SLOW, e.target.checked);
-                }}
-              />{" "}
-              <span lang="de">Langsam, bitte</span> — записи звучат медленнее
-            </label>
-            <div className="moin-turn">
-              {practicing ? (
+        <section className="moin-scene" aria-label={beat.title}>
+          <div className="moin-turn">
+            {practicing ? (
+              <>
+                {headLine()}
                 <PracticeView
                   drafts={save.drafts}
                   cards={save.cards}
@@ -489,7 +455,10 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
                     window.scrollTo({ top: 0 });
                   }}
                 />
-              ) : reviewOpen ? (
+              </>
+            ) : reviewOpen ? (
+              <>
+                {headLine()}
                 <SceneReview
                   key={`${reason}-${save.at}`}
                   next={review}
@@ -499,60 +468,142 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
                   onGrade={reason === "stubborn" ? (_, missed) => gradePractice(missed) : gradeReview}
                   onClose={reason === "stubborn" ? closeStubborn : closeReview}
                 />
-              ) : (
+              </>
+            ) : (
               <>
-              <ChallengeView
-                key={beat.id}
-                c={beat.challenge}
-                rich={rich}
-                world={before}
-                known={words}
-                rules={rulesSeen}
-                place={`Глава ${ci + 1}, сцена ${save.at - first + 1}`}
-                game={{
-                  value,
-                  seed: beat.id,
-                  disabled: false,
-                  checked: false,
-                  change: (v) =>
-                    setSave((s) =>
-                    {
-                      const drafts = { ...s.drafts, [beat.id]: v as string[] };
-                      const done = isCorrect(beat.challenge, v) && !s.passed.includes(beat.id);
-                      return remembered({ ...s, drafts, passed: done ? [...s.passed, beat.id] : s.passed }, dayNumber());
+                <ChallengeView
+                  key={beat.id}
+                  c={beat.challenge}
+                  rich={rich}
+                  world={before}
+                  known={words}
+                  rules={rulesSeen}
+                  heading={(action) => (
+                    <>
+                      {headLine(action)}
+                      {intro}
+                    </>
+                  )}
+                  voice={voice}
+                  game={{
+                    value,
+                    seed: beat.id,
+                    disabled: false,
+                    checked: false,
+                    change: (v) =>
+                      setSave((s) => {
+                        const drafts = { ...s.drafts, [beat.id]: v as string[] };
+                        const done = isCorrect(beat.challenge, v) && !s.passed.includes(beat.id);
+                        return remembered({ ...s, drafts, passed: done ? [...s.passed, beat.id] : s.passed }, dayNumber());
+                      }),
+                    win: () => undefined,
+                    miss: (word) => {
+                      if (word) setSave((s) => {
+                        const cards = returnMiss(s.cards, word, solvedCount(s), dayNumber());
+                        return cards === s.cards ? s : { ...s, cards };
+                      });
                     },
-                    ),
-                  win: () => undefined,
-                  miss: (word) => {
-                    if (word) setSave((s) => {
-                      const cards = returnMiss(s.cards, word, solvedCount(s), dayNumber());
-                      return cards === s.cards ? s : { ...s, cards };
-                    });
-                  },
-                  quiet,
-                }}
-              />
-              {solved(save.at) && (
-                <div className="moin-feedback is-correct" role="status">
-                  <strong>Сцена пройдена.</strong>
-                  <p>{beat.success}</p>
-                  {save.at < scenes.length - 1 ? (
+                    quiet,
+                  }}
+                />
+                {solved(save.at) && (
+                  <div className="moin-feedback is-correct" role="status">
+                    <strong>Сцена пройдена.</strong>
+                    <p>{beat.success}</p>
+                    {save.at < scenes.length - 1 ? (
+                      <button
+                        type="button"
+                        className="primary"
+                        onClick={() => go(save.at + 1)}
+                      >
+                        {save.at === last ? `Глава ${ci + 2} →` : "Следующая сцена →"}
+                      </button>
+                    ) : (
+                      <p>Это все сцены истории.</p>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </section>
+        {panel === "menu" && (
+          <Drawer title="Дело о пропавшем Moin" onClose={closePanel}>
+            <section className="moin-menu-chapter">
+              <h2>
+                Глава {ci + 1} · {chapter.title}
+              </h2>
+              <p>
+                {chapter.place}
+                {chapter.day && (
+                  <>
+                    {" "}· <b lang="de">{chapter.day.de}</b> · {chapter.day.ru}
+                  </>
+                )}
+              </p>
+              {/* Сцена открыта, когда пройдена предыдущая. Точка — в пройденной сцене появилось новое. */}
+              <ol className="moin-menu-list" aria-label="Сцены главы">
+                {chapter.beats.map((s, k) => {
+                  const i = first + k;
+                  const added = save.passed.includes(s.id) && !complete(save, i);
+                  return (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        aria-label={`Сцена ${k + 1}: ${s.title}${solved(i) ? ", пройдена" : ""}${added ? ", в ней появилось новое" : ""}`}
+                        aria-current={i === save.at ? "step" : undefined}
+                        disabled={k > 0 && !solved(i - 1) && i !== save.at}
+                        onClick={() => go(i)}
+                      >
+                        <span className="moin-menu-num">{k + 1}</span>
+                        <span>{s.title}</span>
+                        {solved(i) && <span className="moin-menu-done">✓</span>}
+                        {added && (
+                          <span className="moin-menu-new" title="В пройденной сцене появилось новое">
+                            ●
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+            <div className="kicker">Главы</div>
+            {/* У главы номер, тема урока и название — видно, какой урок нужен для главы. */}
+            <ol className="moin-menu-list" aria-label="Главы">
+              {chapters.map((c, i) => {
+                const from = firstOf(i);
+                const done = c.beats.every((_, k) => solved(from + k));
+                return (
+                  <li key={c.id}>
                     <button
                       type="button"
-                      className="primary"
-                      onClick={() => go(save.at + 1)}
+                      aria-label={`Глава ${i + 1}: ${c.topic} · ${c.title}${done ? ", пройдена" : ""}`}
+                      aria-current={i === ci ? "page" : undefined}
+                      onClick={() => {
+                        // Глава открывается на первой непройденной сцене: так легко продолжить.
+                        const open = c.beats.findIndex((_, k) => !solved(from + k));
+                        go(from + (open < 0 ? 0 : open));
+                      }}
                     >
-                      {save.at === last ? `Глава ${ci + 2} →` : "Следующая сцена →"}
+                      <span className="moin-menu-num">{i + 1}</span>
+                      <span>
+                        {c.topic}
+                        <small>{c.title}</small>
+                      </span>
+                      {done && <span className="moin-menu-done">✓</span>}
                     </button>
-                  ) : (
-                    <p>Это все сцены истории.</p>
-                  )}
-                </div>
-              )}
-              </>
-              )}
-            </div>
-            <div className="moin-preview-tools">
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="kicker">Настройки</div>
+            {/* Где нужно говорить вслух, можно отвечать письменно: например, в офисе. */}
+            {setting(VOICE_KEY, voice, setVoice, "Озвучивать реплики")}
+            {setting(QUIET, quiet, setQuiet, "Не могу говорить вслух — отвечаю письменно")}
+            {setting(SLOW, slow, setSlow, <><span lang="de">Langsam, bitte</span> — записи звучат медленнее</>)}
+            <div className="moin-menu-actions">
               <button
                 type="button"
                 className="link-button"
@@ -560,6 +611,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
                   // Сбрасывается только эта глава: пройденные сцены других глав остаются.
                   stopAudio();
                   setPracticing(false);
+                  setPanel(undefined);
                   setSave((s) => ({
                     ...s,
                     at: first,
@@ -570,6 +622,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
                     ),
                     passed: s.passed.filter((id) => !chapter.beats.some((b) => b.id === id)),
                   }));
+                  window.scrollTo({ top: 0 });
                 }}
               >
                 Начать главу заново
@@ -579,127 +632,113 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
               </button>
               {sharing && <TransferLink progress={save} now={{ step: count, day: today }} />}
             </div>
-          </section>
-          <aside className="moin-preview-notebook">
-            <div className="kicker">Блокнот и инвентарь</div>
-            <div className="moin-notebook-tabs" role="group" aria-label="Что показать в блокноте">
-              {(paperOut ? [...NOTEBOOK_TABS, PAPER_TAB] : NOTEBOOK_TABS).map(([id, label]) => (
-                <button type="button" key={id} aria-pressed={activeTab === id} onClick={() => setTab(id)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-            {activeTab === "case" && <CaseNotes groups={notes} chapters={chapters} />}
-            {activeTab === "dossier" && <Dossier heroes={dossier(chapters, save.drafts)} />}
-            {activeTab === "postcards" && <Postcards cards={openPostcards(scenes.filter((_, i) => solved(i)).map((b) => b.id))} />}
-            {activeTab === "paper" && <Newspaper headlines={newspaper(now)} learned={longTerm(save.cards, SCENE_INTERVALS)} />}
-            {activeTab === "chapter" && (
-            <>
-            {Object.entries(now).some(([q, v]) => v > 0 && TRACKS[q]) && (
-              <ul className="moin-play-tracks">
-                {Object.entries(now)
-                  .filter(([q, v]) => v > 0 && TRACKS[q])
-                  .map(([q, v]) => (
-                    <li key={q}>
-                      {TRACKS[q].icon} {TRACKS[q].label}{" "}
-                      <span>
-                        {TRACKS[q].size
-                          ? "●".repeat(v) + "○".repeat(TRACKS[q].size! - v)
-                          : "●".repeat(v)}
-                      </span>
-                    </li>
-                  ))}
-              </ul>
-            )}
-            {gains.length ? (
-              <NoteList notes={gains} />
-            ) : (
-              <p>Пока пусто. Улики и предметы появятся по ходу сцен.</p>
-            )}
-            {rulesMet.length > 0 && (
-              <>
-                <div className="kicker">Правила главы</div>
-                {rulesMet.map((id) => (
-                  <RuleCard key={id} id={id} open={false} />
+          </Drawer>
+        )}
+        {panel === "notebook" && (
+          <Drawer title="Блокнот и инвентарь" onClose={closePanel}>
+            <div className="moin-notebook">
+              <div className="moin-notebook-tabs" role="group" aria-label="Что показать в блокноте">
+                {(paperOut ? [...NOTEBOOK_TABS, PAPER_TAB] : NOTEBOOK_TABS).map(([id, label]) => (
+                  <button type="button" key={id} aria-pressed={activeTab === id} onClick={() => setTab(id)}>
+                    {label}
+                  </button>
                 ))}
-              </>
-            )}
-            </>
-            )}
-            <div className="kicker">Повторение</div>
-            <p className="moin-route-note">
-              В очереди: {Object.keys(save.cards).length}, пора повторить: {due}.
-            </p>
-            <div className="moin-notebook-actions">
-              {!reviewOpen && Object.keys(save.cards).length > 0 && (
-                <button type="button" className="link-button" onClick={() => {
-                  // Повторение и тренировка делят одно место на странице: повторение закрывает тренировку.
-                  stopAudio();
-                  setPracticing(false);
-                  setReviewing("manual");
-                }}>
-                  Повторить
-                </button>
+              </div>
+              {activeTab === "case" && <CaseNotes groups={notes} chapters={chapters} />}
+              {activeTab === "dossier" && <Dossier heroes={dossier(chapters, save.drafts)} />}
+              {activeTab === "postcards" && <Postcards cards={openPostcards(scenes.filter((_, i) => solved(i)).map((b) => b.id))} />}
+              {activeTab === "paper" && <Newspaper headlines={newspaper(now)} learned={longTerm(save.cards, SCENE_INTERVALS)} />}
+              {activeTab === "chapter" && (
+                <>
+                  {Object.entries(now).some(([q, v]) => v > 0 && TRACKS[q]) && (
+                    <ul className="moin-play-tracks">
+                      {Object.entries(now)
+                        .filter(([q, v]) => v > 0 && TRACKS[q])
+                        .map(([q, v]) => (
+                          <li key={q}>
+                            {TRACKS[q].icon} {TRACKS[q].label}{" "}
+                            <span>
+                              {TRACKS[q].size
+                                ? "●".repeat(v) + "○".repeat(TRACKS[q].size! - v)
+                                : "●".repeat(v)}
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                  {gains.length ? (
+                    <NoteList notes={gains} />
+                  ) : (
+                    <p>Пока пусто. Улики и предметы появятся по ходу сцен.</p>
+                  )}
+                  {rulesMet.length > 0 && (
+                    <>
+                      <div className="kicker">Правила главы</div>
+                      {rulesMet.map((id) => (
+                        <RuleCard key={id} id={id} open={false} />
+                      ))}
+                    </>
+                  )}
+                </>
               )}
-              {!practicing && canPractice && (
-                <button type="button" className="link-button" onClick={() => {
-                  stopAudio();
-                  setReviewing(null);
-                  setPracticing(true);
-                  window.scrollTo({ top: 0 });
-                }}>
-                  Тренировка
-                </button>
-              )}
-            </div>
-            {stubborn.length > 0 && (
-              <>
-                <div className="kicker">Упрямые слова</div>
-                <ul>
-                  {stubborn.map((unit) => {
-                    const { de, ru } = unitText(unit, sources, wordInfo);
-                    return (
-                      <li key={unit}>
-                        <span lang="de">{de}</span> — {ru}
-                      </li>
-                    );
-                  })}
-                </ul>
-                {!reviewOpen && (
+              <div className="kicker">Повторение</div>
+              <p className="moin-route-note">
+                В очереди: {Object.keys(save.cards).length}, пора повторить: {due}.
+              </p>
+              <div className="moin-notebook-actions">
+                {!reviewOpen && Object.keys(save.cards).length > 0 && (
                   <button type="button" className="link-button" onClick={() => {
+                    // Повторение и тренировка делят одно место на странице: повторение закрывает тренировку.
                     stopAudio();
                     setPracticing(false);
-                    setReviewing("stubborn");
+                    setReviewing("manual");
+                    setPanel(undefined);
                     window.scrollTo({ top: 0 });
                   }}>
-                    Минута на них
+                    Повторить
                   </button>
                 )}
-              </>
-            )}
-            <p className="moin-route-note">
-              Действий в сценах:{" "}
-              {chapter.beats.reduce(
-                (n, s) =>
-                  n +
-                  (s.challenge.kind === "play"
-                    ? flatNodes(s.challenge.nodes).filter((x) =>
-                        [
-                          "reply",
-                          "type",
-                          "gap",
-                          "hear",
-                          "pick",
-                          "look",
-                          "game",
-                        ].includes(x.t),
-                      ).length
-                    : 0),
-                0,
+                {!practicing && canPractice && (
+                  <button type="button" className="link-button" onClick={() => {
+                    stopAudio();
+                    setReviewing(null);
+                    setPracticing(true);
+                    setPanel(undefined);
+                    window.scrollTo({ top: 0 });
+                  }}>
+                    Тренировка
+                  </button>
+                )}
+              </div>
+              {stubborn.length > 0 && (
+                <>
+                  <div className="kicker">Упрямые слова</div>
+                  <ul>
+                    {stubborn.map((unit) => {
+                      const { de, ru } = unitText(unit, sources, wordInfo);
+                      return (
+                        <li key={unit}>
+                          <span lang="de">{de}</span> — {ru}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {!reviewOpen && (
+                    <button type="button" className="link-button" onClick={() => {
+                      stopAudio();
+                      setPracticing(false);
+                      setReviewing("stubborn");
+                      setPanel(undefined);
+                      window.scrollTo({ top: 0 });
+                    }}>
+                      Минута на них
+                    </button>
+                  )}
+                </>
               )}
-            </p>
-          </aside>
-        </div>
+            </div>
+          </Drawer>
+        )}
       </main>
       <Footer />
     </>
