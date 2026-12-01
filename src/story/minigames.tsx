@@ -4,6 +4,7 @@ import { preis } from "../lib/german";
 import { shuffle } from "../lib/shuffle";
 import { PlayButton } from "../markup";
 import { nounAudio, storyAudio, wordInfo } from "./audio";
+import { Face, Garment } from "./drawings";
 import { Gendered, Note, RouteMap, useQueue, walkAngle, type Game } from "./games";
 import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, MOVES, NARRATOR, placeKey, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk } from "./logic";
 import { answerOf, excludes } from "./twenty";
@@ -505,71 +506,6 @@ export function Tree({ c, value, seed, disabled, checked, change }: Game<"tree">
   );
 }
 
-/** Краски для цветов из словаря COLOURS: ими рисуют фоторобот и «Я шпион». */
-const PAINT: Record<string, string> = {
-  rot: "#c63b2f",
-  gelb: "#e8b630",
-  blau: "#2f6fc0",
-  dunkelblau: "#22406b",
-  "grün": "#3d8c4b",
-  schwarz: "#22252a",
-  "weiß": "#f3efe4",
-  grau: "#8d939b",
-  braun: "#87583a",
-};
-
-/** Портрет фоторобота: несобранная часть видна пунктиром, ростомер слева. */
-function Face({ look }: { look: Partial<Record<PortraitPart, string>> }) {
-  const scale = look.size === "klein" ? 0.8 : 1;
-  const hair = look.age === "alt" ? "#e6e2d8" : look.age === "nicht alt" ? "#5b3b24" : undefined;
-  const cloth = look.colour ? PAINT[look.colour] : undefined;
-  const top = look.top;
-  const dash = { fill: "none", stroke: "currentColor", strokeDasharray: "4 3", opacity: 0.5 };
-  const body = top ? { fill: cloth ?? "#9aa3ad", stroke: "#2b2f36", strokeWidth: 1.5 } : dash;
-  // Корпус: у пальто длиннее, у пиджака и пальто — застёжка, у рубашки — воротник.
-  const hem = top === "der Mantel" ? 150 : 118;
-  return (
-    <svg className="moin-face" viewBox="0 0 150 210" role="img" aria-label="Фоторобот">
-      {[40, 80, 120].map((y, i) => (
-        <g key={y} opacity={0.45}>
-          <line x1="0" x2="150" y1={y} y2={y} stroke="currentColor" strokeWidth="0.6" />
-          <text x="2" y={y - 3} fontSize="9" fill="currentColor">
-            {["1,90", "1,70", "1,50"][i]}
-          </text>
-        </g>
-      ))}
-      <g transform={`translate(75 205) scale(${scale}) translate(-75 -205)`}>
-        <rect x="58" y={hem} width="14" height={205 - hem} rx="3" fill="#3a3f47" />
-        <rect x="78" y={hem} width="14" height={205 - hem} rx="3" fill="#3a3f47" />
-        <path d={`M48 66 Q75 58 102 66 L110 ${hem} L40 ${hem} Z`} {...body} />
-        <path d="M48 66 L32 114 L41 117 L53 82" {...body} />
-        <path d="M102 66 L118 114 L109 117 L97 82" {...body} />
-        {(top === "die Jacke" || top === "der Mantel") && <line x1="75" y1="64" x2="75" y2={hem} stroke="#2b2f36" strokeWidth="1.5" />}
-        {top === "der Mantel" && [84, 104, 124].map((y) => <circle key={y} cx="80" cy={y} r="2" fill="#2b2f36" />)}
-        {top === "das Hemd" && <path d="M66 62 L75 74 L84 62" fill="none" stroke="#2b2f36" strokeWidth="1.5" />}
-        {top === "der Pullover" && <path d="M64 62 Q75 70 86 62" fill="none" stroke="#2b2f36" strokeWidth="1.5" />}
-        <circle cx="75" cy="42" r="17" fill="#e9c8a6" stroke="#2b2f36" strokeWidth="1.2" />
-        {hair ? (
-          <path d="M57 48 Q54 25 75 24 Q96 25 93 48 Q91 37 75 35 Q59 37 57 48 Z" fill={hair} stroke="#2b2f36" strokeWidth="1.2" />
-        ) : (
-          <path d="M58 42 A17 17 0 0 1 92 42" {...dash} />
-        )}
-        <circle cx="69" cy="44" r="1.6" fill="#2b2f36" />
-        <circle cx="81" cy="44" r="1.6" fill="#2b2f36" />
-        <path d="M69 51 Q75 54 81 51" fill="none" stroke="#2b2f36" strokeWidth="1.2" />
-      </g>
-      {look.says && (
-        <g>
-          <rect x="96" y="4" width="52" height="24" rx="8" fill="var(--panel)" stroke="currentColor" strokeWidth="1" />
-          <text x="122" y="20" fontSize="11" textAnchor="middle" fill="currentColor" lang="de">
-            {look.says}
-          </text>
-        </g>
-      )}
-    </svg>
-  );
-}
-
 /** «Фоторобот»: по приметам выбрать каждую часть портрета. */
 export function Portrait({ c, value, disabled, checked, change }: Game<"portrait">) {
   const record = asRecord(value);
@@ -613,40 +549,6 @@ export function Portrait({ c, value, disabled, checked, change }: Game<"portrait
         </div>
       </div>
     </>
-  );
-}
-
-/** Силуэты вещей «Я шпиона» в квадрате 60×60. */
-const SHAPE: Record<string, { body: string; marks?: string }> = {
-  "die Hose": { body: "M17 7 L43 7 L46 54 L33 54 L30 22 L27 54 L14 54 Z" },
-  "das T-Shirt": { body: "M18 9 L26 7 Q30 12 34 7 L42 9 L53 19 L46 26 L42 23 L42 53 L18 53 L18 23 L14 26 L7 19 Z" },
-  "das Hemd": {
-    body: "M18 9 L26 7 L34 7 L42 9 L50 17 L54 46 L47 47 L42 25 L42 53 L18 53 L18 25 L13 47 L6 46 L10 17 Z",
-    marks: "M26 7 L30 15 L34 7 M30 15 L30 53",
-  },
-  "die Jacke": {
-    body: "M18 9 L26 7 Q30 11 34 7 L42 9 L50 17 L54 46 L47 47 L42 25 L42 53 L18 53 L18 25 L13 47 L6 46 L10 17 Z",
-    marks: "M30 10 L30 53 M23 8 L27 15 M37 8 L33 15",
-  },
-  "der Pullover": {
-    body: "M18 9 L26 7 Q30 11 34 7 L42 9 L50 17 L54 46 L47 47 L42 25 L42 53 L18 53 L18 25 L13 47 L6 46 L10 17 Z",
-    marks: "M18 49 L42 49 M26 7 Q30 12 34 7",
-  },
-  "der Mantel": {
-    body: "M19 5 L26 3 Q30 7 34 3 L41 5 L49 13 L53 42 L46 43 L42 22 L45 57 L15 57 L18 22 L14 43 L7 42 L11 13 Z",
-    marks: "M30 6 L30 57",
-  },
-  "das Kleid": { body: "M24 7 L36 7 L35 21 L47 54 L13 54 L25 21 Z", marks: "M25 21 L35 21 M24 7 L22 2 M36 7 L38 2" },
-  "der Schuh": { body: "M8 37 Q9 26 18 26 L26 28 Q30 34 40 36 L52 40 Q55 46 50 48 L10 48 Q7 46 8 37 Z", marks: "M8 43 L53 43" },
-};
-
-function Garment({ de, colour }: { de: string; colour: string }) {
-  const shape = SHAPE[de];
-  return (
-    <svg viewBox="0 0 60 60" aria-hidden="true">
-      <path d={shape.body} fill={PAINT[colour]} stroke="#2b2f36" strokeWidth="1.5" strokeLinejoin="round" />
-      {shape.marks && <path d={shape.marks} fill="none" stroke={colour === "schwarz" ? "#8d939b" : "#2b2f36"} strokeWidth="1.2" />}
-    </svg>
   );
 }
 
