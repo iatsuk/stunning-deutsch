@@ -4,6 +4,7 @@ import { say, setPlaybackRate, stopAudio } from "../hooks";
 import { PlayButton } from "../markup";
 import { allWords, phraseAudio, wordInfo } from "./audio";
 import { ChallengeView } from "./ChallengeView";
+import { ChapterTree } from "./ChapterTree";
 import { phrases } from "./data";
 import { mnemonic } from "./mnemonics";
 import { beatPhrases, initialAnswer, isCorrect } from "./logic";
@@ -572,75 +573,16 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
         </section>
         {panel === "menu" && (
           <Drawer title="Дело о пропавшем Moin" onClose={closePanel}>
-            <section className="moin-menu-chapter">
-              <h2>
-                Глава {ci + 1} · {chapter.title}
-              </h2>
-              <p>
-                {chapter.place}
-                {chapter.day && (
-                  <>
-                    {" "}· <b lang="de">{chapter.day.de}</b> · {chapter.day.ru}
-                  </>
-                )}
-              </p>
-              {/* Сцена открыта, когда пройдена предыдущая. Точка — в пройденной сцене появилось новое. */}
-              <ol className="moin-menu-list" aria-label="Сцены главы">
-                {chapter.beats.map((s, k) => {
-                  const i = first + k;
-                  const added = save.passed.includes(s.id) && !complete(save, i);
-                  return (
-                    <li key={s.id}>
-                      <button
-                        type="button"
-                        aria-label={`Сцена ${k + 1}: ${s.title}${solved(i) ? ", пройдена" : ""}${added ? ", в ней появилось новое" : ""}`}
-                        aria-current={i === save.at ? "step" : undefined}
-                        disabled={k > 0 && !solved(i - 1) && i !== save.at}
-                        onClick={() => go(i)}
-                      >
-                        <span className="moin-menu-num">{k + 1}</span>
-                        <span>{s.title}</span>
-                        {solved(i) && <span className="moin-menu-done">✓</span>}
-                        {added && (
-                          <span className="moin-menu-new" title="В пройденной сцене появилось новое">
-                            ●
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
             <div className="kicker">Главы</div>
-            {/* У главы номер, тема урока и название — видно, какой урок нужен для главы. */}
-            <ol className="moin-menu-list" aria-label="Главы">
-              {chapters.map((c, i) => {
-                const from = firstOf(i);
-                const done = c.beats.every((_, k) => solved(from + k));
-                return (
-                  <li key={c.id}>
-                    <button
-                      type="button"
-                      aria-label={`Глава ${i + 1}: ${c.topic} · ${c.title}${done ? ", пройдена" : ""}`}
-                      aria-current={i === ci ? "page" : undefined}
-                      onClick={() => {
-                        // Глава открывается на первой непройденной сцене: так легко продолжить.
-                        const open = c.beats.findIndex((_, k) => !solved(from + k));
-                        go(from + (open < 0 ? 0 : open));
-                      }}
-                    >
-                      <span className="moin-menu-num">{i + 1}</span>
-                      <span>
-                        {c.topic}
-                        <small>{c.title}</small>
-                      </span>
-                      {done && <span className="moin-menu-done">✓</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
+            <ChapterTree
+              chapters={chapters}
+              current={ci}
+              at={save.at}
+              firstOf={firstOf}
+              solved={solved}
+              added={(i) => save.passed.includes(scenes[i].id) && !complete(save, i)}
+              onGo={go}
+            />
             <div className="kicker">Настройки</div>
             {/* Где нужно говорить вслух, можно отвечать письменно: например, в офисе. */}
             {setting(VOICE_KEY, voice, setVoice, "Озвучивать реплики")}

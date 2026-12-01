@@ -1785,22 +1785,40 @@ html:has(.moin-drawer[open]) {
   margin: 0;
   font-size: 13px;
 }
-/* Меню курса: текущая глава со сценами, все главы, настройки. */
-.moin-menu-chapter h2 {
-  margin: 10px 0 2px;
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 500;
+/* Меню курса: главы деревом (src/story/ChapterTree.tsx), под ними настройки. */
+.moin-menu-scenes {
+  margin: 2px 0 10px 28px;
 }
-.moin-menu-chapter p {
-  margin: 0 0 8px;
+.moin-menu-scenes p {
+  margin: 2px 0 6px 10px;
   font-size: 13px;
   color: var(--muted);
 }
-.moin-menu-chapter b {
+.moin-menu-scenes b {
   font-family: var(--mono);
   font-weight: 500;
   color: var(--text);
+}
+/* Раскрытая глава не обведена: золото у текущей сцены внутри. Свёрнутую текущую главу видно по обводке. */
+.moin-menu-tree > li > button[aria-current][aria-expanded="true"] {
+  border-color: transparent;
+  background: transparent;
+}
+/* Уголок свёрнутой главы смотрит вправо, раскрытой — вниз. */
+.moin-menu-fold {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 auto;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+}
+.moin-menu-done + .moin-menu-fold {
+  margin-left: 4px;
+}
+[aria-expanded="true"] > .moin-menu-fold {
+  transform: rotate(45deg);
 }
 .moin-menu-list {
   display: grid;
