@@ -113,14 +113,14 @@ export function PracticeView({
           <div className="kicker">Тренировка</div>
           <h2>{kind ? KIND_NAMES[kind] : "Игры без сюжета"}</h2>
           <label className="moin-practice-filter">
-            Главы
+            Игры из
             <select className="moin-field" value={filter} onChange={(e) => {
               stopAudio();
               setFilter(Number(e.target.value));
               setKind(null);
             }}>
-              <option value={0}>Все главы</option>
-              {met.map((n) => <option key={n} value={n}>Глава {n}</option>)}
+              <option value={0}>всех глав</option>
+              {met.map((n) => <option key={n} value={n}>главы {n} · {chapters[n - 1].title}</option>)}
             </select>
           </label>
           {kind ? (

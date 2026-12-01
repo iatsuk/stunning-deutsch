@@ -252,6 +252,17 @@ html:has(.moin-page[data-theme="light"]) {
   color: var(--text);
   font: inherit;
 }
+/* Список — то же поле со своей стрелкой: системная стрелка встаёт в правый отступ и упирается в рамку. */
+select.moin-field {
+  appearance: none;
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 19px) 55%, calc(100% - 14px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
 /* Выбранное — текущее, поэтому золото; верно и ошибка — зелёный и красный. */
 :is(.moin-slip, .moin-key, .moin-zone, .moin-box)[aria-pressed="true"] {
   border-color: var(--accent);
@@ -387,13 +398,13 @@ html:has(.moin-page[data-theme="light"]) {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  margin-bottom: 14px;
   color: var(--muted);
 }
 .moin-practice-filter select {
   max-width: 100%;
-  padding: 8px;
-  color: var(--text);
-  font: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 .moin-practice-games {
   margin: 12px 0;
