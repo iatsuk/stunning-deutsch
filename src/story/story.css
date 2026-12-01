@@ -181,11 +181,7 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-stamp {
   margin: 4px 0 0 auto;
   width: fit-content;
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
-  padding: 14px 20px;
   font-family: var(--mono);
-  font-size: 11px;
   line-height: 1.8;
   color: var(--muted);
   transform: rotate(-3deg);
@@ -655,7 +651,7 @@ html:has(.moin-page[data-theme="light"]) {
   min-height: 46px;
   padding: 10px 14px;
   border: 1px solid var(--accent-line);
-  border-radius: 5px;
+  border-radius: 8px;
   background: transparent;
   font-family: var(--serif);
   font-size: 17px;
@@ -805,7 +801,7 @@ html:has(.moin-page[data-theme="light"]) {
   min-height: 86px;
   padding: 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--panel-2);
   font-size: 15px;
   line-height: 1.3;
@@ -1266,7 +1262,7 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-reels > div {
   display: grid;
   border: 1px solid var(--line-strong);
-  border-radius: 5px;
+  border-radius: 3px;
   background: var(--panel-2);
 }
 .moin-reels[data-open] > div {
@@ -1487,10 +1483,6 @@ html:has(.moin-page[data-theme="light"]) {
 .moin-transfer textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  background: var(--panel-2);
   color: inherit;
   font: 12px/1.4 ui-monospace, monospace;
   word-break: break-all;
@@ -1572,7 +1564,7 @@ html:has(.moin-page[data-theme="light"]) {
   width: 100%;
   padding: 4px 4px 6px;
   border: 1px solid #d9ccb2;
-  border-radius: 6px;
+  border-radius: 3px;
   background: #f5efe3;
   /* Открытка лежит на странице, как карточка задания: на кремовой бумаге светлой темы её выделяет тень. */
   box-shadow: 0 1px 2px var(--inset-shadow), 0 3px 8px var(--inset-shadow);
@@ -1594,7 +1586,7 @@ html:has(.moin-page[data-theme="light"]) {
   place-items: center;
   aspect-ratio: 3 / 2.6;
   border: 1px dashed var(--notebook-line);
-  border-radius: 6px;
+  border-radius: 3px;
   color: var(--muted);
   font-family: var(--serif);
   font-size: 22px;
@@ -1612,7 +1604,7 @@ html:has(.moin-page[data-theme="light"]) {
   max-height: calc(100dvh - 32px);
   padding: 20px;
   border: 1px solid #d9ccb2;
-  border-radius: 10px;
+  border-radius: 3px;
   background: #f5efe3;
   color: #1f2326;
 }
@@ -1623,7 +1615,7 @@ html:has(.moin-page[data-theme="light"]) {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: 3px;
 }
 .moin-postcard h3 {
   margin: 14px 0 6px;
@@ -1811,7 +1803,7 @@ html:has(.moin-drawer[open]) {
   width: 100%;
   padding: 7px 10px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   font-size: 14px;
   line-height: 1.3;
@@ -1996,7 +1988,7 @@ html:has(.moin-drawer[open]) {
   margin: 0;
   padding: 8px 12px;
   border: 1px dashed var(--accent-line);
-  border-radius: 5px;
+  border-radius: 3px;
   font-size: 13px;
   color: var(--accent);
 }
@@ -2059,7 +2051,7 @@ html:has(.moin-drawer[open]) {
   min-height: 46px;
   padding: 0 16px;
   border: 1px solid var(--accent-line);
-  border-radius: 5px;
+  border-radius: 8px;
   background: transparent;
   font-size: 15px;
   cursor: pointer;
@@ -2142,16 +2134,6 @@ html:has(.moin-drawer[open]) {
 }
 .moin-look button[data-seen] {
   border-color: var(--accent-line);
-}
-.moin-play-game {
-  padding: 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-}
-@media (max-width: 520px) {
-  .moin-play-game {
-    padding: 10px;
-  }
 }
 /* Картинка сцены — отпечаток, приклеенный к странице одной полоской скотча. Наклон и сдвиг скотча
    у каждой картинки свои (src/story/tape.ts). */
@@ -2257,7 +2239,7 @@ html:has(.moin-drawer[open]) {
   padding: 10px 12px;
   border: 1px solid var(--accent-line);
   border-left-width: 4px;
-  border-radius: 6px;
+  border-radius: 3px;
 }
 .moin-play-group-title {
   margin: 0;
@@ -2593,7 +2575,7 @@ html:has(.moin-drawer[open]) {
   gap: 4px;
   padding: 8px 4px 6px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 3px;
   background: #e9e3d3;
   color: #2b2f36;
   font-family: var(--serif);

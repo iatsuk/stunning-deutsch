@@ -43,7 +43,7 @@ export function TransferLink({ progress, now }: { progress: Progress; now: Mark 
         Откройте эту ссылку в другом браузере или на другом устройстве: там появятся пройденные сцены,
         ваши выборы и слова к повторению. Ссылка — снимок на сейчас: дальше браузеры живут отдельно.
       </p>
-      <textarea ref={field} readOnly rows={3} value={link} aria-label="Ссылка для переноса прогресса" onFocus={select} />
+      <textarea className="moin-field" ref={field} readOnly rows={3} value={link} aria-label="Ссылка для переноса прогресса" onFocus={select} />
       <button
         type="button"
         className="link-button"
