@@ -2859,59 +2859,111 @@ html:has(.moin-drawer[open]) {
   font-size: 16px;
   line-height: 1;
 }
+/* «Wer war wo?»: рисунок плана, поверх — прозрачные клетки ровной сеткой. Стены и мебель — на рисунке. */
 .moin-plan {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--n), minmax(44px, 1fr));
-  grid-auto-rows: minmax(44px, 1fr);
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: repeat(var(--n), 1fr);
+  width: 100%;
   max-width: 420px;
+  aspect-ratio: 1;
   margin: 10px 0;
-  border: 2px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: var(--photo-shadow);
 }
+.moin-plan > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Фишка стоит у нижнего края клетки: сверху остаётся место для подписи комнаты. */
 .moin-plan-cell {
+  position: relative;
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 3px;
-  padding: 4px;
-  border: 0 solid var(--fine-line);
-  border-width: 1px 0 0 1px;
-  border-radius: 0;
-  background: var(--zone);
-  color: var(--text);
+  place-items: end center;
+  min-width: 0;
+  padding: 0 0 3px;
+  border: 0;
+  background: transparent;
+  color: #2b2620;
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.15;
   /* Подписи комнат и мебели — немецкие: длинное слово переносится по слогам, а не рвётся где придётся. */
   hyphens: auto;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-/* Общая стена рисуется один раз, со стороны клетки справа или снизу. */
-.moin-plan-cell[data-wall~="top"] {
-  border-top: 3px solid var(--line-strong);
+.moin-plan-cell:not(:disabled):hover {
+  background: rgb(255 253 248 / 22%);
 }
-.moin-plan-cell[data-wall~="left"] {
-  border-left: 3px solid var(--line-strong);
-}
-.moin-plan-cell[data-taken] {
-  background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--fine-line) 5px 6px);
+/* Ряд и столбец, где уже кто-то стоит, заштрихованы: подсказка правила, а не запрет. */
+.moin-plan-cell[data-taken]:not(:disabled) {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(43 38 32 / 22%) 6px 7px);
 }
 .moin-plan-cell:disabled {
   cursor: default;
 }
 .moin-plan-cell[data-wrong] {
-  background-color: var(--bad-soft);
+  background-color: rgb(179 38 58 / 28%);
+  box-shadow: inset 0 0 0 3px #b3263a;
 }
 .moin-plan-cell:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -3px;
 }
-.moin-plan-cell small {
-  font-size: 11px;
-  color: var(--muted);
+/* Ярлыки на рисунке — бумажные бирки: рисунок светлый в обеих темах, поэтому и цвета у бирок постоянные. */
+.moin-plan-cell small,
+.moin-plan-thing {
+  position: absolute;
+  max-width: calc(100% - 6px);
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgb(251 248 241 / 88%);
+  box-shadow: 0 1px 2px rgb(43 38 32 / 25%);
 }
-.moin-plan-cell .moin-slip {
-  padding: 2px 3px;
+.moin-plan-cell small {
+  top: 3px;
+  left: 3px;
+  font-size: 10px;
+  color: #4f473d;
+  text-align: left;
+}
+.moin-plan-thing {
+  bottom: 3px;
+  font-size: 10.5px;
+}
+.moin-plan-token {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  max-width: 100%;
+}
+.moin-plan-token img,
+.moin-plan-token b {
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 9vw, 40px);
+  height: clamp(28px, 9vw, 40px);
+  border: 2px solid #fbf8f1;
+  border-radius: 50%;
+  background: #d9d4cb;
+  box-shadow: 0 2px 4px rgb(43 38 32 / 40%);
+  object-fit: cover;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+.moin-plan-token span {
+  padding: 0 3px;
+  border-radius: 2px;
+  background: rgb(251 248 241 / 92%);
+  font-size: 10px;
+  line-height: 1.3;
 }
 .moin-tiles button[data-placed] {
   opacity: 0.5;

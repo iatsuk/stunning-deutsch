@@ -5,6 +5,7 @@ import { shuffle } from "../lib/shuffle";
 import { PlayButton } from "../markup";
 import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { Face, Garment } from "./drawings";
+import { face } from "./faces";
 import { Gendered, Note, RouteMap, useQueue, walkAngle, type Game } from "./games";
 import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk } from "./logic";
 import { answerOf, excludes } from "./twenty";
@@ -1100,18 +1101,14 @@ export function Plan({ c, value, disabled, checked, change }: Game<"plan">) {
         ))}
       </div>
       <div className="moin-plan" style={{ "--n": c.map.length } as CSSProperties}>
+        <img src={`${import.meta.env.BASE_URL}story-img/${c.picture}`} alt="" width={720} height={720} loading="lazy" />
         {c.map.flatMap((row, r) => row.split("").map((room, col) => {
           const cell = planCell(r, col);
           const person = occupied.get(cell);
           const furniture = c.furniture[cell];
-          const label = !labeled.has(room);
-          labeled.add(room);
-          const walls = [
-            r > 0 && c.map[r - 1][col] !== room && "top",
-            col > 0 && row[col - 1] !== room && "left",
-            r + 1 < c.map.length && c.map[r + 1][col] !== room && "bottom",
-            col + 1 < row.length && row[col + 1] !== room && "right",
-          ].filter(Boolean).join(" ");
+          // Подпись комнаты — в первой её свободной клетке: на клетке с мебелью она закрыла бы рисунок.
+          const label = !furniture && !labeled.has(room);
+          if (label) labeled.add(room);
           const wrong = broken && ("cells" in broken ? broken.cells.includes(cell) : record[broken.who] === cell);
           return (
             <button
@@ -1119,20 +1116,30 @@ export function Plan({ c, value, disabled, checked, change }: Game<"plan">) {
               key={cell}
               className="moin-plan-cell"
               disabled={disabled || Boolean(furniture)}
-              data-wall={walls || undefined}
               data-taken={taken.some(([y, x]) => y === r || x === col) || undefined}
               data-wrong={wrong || undefined}
               aria-label={[`Ряд ${r + 1}`, `столбец ${col + 1}`, c.rooms[room], person, furniture].filter(Boolean).join(", ")}
               onClick={() => tapCell(cell, person)}
             >
               {label && <small lang="de">{c.rooms[room]}</small>}
-              {furniture && <span lang="de">{furniture}</span>}
-              {person && <span className="moin-slip" lang="de">{person}</span>}
+              {furniture && <span className="moin-plan-thing" lang="de">{furniture}</span>}
+              {person && <PlanToken person={person} />}
             </button>
           );
         }))}
       </div>
     </>
+  );
+}
+
+/** Фишка на плане: портрет героя, у кого он есть, и имя под ним. */
+function PlanToken({ person }: { person: string }) {
+  const portrait = face(person, "");
+  return (
+    <span className="moin-plan-token" lang="de">
+      {portrait ? <img src={`${import.meta.env.BASE_URL}${portrait}`} alt="" width={40} height={40} /> : <b aria-hidden="true">{person.slice(0, 1)}</b>}
+      <span>{person}</span>
+    </span>
   );
 }
 

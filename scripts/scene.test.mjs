@@ -416,6 +416,17 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
     assert.ok(statSync(file).size < 260_000, `${p.pic}: ${statSync(file).size}`);
   }
   assert.equal(new Set(panels.map((p) => p.pic)).size, panels.length);
+  // Рисунки досок «Wer war wo?» лежат там же; WebP легче JPEG при той же отчётливости.
+  const plans = allScenes
+    .flatMap((beat) => flatNodes(nodes(beat)))
+    .flatMap((n) => (n.t === "game" && n.c.kind === "plan" ? [n.c.picture] : []));
+  assert.ok(plans.length >= 2, `${plans.length}`);
+  for (const pic of plans) {
+    const file = new URL(`../public/story-img/${pic}`, import.meta.url);
+    assert.ok(existsSync(file), pic);
+    assert.match(pic, /\.webp$/);
+    assert.ok(statSync(file).size < 260_000, `${pic}: ${statSync(file).size}`);
+  }
   // Каждая сцена открывается картинкой: она задаёт место и героев до первой реплики.
   for (const beat of allScenes) assert.equal(nodes(beat)[0].t, "pic", beat.id);
 });
@@ -766,6 +777,7 @@ test("word-order, room, torn-note and the other puzzle games validate, check ans
   };
   const plan = {
     kind: "plan",
+    picture: "plan-test.webp",
     map: ["KK", "EE"],
     rooms: { K: "am Kiosk", E: "im Erdgeschoss" },
     furniture: { "0,0": "der Tisch" },

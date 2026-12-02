@@ -853,6 +853,7 @@ const evening: SceneNode[] = [
     hint: "Начните с Вульфа: рядом со столом в его комнате одна клетка.",
     c: {
       kind: "plan",
+      picture: "plan-08.webp",
       map: ["KKKE", "KEEE", "HHCC", "HHCC"],
       rooms: { K: "am Kiosk", E: "im Erdgeschoss", H: "im Keller am Hafen", C: "im Keller im Club" },
       furniture: { "0,1": "der Stuhl", "0,3": "der Tisch", "2,0": "die Kiste", "3,3": "der Schrank" },

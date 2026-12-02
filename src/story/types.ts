@@ -182,6 +182,8 @@ export type Challenge =
    */
   | {
       kind: "plan";
+      /** Рисунок плана в public/story-img/: клетки ложатся на него ровной сеткой N × N, стены и мебель — на рисунке. */
+      picture: string;
       map: string[];
       rooms: Record<string, string>;
       furniture: Record<string, string>;

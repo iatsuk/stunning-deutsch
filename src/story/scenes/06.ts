@@ -446,16 +446,17 @@ const witnesses: SceneNode[] = [
   {
     t: "game",
     task: "Wer war wo? Воскресенье, 17:30: поставьте троих на схему клуба. В каждом ряду и в каждом столбце — один человек, на мебель встать нельзя.",
-    hint: "Начните с Матео: у окна в его комнате свободна только одна клетка.",
+    hint: "Начните с Матео: у полки в его комнате свободна только одна клетка.",
     c: {
       kind: "plan",
+      picture: "plan-06.webp",
       map: ["TTK", "TKK", "OOK"],
       rooms: { T: "hinten, beim Tee", K: "in der Küche", O: "am Kiosk" },
-      furniture: { "1,0": "das Regal", "0,2": "das Fenster", "2,1": "die Tür" },
+      furniture: { "0,0": "die Kiste", "2,2": "das Regal", "2,1": "der Kiosk" },
       people: ["Herr Jensen", "Mateo", "Frauke"],
       clues: [
         { de: "Herr Jensen ist hinten, beim Tee.", ru: "Йенсен сзади, у чая.", who: "Herr Jensen", room: "T" },
-        { de: "Mateo ist am Fenster.", ru: "Матео у окна.", who: "Mateo", near: "das Fenster" },
+        { de: "Mateo ist am Regal.", ru: "Матео у полки.", who: "Mateo", near: "das Regal" },
       ],
       answer: { "Herr Jensen": "0,1", Mateo: "1,2", Frauke: "2,0" },
     },

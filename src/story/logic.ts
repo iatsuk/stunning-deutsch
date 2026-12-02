@@ -1448,7 +1448,7 @@ export function validateChallenge(
     }
     case "plan": {
       const n = c.people.length;
-      if (n < 2 || new Set(c.people).size !== n || c.map.length !== n || c.map.some((row) => typeof row !== "string" || row.length !== n)) return false;
+      if (!c.picture || n < 2 || new Set(c.people).size !== n || c.map.length !== n || c.map.some((row) => typeof row !== "string" || row.length !== n)) return false;
       const rooms = new Set(c.map.join("").split(""));
       if (Object.keys(c.rooms).length !== rooms.size || [...rooms].some((room) => !Object.hasOwn(c.rooms, room) || !c.rooms[room])) return false;
       const cells = new Set(c.map.flatMap((row, r) => row.split("").map((_, col) => planCell(r, col))));
