@@ -462,6 +462,9 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
   assert.ok(dial, "циферблат не найден в Clock.tsx");
   const dialFile = new URL(`../public/story-img/${dial}`, import.meta.url);
   assert.ok(existsSync(dialFile) && statSync(dialFile).size < 60_000, dial);
+  // Панель лифта — картинка: она есть и лёгкая.
+  const panel = new URL("../public/story-img/lift.webp", import.meta.url);
+  assert.ok(existsSync(panel) && statSync(panel).size < 60_000, "lift.webp");
   // Каждая сцена открывается картинкой: она задаёт место и героев до первой реплики.
   for (const beat of allScenes) assert.equal(nodes(beat)[0].t, "pic", beat.id);
 });
@@ -693,8 +696,9 @@ test("new mini-games check the answer, and their puzzles have exactly one way ou
   assert.ok(!valid({ ...glue, rounds: [{ word: "der Fischbrötchen", parts: ["Fisch", "Brot"], ru: "x" }, glue.rounds[1]] }));
   assert.ok(isCorrect(glue, ["das Fischbrötchen", "das Mittagessen"]));
   // «Лифт», «Похожие звуки», «Найди противоречие», «Объявления».
-  const lift = { kind: "lift", top: 2, rounds: [{ who: "x", de: "x", ru: "x", floor: 1 }, { who: "x", de: "x", ru: "x", floor: -1 }] };
+  const lift = { kind: "lift", top: 3, rounds: [{ who: "x", de: "x", ru: "x", floor: 1 }, { who: "x", de: "x", ru: "x", floor: -1 }] };
   assert.ok(valid(lift) && isCorrect(lift, ["1", "-1"]) && !isCorrect(lift, ["1", "0"]));
+  assert.ok(!valid({ ...lift, top: 2 }), "на рисунке панели пять кнопок");
   const sounds = { kind: "sounds", rounds: ["a", "b", "c"].map((w) => ({ say: w, options: [w, `${w}x`] })) };
   assert.ok(valid(sounds) && isCorrect(sounds, ["a", "b", "c"]));
   const contra = { kind: "contra", texts: [{ who: "A", lines: [["um", "fünf"]] }, { who: "B", lines: [["um", "sechs"]] }], answer: ["0:0:1", "1:0:1"] };

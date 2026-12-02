@@ -1528,7 +1528,8 @@ export function validateChallenge(
       );
     }
     case "lift":
-      return c.rounds.length >= 2 && c.rounds.every((r) => r.floor >= -1 && r.floor <= c.top && r.de && r.ru && r.who);
+      // На рисунке панели пять кнопок, от K до 3: другой дом потребует нового рисунка.
+      return c.top === 3 && c.rounds.length >= 2 && c.rounds.every((r) => r.floor >= -1 && r.floor <= c.top && r.de && r.ru && r.who);
     case "cipher":
       return Boolean(c.answer && c.ru) && cipherNorm(decipher(c)) === cipherNorm(c.answer);
     case "tree": {

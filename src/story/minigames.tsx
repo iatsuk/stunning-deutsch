@@ -167,6 +167,8 @@ export function Lift({ c, value, disabled, change, win, miss }: Game<"lift">) {
   const [note, setNote] = useState("");
   const [tone, setTone] = useState<Tone>();
   const floors = Array.from({ length: c.top + 2 }, (_, i) => c.top - i);
+  // Лифт стоит там, куда довёз последнего жильца; до первого — внизу, в Erdgeschoss.
+  const at = done.length ? Number(done[done.length - 1]) : 0;
   if (!round || disabled) return <Note>Все жильцы доехали.</Note>;
   const russian = (floor: number) =>
     floor < 0 ? "подвал" : floor === 0 ? "Erdgeschoss — наш первый этаж" : `${floor}-й Stock — наш ${floor + 1}-й этаж`;
@@ -191,14 +193,20 @@ export function Lift({ c, value, disabled, change, win, miss }: Game<"lift">) {
       <ul className="moin-notes">
         <Gloss key={round.de} de={`${round.who}: «${round.de}»`} ru={round.ru} />
       </ul>
+      {/* Ответ лифта — над панелью и на заранее занятом месте: под высокой панелью на телефоне его не видно,
+          а появись он без места, панель уехала бы из-под пальца. */}
+      <div className="moin-lift-note">{note && <Note tone={tone}>{note}</Note>}</div>
       <div className="moin-lift" role="group" aria-label="Кнопки лифта">
-        {floors.map((floor) => (
-          <button type="button" className="moin-key" key={floor} onClick={() => press(floor)}>
+        <img src={`${import.meta.env.BASE_URL}story-img/lift.webp`} alt="" width={360} height={840} />
+        <span className="moin-lift-display" aria-hidden="true">
+          {floorLabel(at)}
+        </span>
+        {floors.map((floor, i) => (
+          <button type="button" key={floor} style={{ "--i": i } as CSSProperties} onClick={() => press(floor)}>
             {floorLabel(floor)}
           </button>
         ))}
       </div>
-      {note && <Note tone={tone}>{note}</Note>}
     </>
   );
 }
