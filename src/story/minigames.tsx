@@ -213,7 +213,9 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
   const isPlaced = (col: string, v: string) => c.people.some((p) => record[gridKey(p, col)] === v);
 
   function tapSlot(person: string, col: string) {
-    if (held?.col === col) {
+    // С карточкой в руке место другого ряда не отвечает: иначе оно молча вернуло бы в запас свою карточку.
+    if (held && held.col !== col) return;
+    if (held) {
       change(gridPlace(c, record, person, col, held.value));
     } else if (record[gridKey(person, col)]) {
       const next = { ...record };

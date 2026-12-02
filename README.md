@@ -42,7 +42,7 @@ A word stays in memory when you needed it for the case, heard it aloud and met i
 - **You build the phrase yourself.** You turn the dials of a lock, put sentences together from tiles and type words. The check is exact and shows the word with the mistake.
 - **A rule comes when you need it.** A short card with an example and a table opens right before the task that needs it.
 - **Words return until they stay.** A round of three games runs before each chapter and at the start of a new day. A word you remember comes back less and less often: after one day, then two, four, eight and so on. A mistake brings it back sooner.
-- **More than thirty kinds of tasks.** A clock, a till, a route on a map, a photofit, logic grids, a race with a gull. The same kind of task never comes twice in a row.
+- **More than thirty kinds of tasks.** A clock, a till, a route on a map, a photofit, an evidence board, a race with a gull. The same kind of task never comes twice in a row.
 - **Listening from day one.** Every line is voiced. You hear announcements, messages and conversations first and answer from what you heard.
 - **Writing and speaking.** You write short messages from a model and speak aloud first, then compare yourself with the model.
 - **Mistakes don't punish.** A wrong answer gives an explanation and another try, and your progress stays.
