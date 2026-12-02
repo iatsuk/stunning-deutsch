@@ -21,13 +21,14 @@ import { flatNodes, germanBefore, keyOf, nodeAt, sceneRules, shownWords, worldAf
 import { RuleCard } from "./RuleCard";
 import { Drawer } from "./Drawer";
 import { NotebookEdge } from "./NotebookEdge";
-import { Desk } from "./Desk";
+import { DeskView } from "./DeskView";
 import { VOICE_KEY, voiceOn } from "./sfx";
 import { DARK_QUERY, readChoice, resolveTheme, saveChoice, systemDark, type ThemeChoice } from "./theme";
 import { caseNotes, dossier } from "./casebook";
 import { CaseNotes, Dossier, Newspaper, NoteList, Postcards } from "./CaseView";
 import { newspaper } from "./newspaper";
-import { deskCards, openPostcards } from "./postcards";
+import { deskCards, deskItems, justFinished } from "./desk";
+import { openPostcards } from "./postcards";
 import { sceneChapters } from "./scenes";
 import { WARMUPS } from "./scenes/warmups";
 import type { Answer, Mark, SceneNode } from "./types";
@@ -343,6 +344,13 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
             ? "scene"
             : null;
   const reason = reviewing ?? auto;
+  // Открытки главы лежат в цвете только на том экране, где её прошли: следующая сцена, тренировка, повторение и
+  // новая загрузка страницы отправляют их в кучу, иначе цвет тянул бы на себя внимание.
+  const screen = `${save.at}|${practicing}|${reason}`;
+  const [desk, setDesk] = useState<{ finished: number[]; screen: string; fresh?: number }>({ finished, screen });
+  if (desk.screen !== screen || desk.finished.join() !== finished.join()) {
+    setDesk({ finished, screen, fresh: desk.screen === screen ? justFinished(desk.finished, finished) : undefined });
+  }
   const stubborn = stubbornUnits(save.cards);
   const ctx: Context = {
     lookup: wordInfo,
@@ -480,7 +488,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
       />
       <main className="moin-page" data-theme={theme}>
         <h1 className="moin-hidden-label">Дело о пропавшем Moin</h1>
-        <Desk cards={deskCards(finished)} />
+        <DeskView cards={deskCards(finished, desk.fresh)} items={deskItems(finished)} />
         {transfer && <TransferImport code={transfer} here={save} onAccept={acceptTransfer} onCancel={leaveTransfer} />}
         <section className="moin-scene" aria-label={beat.title}>
           <NotebookEdge />

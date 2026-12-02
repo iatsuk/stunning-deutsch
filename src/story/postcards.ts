@@ -78,12 +78,12 @@ export const POSTCARDS: Postcard[] = [
     alt: "Донер в лепёшке на фоне жёлтого фургона Дерьи; Дерья улыбается из окошка.",
   },
   {
-    id: "pfand",
-    de: "die Flasche",
+    id: "tuete",
+    de: "die Tüte",
     chapter: 5,
-    title: "Pfand",
-    text: "За многие бутылки и банки в магазине платят залог — Pfand, обычно 25 центов. Пустые сдают в автомат в супермаркете, а чек из автомата засчитывают на кассе.",
-    alt: "Супермаркет: женщина опускает пустую пластиковую бутылку в автомат для тары, в её сумке ещё бутылки и банки, из автомата торчит чек.",
+    title: "Eine Tüte, bitte!",
+    text: "Пакет на кассе в Германии платный: бумажный стоит несколько десятков центов. Поэтому в магазин часто приходят со своей сумкой.",
+    alt: "Касса супермаркета: кассирша протягивает бумажный пакет, а покупатель качает головой и складывает продукты в свою холщовую сумку.",
   },
   {
     id: "halb",
@@ -177,45 +177,3 @@ export const POSTCARDS: Postcard[] = [
 
 /** Открытки, которые игрок уже получил: за пройденные главы. Порядок — как в истории. */
 export const openPostcards = (finished: number[]) => POSTCARDS.filter((card) => finished.includes(card.chapter));
-
-/** Место открытки на столе за блокнотом: сторона, доля поля сбоку листа, доля высоты экрана и поворот в градусах. */
-export type DeskPlace = { side: "left" | "right"; x: number; y: number; turn: number };
-
-/**
- * Места на столе — по одному на открытку, в порядке POSTCARDS. Подобраны вручную: первые открытки разнесены по
- * обеим сторонам вверх, к середине и вниз, поздние закрывают просветы и ложатся внахлёст, так что к главе 13 стол
- * завален. Место привязано к открытке, а не к очереди получения: главу можно пройти раньше прошлой или начать заново,
- * и куча от этого не перетасовывается.
- */
-const DESK: DeskPlace[] = [
-  { side: "left", x: 0.3, y: 0.08, turn: -6 },
-  { side: "right", x: 0.35, y: 0.12, turn: 5 },
-  { side: "left", x: 0.85, y: 0.28, turn: 4 },
-  { side: "right", x: 0.8, y: 0.33, turn: -4 },
-  { side: "left", x: 0.08, y: 0.47, turn: 7 },
-  { side: "right", x: 0.12, y: 0.53, turn: -7 },
-  { side: "left", x: 0.8, y: 0.64, turn: -3 },
-  { side: "right", x: 0.75, y: 0.72, turn: 6 },
-  { side: "left", x: 0.22, y: 0.86, turn: -5 },
-  { side: "right", x: 0.28, y: 0.93, turn: 3 },
-  { side: "left", x: 0.9, y: 1, turn: 5 },
-  { side: "right", x: 0.85, y: -0.02, turn: -3 },
-  { side: "left", x: 0.82, y: -0.04, turn: 2 },
-  { side: "right", x: 0.05, y: 0.27, turn: -4 },
-  { side: "left", x: 0.45, y: 0.37, turn: -2 },
-  { side: "right", x: 0.48, y: 0.55, turn: 5 },
-  { side: "left", x: 0.02, y: 0.7, turn: 6 },
-  { side: "right", x: 0.04, y: 0.82, turn: -5 },
-  { side: "left", x: 0.5, y: 0.98, turn: -6 },
-];
-
-/** Открытка на столе: где лежит и лежит ли в цвете. */
-export type DeskCard = { card: Postcard; place: DeskPlace; fresh: boolean };
-
-/** Открытки на столе, каждая на своём месте. Открытки последней пройденной главы лежат в цвете, остальные — приглушённой кучей. */
-export function deskCards(finished: number[]): DeskCard[] {
-  const latest = Math.max(0, ...finished);
-  return POSTCARDS.flatMap((card, i) =>
-    finished.includes(card.chapter) ? [{ card, place: DESK[i], fresh: card.chapter === latest }] : [],
-  );
-}
