@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { phrases } from "../src/story/data.ts";
-import { compoundOf, craftKey, craftMiss, decipher, gridSolutions, initialAnswer, isCorrect, mistake, plannerFree, planSolutions, proofSegments, radioLine, retellSlots, slotOptions, solution, storyLines, tailCuts, validateChallenge, validateStory, walkBlock } from "../src/story/logic.ts";
+import { compoundOf, craftKey, craftMiss, decipher, gridPlace, gridSolutions, initialAnswer, isCorrect, mistake, plannerFree, planSolutions, proofSegments, radioLine, retellSlots, slotOptions, solution, storyLines, tailCuts, validateChallenge, validateStory, walkBlock } from "../src/story/logic.ts";
 import { reviewSources } from "../src/story/review.ts";
 import { anweisung, answerSlots, arrange, flatNodes, flow, keyOf, lookOrder, nodeAt, outcomeOf, requiredKeys, sceneKeys, shownWords, spot, typedRight, worldAfter } from "../src/story/scene.ts";
 import { RACE_STAKES } from "../src/story/build.ts";
@@ -613,7 +613,7 @@ test("mnemonics belong to lesson words or story phrases", () => {
 
 test("new mini-games check the answer, and their puzzles have exactly one way out", () => {
   const valid = (c) => validateChallenge(c, new Set(), phrases);
-  // Логическая сетка: решатель находит единственную раскладку, а лишняя улика делает сетку негодной.
+  // Доска улик: решатель находит единственную раскладку, а лишняя улика делает доску негодной.
   const grid = {
     kind: "grid",
     people: ["Greta", "Herr Wulff", "Herr Jensen"],
@@ -629,6 +629,9 @@ test("new mini-games check the answer, and their puzzles have exactly one way ou
   assert.ok(valid(grid));
   assert.ok(isCorrect(grid, solution(grid)));
   assert.ok(!isCorrect(grid, { ...grid.answer, "Greta|wo": "im Erdgeschoss", "Herr Wulff|wo": "am Kiosk" }));
+  // Карточка на доске одна: положенная другому, она уходит с прежнего места, а лежавшая там — в запас.
+  const once = gridPlace(grid, { "Greta|wo": "am Kiosk", "Herr Wulff|wo": "im Erdgeschoss" }, "Herr Wulff", "wo", "am Kiosk");
+  assert.deepEqual(once, { "Herr Wulff|wo": "am Kiosk" });
   assert.match(mistake(grid, { "Greta|wo": "im Erdgeschoss", "Herr Wulff|wo": "am Kiosk", "Herr Jensen|wo": "im ersten Stock" }, ""), /Greta ist nicht/);
   assert.ok(!valid({ ...grid, clues: grid.clues.slice(1) }), "без улики решений больше одного");
   assert.ok(!valid({ ...grid, clues: [...grid.clues, { de: "x", ru: "x", a: "Herr Jensen", b: "wo:am Kiosk", not: true }] }), "лишняя улика");

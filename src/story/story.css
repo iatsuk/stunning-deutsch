@@ -2394,10 +2394,6 @@ html:has(.moin-drawer[open]) {
   gap: 6px;
   padding: 10px;
 }
-.moin-grid-row > b {
-  font-family: var(--serif);
-  font-size: 18px;
-}
 .moin-grid-row > div,
 .moin-ads-person > div {
   display: flex;
@@ -2420,6 +2416,126 @@ html:has(.moin-drawer[open]) {
 .moin-contra {
   display: grid;
   gap: 10px;
+}
+/* Доска улик: фото людей приколоты к листу скотчем, как картинки сцены; справа от фото — места для карточек. */
+.moin-board-pool {
+  display: grid;
+  gap: 8px;
+}
+.moin-board-pool > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.moin-board-pool small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.moin-board-pool button {
+  padding: 7px 11px;
+  font-family: var(--serif);
+  font-size: 15px;
+  cursor: pointer;
+}
+.moin-board {
+  display: grid;
+  gap: 16px 18px;
+  margin: 14px 0 6px;
+}
+@media (min-width: 640px) {
+  .moin-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Колонка фото одной ширины у всех: места для карточек начинаются ровно, даже когда оборот шире портрета. */
+.moin-suspect {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.moin-suspect-photo {
+  justify-self: center;
+}
+/* Портреты нарезаны 112 × 112: крупнее 56 px они размываются на плотных экранах. */
+.moin-suspect-photo {
+  position: relative;
+  width: 66px;
+  margin: 8px 0 0;
+  padding: 4px 4px 5px;
+  border: 1px solid var(--photo-edge);
+  border-radius: 2px;
+  background: var(--photo-mat);
+  box-shadow: var(--photo-shadow);
+  text-align: center;
+  transform: rotate(-1.6deg);
+}
+.moin-suspect:nth-child(even) .moin-suspect-photo {
+  transform: rotate(1.3deg);
+}
+.moin-suspect-photo img {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+/* Имя не переносится по слогам: «Hein-rich» под фото читается как опечатка. */
+.moin-suspect-photo figcaption {
+  margin-top: 3px;
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.15;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+/* Без портрета — оборот снимка с подписью: так подписаны люди на старом фото главы 3. */
+.moin-suspect-photo[data-back] {
+  display: grid;
+  place-items: center;
+  width: auto;
+  min-width: 66px;
+  max-width: 82px;
+  min-height: 70px;
+  padding: 4px 8px;
+}
+.moin-suspect-photo[data-back] figcaption {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+}
+.moin-suspect .moin-tape {
+  top: -7px;
+  left: calc(50% + var(--tape-shift) / 3);
+  width: 38px;
+  height: 13px;
+}
+.moin-suspect-slots {
+  display: grid;
+  gap: 6px;
+}
+.moin-suspect-slots button {
+  display: grid;
+  gap: 1px;
+  min-height: 44px;
+  padding: 5px 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: normal;
+  hyphens: auto;
+  cursor: pointer;
+}
+.moin-suspect-slots small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.moin-suspect-slots span {
+  font-family: var(--serif);
+  font-size: 15px;
+}
+.moin-suspect-slots [data-ready] {
+  border-color: var(--accent);
 }
 /* Колонки таблицы — по ширине целых слов: сцена разрешает рвать слово где угодно, и без этого таблица
    сжимала дни недели до одной буквы в строке. */

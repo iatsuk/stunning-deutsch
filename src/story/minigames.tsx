@@ -7,9 +7,10 @@ import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { Face, Garment } from "./drawings";
 import { face } from "./faces";
 import { Gendered, Note, useQueue, type Game } from "./games";
-import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk, walkBlock } from "./logic";
+import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, gridPlace, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk, walkBlock } from "./logic";
 import { answerOf, excludes } from "./twenty";
 import { sound } from "./sfx";
+import { tapeOf } from "./tape";
 import type { Answer, ComicPanel, Move, PortraitPart, SpringRound, TreeNode, TreeSlot } from "./types";
 
 // Мини-игры управляются нажатием и с клавиатуры, а ошибка только даёт подсказку.
@@ -201,12 +202,27 @@ export function Lift({ c, value, disabled, change, win, miss }: Game<"lift">) {
   );
 }
 
-/** Логическая сетка («Кто откуда», «Чьё это?» и другие): по уликам раздать людям значения столбцов. */
+/**
+ * Доска улик («Кто откуда», «Чьё это?» и другие): фото людей приколоты к листу, под каждым — места для
+ * карточек. Карточку берут из запаса и кладут на место своего ряда; карточка на месте возвращается нажатием.
+ */
 export function Grid({ c, value, disabled, change }: Game<"grid">) {
   const record = asRecord(value);
-  function set(person: string, col: string, v: string) {
-    change({ ...record, [gridKey(person, col)]: v });
+  const [held, setHeld] = useState<{ col: string; value: string } | null>(null);
+  const isPlaced = (col: string, v: string) => c.people.some((p) => record[gridKey(p, col)] === v);
+
+  function tapSlot(person: string, col: string) {
+    if (held?.col === col) {
+      change(gridPlace(c, record, person, col, held.value));
+    } else if (record[gridKey(person, col)]) {
+      const next = { ...record };
+      delete next[gridKey(person, col)];
+      change(next);
+    }
+    setHeld(null);
   }
+
+  const heldLabel = held && c.cols.find((col) => col.id === held.col)?.label;
   return (
     <>
       <ul className="moin-notes">
@@ -214,30 +230,67 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
           <Gloss key={clue.de} de={clue.de} ru={clue.ru} />
         ))}
       </ul>
-      <div className="moin-grid">
-        {c.people.map((person) => (
-          <div key={person} className="moin-grid-row moin-box">
-            <b lang="de">{person}</b>
-            {c.cols.map((col) => (
-              <div key={col.id} role="group" aria-label={`${person}: ${col.label}`}>
-                <small>{col.label}</small>
-                {col.values.map((v) => (
-                  <button
-                    type="button"
-                    key={v}
-                    className="moin-slip"
-                    lang="de"
-                    disabled={disabled}
-                    aria-pressed={record[gridKey(person, col.id)] === v}
-                    onClick={() => set(person, col.id, v)}
-                  >
-                    {v}
-                  </button>
-                ))}
+      <div className="moin-board-pool">
+        {c.cols.map((col) => {
+          const free = col.values.filter((v) => !isPlaced(col.id, v));
+          return (
+            free.length > 0 && (
+              <div key={col.id} role="group" aria-label={col.label}>
+                <small lang="de">{col.label}</small>
+                {free.map((v) => {
+                  const mine = held?.col === col.id && held.value === v;
+                  return (
+                    <button type="button" key={v} className="moin-slip" lang="de" disabled={disabled} aria-pressed={mine} onClick={() => setHeld(mine ? null : { col: col.id, value: v })}>
+                      {v}
+                    </button>
+                  );
+                })}
               </div>
-            ))}
-          </div>
-        ))}
+            )
+          );
+        })}
+      </div>
+      <p className="moin-count" role="status">
+        {held ? `«${held.value}» — нажмите место «${heldLabel}» под фото.` : "Нажмите карточку, потом место под фото. Карточку с места можно вернуть."}
+      </p>
+      <div className="moin-board">
+        {c.people.map((person) => {
+          const portrait = face(person, "");
+          const { angle, shift } = tapeOf(person);
+          return (
+            <div key={person} className="moin-suspect">
+              <figure
+                className="moin-suspect-photo"
+                data-back={!portrait || undefined}
+                style={{ "--tape-angle": `${angle}deg`, "--tape-shift": `${shift}px` } as CSSProperties}
+              >
+                {portrait && <img src={`${import.meta.env.BASE_URL}${portrait}`} alt="" width={56} height={56} />}
+                <figcaption lang="de">{person}</figcaption>
+                <span className="moin-tape" aria-hidden="true" />
+              </figure>
+              <div className="moin-suspect-slots">
+                {c.cols.map((col) => {
+                  const v = record[gridKey(person, col.id)];
+                  return (
+                    <button
+                      type="button"
+                      key={col.id}
+                      className="moin-zone"
+                      disabled={disabled}
+                      data-filled={v ? true : undefined}
+                      data-ready={(held?.col === col.id && !v) || undefined}
+                      aria-label={`${person}: ${col.label} — ${v ?? "пусто"}`}
+                      onClick={() => tapSlot(person, col.id)}
+                    >
+                      <small lang="de">{col.label}</small>
+                      {v && <span lang="de">{v}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </>
   );

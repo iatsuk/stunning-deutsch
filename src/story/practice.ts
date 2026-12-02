@@ -27,7 +27,7 @@ export const KIND_NAMES: Record<Challenge["kind"], string> = {
   memory: "Мемори", clock: "Часы", coins: "Касса", bingo: "Лото на слух", scene: "Послушай и найди",
   odd: "Лишнее слово", letters: "Буквы", speak: "Скажи вслух", docks: "Причалы der/die/das",
   gull: "Гонка с чайкой", lock: "Словесный замок", oral: "Речь как на экзамене", letter: "Письмо",
-  write: "Запись по образцу", calendar: "Календарь", sounds: "Похожие звуки", grid: "Логическая сетка", plan: "Wer war wo?",
+  write: "Запись по образцу", calendar: "Календарь", sounds: "Похожие звуки", grid: "Доска улик", plan: "Wer war wo?",
   compound: "Склейка", contra: "Найди противоречие", planner: "Ежедневник", ads: "Объявления",
   lift: "Лифт", cipher: "Шифр чайки", tree: "Семейное дерево", portrait: "Фоторобот", algo: "Алгоритм",
   weather: "Карта погоды", twenty: "20 вопросов", spy: "Я шпион", spring: "Пружина порядка слов",

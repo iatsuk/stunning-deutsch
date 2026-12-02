@@ -208,6 +208,16 @@ type Cipher = Extract<Challenge, { kind: "cipher" }>;
 
 /** Клетка сетки: «человек|столбец». */
 export const gridKey = (person: string, col: string) => `${person}|${col}`;
+/**
+ * Положить человеку карточку значения на доске улик. Карточка одна: с прежнего места она уходит, а то,
+ * что лежало у человека, возвращается в запас. Так значение никогда не стоит у двоих сразу.
+ */
+export function gridPlace(c: Pick<Grid, "people">, record: Record<string, string | number>, person: string, col: string, value: string) {
+  const next = { ...record };
+  for (const p of c.people) if (next[gridKey(p, col)] === value) delete next[gridKey(p, col)];
+  next[gridKey(person, col)] = value;
+  return next;
+}
 
 /** Термин улики: имя строки или «столбец:значение». Ошибка в термине — undefined. */
 function gridTerm(c: Pick<Grid, "people" | "cols">, term: string) {
@@ -1045,7 +1055,7 @@ export function mistake(c: Challenge, value: Answer, hint: string): string {
         : `Нужно выбрать: ${c.answer.length}.`;
     case "grid": {
       if (Object.keys(record).length < c.people.length * c.cols.length)
-        return "Заполните всю таблицу: у каждого по одному значению в каждом столбце.";
+        return "Разложите все карточки: у каждого на каждом месте по одной.";
       const broken = gridBroken(c, record);
       return broken ? `Не сходится улика: «${broken.de}»` : hint;
     }
