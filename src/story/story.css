@@ -948,17 +948,24 @@ select.moin-field {
   gap: 8px;
 }
 .moin-coin {
-  width: 58px;
-  height: 58px;
+  display: grid;
+  place-items: center;
   padding: 0;
-  border: 2px solid #b08d3c;
+  border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f6dc95, #c9a24b);
-  color: #2b2413;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
+  background: none;
   cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.moin-coin img {
+  display: block;
+  filter: drop-shadow(0 2px 2px rgba(43, 38, 32, 0.35));
+}
+.moin-coin:not(:disabled):active {
+  transform: translateY(1px);
+}
+.moin-coin:disabled {
+  cursor: default;
 }
 .moin-coins .moin-tray {
   min-height: 86px;
@@ -989,7 +996,8 @@ select.moin-field {
 }
 @media (prefers-reduced-motion: reduce) {
   .moin-walker,
-  .moin-walker-heading {
+  .moin-walker-heading,
+  .moin-coin {
     transition: none;
   }
 }

@@ -7,6 +7,7 @@ import { reviewSources } from "../src/story/review.ts";
 import { anweisung, answerSlots, arrange, flatNodes, flow, keyOf, lookOrder, nodeAt, outcomeOf, requiredKeys, sceneKeys, shownWords, spot, typedRight, worldAfter } from "../src/story/scene.ts";
 import { RACE_STAKES } from "../src/story/build.ts";
 import { face } from "../src/story/faces.ts";
+import { COINS, coinPicture } from "../src/story/coins.ts";
 import { THINGS, thing } from "../src/story/things.ts";
 import { tapeOf } from "../src/story/tape.ts";
 import { MNEMONICS } from "../src/story/mnemonics.ts";
@@ -442,6 +443,15 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
   for (const col of gridCols) assert.ok(col.values.every((v) => thing(v)) || col.values.every((v) => !thing(v)), col.id);
   const pictured = new Set(gridCols.flatMap((col) => col.values));
   for (const key of Object.keys(THINGS)) assert.ok(pictured.has(key), `рисунок без значения: ${key}`);
+  // У каждой монеты «Кассы» есть лёгкий рисунок и размер, лишних монет нет.
+  const coinValues = new Set(
+    allScenes.flatMap((beat) => flatNodes(nodes(beat))).flatMap((n) => (n.t === "game" && n.c.kind === "coins" ? n.c.coins : [])),
+  );
+  for (const cents of coinValues) {
+    const pic = new URL(`../public/${coinPicture(cents).src}`, import.meta.url);
+    assert.ok(COINS[cents] && existsSync(pic) && statSync(pic).size < 15_000, `монета ${cents}`);
+  }
+  for (const cents of Object.keys(COINS)) assert.ok(coinValues.has(Number(cents)), `монета без игры: ${cents}`);
   // Каждая сцена открывается картинкой: она задаёт место и героев до первой реплики.
   for (const beat of allScenes) assert.equal(nodes(beat)[0].t, "pic", beat.id);
 });

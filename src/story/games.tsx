@@ -15,6 +15,7 @@ import { PlayButton } from "../markup";
 import { ClockView } from "../stage/Clock";
 import { judge, nearMisses, UMLAUTS } from "../trainer/logic";
 import { phraseAudio, storyAudio, wordInfo } from "./audio";
+import { coinPicture } from "./coins";
 import { phrases } from "./data";
 import { wordCount } from "../assessment/logic";
 import {
@@ -669,7 +670,7 @@ export function Coins({ c, value, disabled, change }: Game<"coins">) {
               change({ ...record, [coin]: count(coin) + 1 });
             }}
           >
-            {coinLabel(coin)}
+            <Coin cents={coin} />
           </button>
         ))}
       </div>
@@ -684,7 +685,7 @@ export function Coins({ c, value, disabled, change }: Game<"coins">) {
               aria-label={`Убрать ${coinLabel(coin)}`}
               onClick={() => change({ ...record, [coin]: count(coin) - 1 })}
             >
-              {coinLabel(coin)}
+              <Coin cents={coin} />
             </button>
           )),
         )}
@@ -696,6 +697,11 @@ export function Coins({ c, value, disabled, change }: Game<"coins">) {
       </p>
     </div>
   );
+}
+
+function Coin({ cents }: { cents: number }) {
+  const { src, size } = coinPicture(cents);
+  return <img src={`${import.meta.env.BASE_URL}${src}`} alt="" width={size} height={size} />;
 }
 
 export function Calendar({
