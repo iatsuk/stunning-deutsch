@@ -42,7 +42,8 @@ export function RestView({ rest, onDone }: { rest: Rest; onDone: () => void }) {
   );
 }
 
-const Line = ({ line }: { line: RestLine }) => <SayLine node={{ t: "say", ...line }} />;
+// У немой записки нет записи, поэтому нет и кнопки «Послушать».
+const Line = ({ line }: { line: RestLine }) => <SayLine node={{ t: "say", ...line, voice: line.voice ?? "" }} />;
 
 /** Прогулка по картинке: бирка на предмете открывает немецкое слово, его запись и заметку. */
 function Walk({ rest }: { rest: Extract<Rest, { kind: "walk" }> }) {

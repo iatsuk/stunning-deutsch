@@ -23,4 +23,5 @@ export function restSpeech(rest: Rest): RestLine[] {
 }
 
 /** Все реплики передышек с голосом: по ним сборка связывает тексты с записями. */
-export const restLines = () => RESTS.flatMap(restSpeech).map((line) => ({ text: line.de, voice: line.voice }));
+export const restLines = () =>
+  RESTS.flatMap(restSpeech).flatMap((line) => (line.voice ? [{ text: line.de, voice: line.voice }] : []));

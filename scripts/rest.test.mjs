@@ -17,7 +17,8 @@ for (const chapter of sceneChapters)
       for (const n of flatNodes(beat.challenge.nodes)) if (n.t === "say" && !voices.has(n.who)) voices.set(n.who, n.voice);
 
 test("a rest stands inside a chapter, after a scene that is neither first nor last, one per gap", () => {
-  assert.ok(RESTS.length >= 4, `${RESTS.length}`);
+  for (const chapter of sceneChapters)
+    assert.ok(RESTS.some((r) => chapter.beats.some((b) => b.id === r.after)), `${chapter.id}: нет передышки`);
   assert.equal(new Set(RESTS.map((r) => r.after)).size, RESTS.length);
   for (const rest of RESTS) {
     const chapter = sceneChapters.find((c) => c.beats.some((b) => b.id === rest.after));
@@ -30,10 +31,12 @@ test("a rest stands inside a chapter, after a scene that is neither first nor la
 });
 
 test("speakers keep their scene voices, and every line has a translation and a recording", () => {
+  // Без голоса — только записка героя, который в это время молчит: её не озвучивают.
   for (const rest of RESTS)
     for (const line of restSpeech(rest)) {
-      if (voices.has(line.who)) assert.equal(line.voice, voices.get(line.who), `${rest.after} ${line.who}: голос не как в сценах`);
       assert.ok(line.ru, `${rest.after}: нет перевода у «${line.de}»`);
+      if (!line.voice) continue;
+      if (voices.has(line.who)) assert.equal(line.voice, voices.get(line.who), `${rest.after} ${line.who}: голос не как в сценах`);
       assert.ok(audio[`${line.voice}|${line.de}`], `${rest.after}: нет записи «${line.de}»`);
     }
 });
