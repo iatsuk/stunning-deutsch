@@ -10,7 +10,7 @@ import { Gendered, Note, useQueue, type Game } from "./games";
 import { fly } from "./motion";
 import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, gridPlace, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk, walkBlock } from "./logic";
 import { answerOf, excludes } from "./twenty";
-import { sound } from "./sfx";
+import { sound, voiceOn } from "./sfx";
 import { tapeOf } from "./tape";
 import { thing } from "./things";
 import type { Answer, ComicPanel, Move, PortraitPart, SpringRound, TreeNode, TreeSlot } from "./types";
@@ -2089,6 +2089,8 @@ export function Craft({ c, value, disabled, change, win, miss }: Game<"craft">) 
     setNote("");
     change(next);
     if (next.length === c.steps.length) win(true);
+    // Следующее указание звучит само, как реплика собеседника в диалоге; первое ставит в очередь сцена.
+    else if (voiceOn()) say(storyAudio(c.steps[next.length].de, c.voice));
   }
 
   return (

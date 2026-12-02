@@ -387,10 +387,11 @@ export function SceneView({
 
 type Branch = { key: string; label: string; icon: string };
 
-/** Запись, с которой открывается действие: фраза «послушайте» или первая реплика собеседника в диалоге. */
+/** Запись, с которой открывается действие: фраза «послушайте», первая реплика собеседника в диалоге или первое указание в сборке. */
 function opening(node: SceneNode) {
   if (node.t === "hear") return storyAudio(node.de, node.voice);
   if (node.t === "game" && node.c.kind === "chat") return storyAudio(node.c.turns[0].say, node.c.voice);
+  if (node.t === "game" && node.c.kind === "craft") return storyAudio(node.c.steps[0].de, node.c.voice);
 }
 
 /** Ветка развилки, к которой относится узел: в развёрнутом разговоре она — отдельный блок. */
