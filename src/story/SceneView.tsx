@@ -122,26 +122,22 @@ export function SceneView({
       const n = nodeAt(c.nodes, keyOf(e));
       return n?.t === "say" ? [storyAudio(n.de, n.voice)] : [];
     });
-    // «Послушайте» не повторяет реплику, которая только что прозвучала в этом потоке.
-    if (after.at === "node" && after.node.t === "hear" && lines.length) {
-      const again = storyAudio(after.node.de, after.node.voice);
-      if (!lines.includes(again)) lines.push(again);
-      queued.current = after.key;
+    // Запись действия встаёт в очередь за репликами потока и не повторяет только что прозвучавшую.
+    if (after.at === "node" && lines.length) {
+      const again = opening(after.node);
+      if (again) {
+        if (!lines.includes(again)) lines.push(again);
+        queued.current = after.key;
+      }
     }
     playAll(lines);
   }, [position]);
-  // Новое действие держится в поле зрения; новый поток читается с начала. Запись для «послушайте»
+  // Новое действие держится в поле зрения; новый поток читается с начала. Запись действия
   // звучит сама, если она не стоит в очереди за репликами.
   useEffect(() => {
     if (disabled || here.at === "auto") return;
     if (here.at === "node" && isPassive(here.node)) return;
-    if (
-      voice &&
-      here.at === "node" &&
-      here.node.t === "hear" &&
-      queued.current !== here.key
-    )
-      say(storyAudio(here.node.de, here.node.voice));
+    if (voice && here.at === "node" && queued.current !== here.key) say(opening(here.node));
     queued.current = undefined;
     const target = batch.length ? first.current : current.current;
     target?.scrollIntoView({
@@ -390,6 +386,12 @@ export function SceneView({
 }
 
 type Branch = { key: string; label: string; icon: string };
+
+/** Запись, с которой открывается действие: фраза «послушайте» или первая реплика собеседника в диалоге. */
+function opening(node: SceneNode) {
+  if (node.t === "hear") return storyAudio(node.de, node.voice);
+  if (node.t === "game" && node.c.kind === "chat") return storyAudio(node.c.turns[0].say, node.c.voice);
+}
 
 /** Ветка развилки, к которой относится узел: в развёрнутом разговоре она — отдельный блок. */
 function branchOf(nodes: SceneNode[], key: string): Branch | undefined {

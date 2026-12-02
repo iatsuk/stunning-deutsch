@@ -26,7 +26,7 @@ import {
   PARTNER,
 } from "./logic";
 import { lockCard, PLURALS } from "./memory";
-import { sound } from "./sfx";
+import { sound, voiceOn } from "./sfx";
 import type {
   Answer,
   ChatTurn,
@@ -250,6 +250,8 @@ export function Chat({
     setReaction("");
     change(next);
     if (next.length === c.turns.length) win();
+    // Собеседник отвечает сам, как герои сцены; первую реплику ставит в очередь сцена.
+    else if (voiceOn()) say(storyAudio(c.turns[next.length].say, c.voice));
   }
   return (
     <div className="moin-chat" aria-live="polite">
