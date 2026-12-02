@@ -54,6 +54,7 @@ import {
   Twenty,
   Weather,
 } from "./minigames";
+import { fly } from "./motion";
 import { SceneView } from "./SceneView";
 import { sound } from "./sfx";
 import type { Answer, Challenge } from "./types";
@@ -114,6 +115,11 @@ export function ChallengeView({
 }) {
   const shown: Answer = game.value;
   const list = Array.isArray(shown) ? shown : [];
+  // Какая плитка запаса стоит в строке на месте k: одинаковые фрагменты занимают плитки по порядку.
+  const tileOf = (k: number) => {
+    const nth = list.slice(0, k).filter((x) => x === list[k]).length;
+    return c.kind === "order" ? c.tiles.findIndex((x, i) => x === list[k] && c.tiles.slice(0, i).filter((y) => y === x).length === nth) : -1;
+  };
   const record =
     typeof shown === "object" && !Array.isArray(shown) ? shown : {};
   const { disabled, change } = game;
@@ -184,7 +190,8 @@ export function ChallengeView({
                   className="moin-slip"
                   disabled={disabled}
                   key={i}
-                  onClick={() => change(list.filter((_, j) => j !== i))}
+                  data-fly={`tile-${tileOf(i)}`}
+                  onClick={() => fly(() => change(list.filter((_, j) => j !== i)))}
                   aria-label={`Убрать ${t}`}
                 >
                   {t} <span>×</span>
@@ -205,7 +212,8 @@ export function ChallengeView({
                   className="moin-slip"
                   key={i}
                   disabled={disabled || used}
-                  onClick={() => change([...list, t])}
+                  data-fly={used ? undefined : `tile-${i}`}
+                  onClick={() => fly(() => change([...list, t]))}
                 >
                   {t}
                 </button>

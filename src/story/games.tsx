@@ -16,6 +16,7 @@ import { ClockView } from "../stage/Clock";
 import { judge, nearMisses, UMLAUTS } from "../trainer/logic";
 import { phraseAudio, storyAudio, wordInfo } from "./audio";
 import { coinPicture } from "./coins";
+import { fly } from "./motion";
 import { phrases } from "./data";
 import { wordCount } from "../assessment/logic";
 import {
@@ -665,9 +666,10 @@ export function Coins({ c, value, disabled, change }: Game<"coins">) {
             className="moin-coin"
             disabled={disabled}
             aria-label={`Добавить ${coinLabel(coin)}`}
+            data-fly={`coin-${coin}-${count(coin)}`}
             onClick={() => {
               sound("coin");
-              change({ ...record, [coin]: count(coin) + 1 });
+              fly(() => change({ ...record, [coin]: count(coin) + 1 }));
             }}
           >
             <Coin cents={coin} />
@@ -683,7 +685,8 @@ export function Coins({ c, value, disabled, change }: Game<"coins">) {
               className="moin-coin"
               disabled={disabled}
               aria-label={`Убрать ${coinLabel(coin)}`}
-              onClick={() => change({ ...record, [coin]: count(coin) - 1 })}
+              data-fly={`coin-${coin}-${i}`}
+              onClick={() => fly(() => change({ ...record, [coin]: count(coin) - 1 }))}
             >
               <Coin cents={coin} />
             </button>

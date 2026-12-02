@@ -14,6 +14,25 @@
 .moin-rule-point {
   display: block;
 }
+/* Карточка раскрывается плавно там, где браузер умеет вести высоту к auto; в остальных — сразу. */
+.moin-rule-card {
+  interpolate-size: allow-keywords;
+}
+.moin-rule-card::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+.moin-rule-card[open]::details-content {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .moin-rule-card::details-content {
+    transition: none;
+  }
+}
 /* Скрепку показывает только курс (src/story/story.css); в справочнике карточка без неё. */
 .moin-clip {
   display: none;

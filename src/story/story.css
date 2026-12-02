@@ -2289,6 +2289,46 @@ html:has(.moin-drawer[open]) {
 .moin-play-cells button:disabled::before {
   opacity: 0.45;
 }
+/* Листание — переход вида (src/story/motion.ts). Остальная страница и пружина меняются сразу, а нажатия во
+   время перехода проходят к настоящей странице под снимками. */
+html[data-move="page"] .moin-scene {
+  view-transition-name: moin-page;
+}
+html[data-move="page"] .moin-binding {
+  view-transition-name: moin-spiral;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(moin-spiral),
+::view-transition-old(moin-spiral),
+::view-transition-new(moin-spiral) {
+  animation: none;
+}
+/* Новая страница лежит под старой и не движется; старая поднимается от пружины к читателю и уходит. */
+::view-transition-group(moin-page) {
+  animation: none;
+}
+::view-transition-new(moin-page) {
+  animation: none;
+}
+::view-transition-old(moin-page),
+::view-transition-new(moin-page) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(moin-page) {
+  z-index: 1;
+  transform-origin: top center;
+  animation: moin-page-up 0.5s cubic-bezier(0.5, 0, 0.75, 0.4) both;
+}
+@keyframes moin-page-up {
+  to {
+    transform: perspective(1800px) translateY(-14%) rotateX(34deg);
+    opacity: 0;
+  }
+}
 /* Рассказ и реплики потока появляются по очереди, затем — действие. */
 .moin-rise {
   animation: moin-rise 0.35s ease-out both;
