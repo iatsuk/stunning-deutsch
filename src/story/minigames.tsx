@@ -7,6 +7,7 @@ import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { Face, Garment } from "./drawings";
 import { face } from "./faces";
 import { Gendered, Note, useQueue, type Game } from "./games";
+import { fly } from "./motion";
 import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, gridPlace, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk, walkBlock } from "./logic";
 import { answerOf, excludes } from "./twenty";
 import { sound } from "./sfx";
@@ -123,7 +124,11 @@ export function Compound({ c, value, seed, disabled, change, win, miss }: Game<"
         Слово {done.length + 1} из {c.rounds.length}: {round.ru}
       </p>
       <div className="moin-compound" lang="de" aria-live="polite">
-        {built.length ? compoundOf(built) : "…"}
+        {built.length ? used.map((tile, i) => (
+          <span key={tile} data-fly={`part-${done.length}-${tile}`}>
+            {i ? tiles[tile].toLowerCase() : tiles[tile]}
+          </span>
+        )) : "…"}
       </div>
       <div className="moin-tiles">
         {tiles.map((part, i) => (
@@ -133,13 +138,14 @@ export function Compound({ c, value, seed, disabled, change, win, miss }: Game<"
             key={`${part}-${i}`}
             lang="de"
             disabled={ready || used.includes(i)}
-            onClick={() => setUsed([...used, i])}
+            data-fly={used.includes(i) ? undefined : `part-${done.length}-${i}`}
+            onClick={() => fly(() => setUsed([...used, i]))}
           >
             {part}
           </button>
         ))}
         {built.length > 0 && (
-          <button type="button" className="link-button" onClick={() => setUsed([])}>
+          <button type="button" className="link-button" onClick={() => fly(() => setUsed([]))}>
             Сначала
           </button>
         )}
@@ -148,7 +154,7 @@ export function Compound({ c, value, seed, disabled, change, win, miss }: Game<"
         <div className="moin-docks moin-compound-articles">
           {["der", "die", "das"].map((article) => (
             <div key={article} data-gender={article}>
-              <button type="button" className="moin-zone" lang="de" onClick={() => choose(article)}>
+              <button type="button" className="moin-zone" lang="de" onClick={() => fly(() => choose(article))}>
                 {article}
               </button>
             </div>
@@ -251,7 +257,7 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
                 {free.map((v) => {
                   const mine = held?.col === col.id && held.value === v;
                   return (
-                    <button type="button" key={v} className="moin-slip" lang="de" disabled={disabled} aria-pressed={mine} onClick={() => setHeld(mine ? null : { col: col.id, value: v })}>
+                    <button type="button" key={v} data-fly={`card-${JSON.stringify([col.id, v])}`} className="moin-slip" lang="de" disabled={disabled} aria-pressed={mine} onClick={() => fly(() => setHeld(mine ? null : { col: col.id, value: v }))}>
                       <Thing de={v} />
                       {v}
                     </button>
@@ -290,9 +296,10 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
                       className="moin-zone"
                       disabled={disabled}
                       data-filled={v ? true : undefined}
+                      data-fly={v ? `card-${JSON.stringify([col.id, v])}` : undefined}
                       data-ready={(held?.col === col.id && !v) || undefined}
                       aria-label={`${person}: ${col.label} — ${v ?? "пусто"}`}
-                      onClick={() => tapSlot(person, col.id)}
+                      onClick={() => fly(() => tapSlot(person, col.id))}
                     >
                       <small lang="de">{col.label}</small>
                       {v && (

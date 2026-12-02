@@ -2425,6 +2425,10 @@ html[data-move="page"] .moin-binding {
   color: var(--accent);
   overflow-wrap: anywhere;
 }
+/* Части слова перелетают по одной: сдвиг работает только у строчно-блочной рамки, не у текста строки. */
+.moin-compound > span {
+  display: inline-block;
+}
 .moin-compound-articles {
   margin-top: 4px;
 }

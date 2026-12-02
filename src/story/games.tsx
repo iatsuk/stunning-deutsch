@@ -360,6 +360,7 @@ export function Gaps({
               type="button"
               key={i}
               className="moin-gap"
+              data-fly={filled[index] ? `gap-${filled[index]}` : undefined}
               disabled={disabled}
               data-active={(!disabled && active === index) || undefined}
               data-wrong={
@@ -369,7 +370,7 @@ export function Gaps({
                 undefined
               }
               aria-label={`Пропуск ${index + 1}${filled[index] ? `: ${filled[index]}` : ""}`}
-              onClick={() => (filled[index] ? clear(index) : setPicked(index))}
+              onClick={() => fly(() => (filled[index] ? clear(index) : setPicked(index)))}
             >
               {filled[index] || "…"}
             </button>
@@ -384,7 +385,8 @@ export function Gaps({
             key={word}
             lang="de"
             disabled={disabled || filled.includes(word)}
-            onClick={() => put(word)}
+            data-fly={filled.includes(word) ? undefined : `gap-${word}`}
+            onClick={() => fly(() => put(word))}
           >
             {word}
           </button>
@@ -426,10 +428,11 @@ export function Sort({
               type="button"
               className="moin-slip"
               key={card.id}
+              data-fly={`sort-${card.id}`}
               lang={lang(card.text)}
               disabled={disabled}
               aria-pressed={active?.id === card.id}
-              onClick={() => setPicked(card.id)}
+              onClick={() => fly(() => setPicked(card.id))}
             >
               {card.icon && <span aria-hidden="true">{card.icon} </span>}
               {card.text}
@@ -450,7 +453,7 @@ export function Sort({
               aria-label={
                 active ? `Положить ${active.text} в ${bin.text}` : bin.text
               }
-              onClick={() => drop(bin.id)}
+              onClick={() => fly(() => drop(bin.id))}
             >
               {bin.text}
             </button>
@@ -462,13 +465,14 @@ export function Sort({
                     type="button"
                     className="moin-slip"
                     key={card.id}
+                    data-fly={`sort-${card.id}`}
                     lang={lang(card.text)}
                     disabled={disabled}
                     data-wrong={
                       (checked && c.answer[card.id] !== bin.id) || undefined
                     }
                     aria-label={`Вернуть ${card.text}`}
-                    onClick={() => back(card.id)}
+                    onClick={() => fly(() => back(card.id))}
                   >
                     {card.icon && <span aria-hidden="true">{card.icon} </span>}
                     {card.text}
@@ -1451,7 +1455,7 @@ export function Docks({
     <>
       {current && !disabled && (
         <div className="moin-boat">
-          <span aria-hidden="true">⛵</span> <b lang="de">{noun(current)}</b>
+          <span aria-hidden="true">⛵</span> <b lang="de" data-fly={`dock-${current}`}>{noun(current)}</b>
         </div>
       )}
       <div className="moin-docks">
@@ -1462,7 +1466,7 @@ export function Docks({
               className="moin-zone"
               lang="de"
               disabled={disabled}
-              onClick={() => tap(article)}
+              onClick={() => fly(() => tap(article))}
             >
               {article}
             </button>
@@ -1470,7 +1474,7 @@ export function Docks({
               {done
                 .filter((word) => word.startsWith(`${article} `))
                 .map((word) => (
-                  <li key={word} className="moin-gender" data-gender={article}>
+                  <li key={word} className="moin-gender" data-gender={article} data-fly={`dock-${word}`}>
                     {noun(word)}
                   </li>
                 ))}
