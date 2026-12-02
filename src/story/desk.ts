@@ -54,9 +54,9 @@ type DeskThing = { id: string; chapter: number; on: string; dx: number; dy: numb
  * (глава 3), чек лавки фрау Крузе за красные брюки Даны (глава 5) и серое перо чайки — первая улика дела (глава 9).
  */
 const THINGS: DeskThing[] = [
-  { id: "ring", chapter: 3, on: "fischbroetchen", dx: 0.55, dy: 0.08, width: 0.5, turn: 0 },
+  { id: "ring", chapter: 3, on: "fischbroetchen", dx: 0.4, dy: 0, width: 0.75, turn: 0 },
   { id: "kassenbon", chapter: 5, on: "sie", dx: 0.15, dy: -0.45, width: 0.8, turn: 9 },
-  { id: "feder", chapter: 9, on: "doener", dx: 0.5, dy: 0.4, width: 0.225, turn: -14 },
+  { id: "feder", chapter: 9, on: "doener", dx: 0.45, dy: 0.36, width: 0.34, turn: -14 },
 ];
 
 export type DeskItem = DeskThing & { place: DeskPlace };
