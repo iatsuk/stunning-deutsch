@@ -537,9 +537,6 @@ select.moin-field {
 .moin-slots[data-gender="plural"] {
   color: var(--plural);
 }
-.moin-slots[data-gender] span {
-  color: inherit;
-}
 .moin-docks [data-gender="der"] button {
   color: var(--der);
   border-color: var(--der);
@@ -572,8 +569,10 @@ select.moin-field {
     animation: none;
   }
 }
+/* Золото — только у того, на что нажимают, и у текущего. Пометки и подписи пишутся чернилами блокнота:
+   заметное — ржавым, второстепенное — приглушённым. */
 .moin-new-note {
-  color: var(--accent);
+  color: var(--question);
   font-size: 14px;
   margin: 0 0 12px;
 }
@@ -1178,7 +1177,6 @@ select.moin-field {
 }
 .moin-slots span {
   margin-right: 6px;
-  color: var(--accent);
 }
 .moin-slots b {
   min-width: 18px;
@@ -2059,10 +2057,10 @@ html:has(.moin-drawer[open]) {
 .moin-play-gain {
   margin: 0;
   padding: 8px 12px;
-  border: 1px dashed var(--accent-line);
+  border: 1px dashed var(--dash);
   border-radius: 3px;
   font-size: 13px;
-  color: var(--accent);
+  color: var(--muted);
 }
 .moin-play-current {
   display: grid;
@@ -2323,7 +2321,7 @@ html:has(.moin-drawer[open]) {
   display: grid;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid var(--accent-line);
+  border: 1px solid var(--line-strong);
   border-left-width: 4px;
   border-radius: 3px;
 }
@@ -2331,20 +2329,20 @@ html:has(.moin-drawer[open]) {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--text);
 }
 /* Мнемоника: ассоциация рядом с переводом. */
 .moin-hook {
   display: block;
   margin-top: 4px;
-  color: var(--accent);
+  color: var(--muted);
   font-size: 13px;
 }
 /* Последствие выбора: какие часы или отношения сдвинулись. */
 .moin-play-effect {
   margin: 4px 0 0;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--muted);
 }
 /* Чем грозит игра: последствия её итога видны до старта. */
 .moin-play-stakes {
@@ -2361,7 +2359,7 @@ html:has(.moin-drawer[open]) {
 .moin-play-tracks span {
   margin-left: 6px;
   letter-spacing: 2px;
-  color: var(--accent);
+  color: var(--muted);
 }
 .moin-play-menu button[data-optional] {
   border-style: dashed;
@@ -2372,7 +2370,7 @@ html:has(.moin-drawer[open]) {
 .moin-pov {
   margin: -4px 0 8px;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--question);
 }
 
 /* Новые мини-игры (A1-PLOT.md, «Новые мини-игры»). */
@@ -2700,7 +2698,7 @@ html:has(.moin-drawer[open]) {
   font-family: var(--mono, monospace);
   font-size: 22px;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--text);
 }
 .moin-cipher-key {
   display: flex;
@@ -3040,8 +3038,8 @@ html:has(.moin-drawer[open]) {
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--panel);
-  border: 1px solid var(--accent-line);
-  color: var(--accent);
+  border: 1px solid var(--line-strong);
+  color: var(--question);
 }
 .moin-spring-tools {
   display: flex;
