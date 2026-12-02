@@ -2238,6 +2238,15 @@ html:has(.moin-drawer[open]) {
 .moin-scene .clock-digital {
   white-space: nowrap;
 }
+/* В игре под часами нет подписей, а места по высоте хватает: на телефоне часы крупно, время под ними. */
+@media (max-width: 480px) {
+  .moin-clock .clock {
+    grid-template-columns: minmax(0, 220px);
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+}
 /* Ячейки действий сцены — на всю ширину под шапкой: каждое действие заполняет свою,
    пройденная ячейка открывает свой момент, как шаги основной игры. */
 .moin-play-cells {

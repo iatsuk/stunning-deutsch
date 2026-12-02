@@ -452,6 +452,11 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
     assert.ok(COINS[cents] && existsSync(pic) && statSync(pic).size < 15_000, `монета ${cents}`);
   }
   for (const cents of Object.keys(COINS)) assert.ok(coinValues.has(Number(cents)), `монета без игры: ${cents}`);
+  // Циферблат часов игр и уроков — картинка: она есть и лёгкая.
+  const dial = readFileSync(new URL("../src/stage/Clock.tsx", import.meta.url), "utf8").match(/story-img\/([\w.-]+\.webp)/)?.[1];
+  assert.ok(dial, "циферблат не найден в Clock.tsx");
+  const dialFile = new URL(`../public/story-img/${dial}`, import.meta.url);
+  assert.ok(existsSync(dialFile) && statSync(dialFile).size < 60_000, dial);
   // Каждая сцена открывается картинкой: она задаёт место и героев до первой реплики.
   for (const beat of allScenes) assert.equal(nodes(beat)[0].t, "pic", beat.id);
 });
