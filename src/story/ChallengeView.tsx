@@ -224,7 +224,7 @@ export function ChallengeView({
             type="button"
             className="link-button"
             disabled={disabled || !list.length}
-            onClick={() => change([])}
+            onClick={() => fly(() => change([]))}
           >
             Очистить фразу
           </button>

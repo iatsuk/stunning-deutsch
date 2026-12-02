@@ -296,14 +296,13 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
                       className="moin-zone"
                       disabled={disabled}
                       data-filled={v ? true : undefined}
-                      data-fly={v ? `card-${JSON.stringify([col.id, v])}` : undefined}
                       data-ready={(held?.col === col.id && !v) || undefined}
                       aria-label={`${person}: ${col.label} — ${v ?? "пусто"}`}
                       onClick={() => fly(() => tapSlot(person, col.id))}
                     >
                       <small lang="de">{col.label}</small>
                       {v && (
-                        <span lang="de">
+                        <span lang="de" data-fly={`card-${JSON.stringify([col.id, v])}`}>
                           <Thing de={String(v)} />
                           {v}
                         </span>

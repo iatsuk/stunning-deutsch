@@ -2672,7 +2672,8 @@ html[data-move="page"] .moin-binding {
   vertical-align: middle;
   filter: drop-shadow(0 1px 1.5px rgb(43 38 32 / 40%));
 }
-.moin-suspect-slots span:has(.moin-thing) {
+/* Карточка на месте — блочная рамка: перелетает она, а не всё место с подписью. */
+.moin-suspect-slots .moin-zone > span {
   display: flex;
   align-items: center;
 }
