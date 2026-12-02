@@ -6,13 +6,13 @@ import ts from "typescript";
 // Правило набора блокнота (NOTEBOOK-PLAN.md, «Сокращение классов»): кнопка или поле игры — деталь набора, кнопка
 // страницы или особый предмет из списка «Не трогаю». Своего вида игра не заводит: новый вид идёт в список осознанно.
 
-const FILES = ["games.tsx", "minigames.tsx", "ChallengeView.tsx", "SceneView.tsx", "drawings.tsx", "ReviewView.tsx"];
+const FILES = ["games.tsx", "minigames.tsx", "ChallengeView.tsx", "SceneView.tsx", "drawings.tsx", "ReviewView.tsx", "RestView.tsx"];
 const CONTROLS = new Set(["button", "input", "select", "textarea"]);
 
 /** Детали набора, кнопки страницы и особые предметы со своим классом. */
 const KIT = new Set([
   "moin-slip", "moin-zone", "moin-key", "moin-box", "moin-field", "primary", "link-button",
-  "moin-gap", "moin-token", "moin-coin", "moin-stamp", "moin-card", "moin-room-spot", "moin-plan-cell",
+  "moin-gap", "moin-token", "moin-coin", "moin-stamp", "moin-card", "moin-room-spot", "moin-plan-cell", "moin-walk-spot",
 ]);
 
 /** Особые предметы без своего класса: вид кнопке задаёт контейнер. */

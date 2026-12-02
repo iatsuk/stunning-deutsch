@@ -411,7 +411,7 @@ function groups<T extends { branch?: Branch }>(items: T[]) {
   return out;
 }
 
-function NextButton({
+export function NextButton({
   onClick,
   label = "Дальше",
 }: {
@@ -514,7 +514,7 @@ function DoneNode({
 }
 
 /** Иллюстрация сцены; файлы — public/story-img. */
-function Pic({ node }: { node: Extract<SceneNode, { t: "pic" }> }) {
+export function Pic({ node }: { node: Extract<SceneNode, { t: "pic" }> }) {
   const { angle, shift } = tapeOf(node.src);
   return (
     <figure className="moin-play-pic" style={{ "--tape-angle": `${angle}deg`, "--tape-shift": `${shift}px` } as CSSProperties}>
@@ -531,7 +531,7 @@ function Pic({ node }: { node: Extract<SceneNode, { t: "pic" }> }) {
 }
 
 /** Реплика героя: немецкий текст и запись, перевод — по нажатию, новые слова — чипами. */
-function SayLine({ node }: { node: Extract<SceneNode, { t: "say" }> }) {
+export function SayLine({ node }: { node: Extract<SceneNode, { t: "say" }> }) {
   const [open, setOpen] = useState(false);
   const [word, setWord] = useState<string>();
   return (

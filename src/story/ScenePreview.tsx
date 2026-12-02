@@ -22,6 +22,8 @@ import { RuleCard } from "./RuleCard";
 import { Drawer } from "./Drawer";
 import { NotebookEdge } from "./NotebookEdge";
 import { DeskView } from "./DeskView";
+import { restAfter } from "./rest";
+import { RestView } from "./RestView";
 import { VOICE_KEY, voiceOn } from "./sfx";
 import { DARK_QUERY, readChoice, resolveTheme, saveChoice, systemDark, type ThemeChoice } from "./theme";
 import { caseNotes, dossier } from "./casebook";
@@ -209,6 +211,8 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
   }, [training]);
   // Открытое повторение держится до закрытия: после оценки очередь короче, но итог раунда виден.
   const [reviewing, setReviewing] = useState<ReviewReason | null>(null);
+  // Передышка открыта за сценой с этим id: любой уход со сцены её закрывает.
+  const [restFor, setRestFor] = useState<string>();
   const ci = chapterOf(save.at);
   const chapter = chapters[ci];
   const first = firstOf(ci);
@@ -346,7 +350,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
   const reason = reviewing ?? auto;
   // Открытки главы лежат в цвете только на том экране, где её прошли: следующая сцена, тренировка, повторение и
   // новая загрузка страницы отправляют их в кучу, иначе цвет тянул бы на себя внимание.
-  const screen = `${save.at}|${practicing}|${reason}`;
+  const screen = `${save.at}|${practicing}|${reason}|${restFor === beat.id}`;
   const [desk, setDesk] = useState<{ finished: number[]; screen: string; fresh?: number }>({ finished, screen });
   if (desk.screen !== screen || desk.finished.join() !== finished.join()) {
     setDesk({ finished, screen, fresh: desk.screen === screen ? justFinished(desk.finished, finished) : undefined });
@@ -374,6 +378,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
     ? buildReview(save.cards, count, today, ctx)
     : null;
   const reviewOpen = !!reason && (!!review || !!reviewing);
+  const rest = !practicing && !reviewOpen && restFor === beat.id ? restAfter(beat.id) : undefined;
   function closeReview() {
     stopAudio();
     const was = reason;
@@ -406,6 +411,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
     stopAudio();
     setPracticing(false);
     setReviewing(null);
+    setRestFor(undefined);
     setPanel(undefined);
     setSave((s) => ({ ...s, at }));
     // Новая сцена открывается сразу сверху: плавная прокрутка через всю страницу только отвлекает.
@@ -513,6 +519,11 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
                   }}
                 />
               </>
+            ) : rest ? (
+              <>
+                {headLine()}
+                <RestView key={rest.after} rest={rest} onDone={() => go(save.at + 1)} />
+              </>
             ) : reviewOpen ? (
               <>
                 {headLine()}
@@ -571,7 +582,12 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
                       <button
                         type="button"
                         className="primary"
-                        onClick={() => go(save.at + 1)}
+                        onClick={() => {
+                          if (!restAfter(beat.id)) return go(save.at + 1);
+                          stopAudio();
+                          setRestFor(beat.id);
+                          window.scrollTo({ top: 0, behavior: "instant" });
+                        }}
                       >
                         {save.at === last ? `Глава ${ci + 2} →` : "Следующая сцена →"}
                       </button>

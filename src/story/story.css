@@ -2440,6 +2440,82 @@ html:has(.moin-drawer[open]) {
   color: var(--question);
 }
 
+/* Передышка между сценами (src/story/RestView.tsx): страница без заданий. Бирка прогулки — та же бумажная бирка,
+   что у мест «Вещей по плану»: подпись на картинке не закрывает того, что она называет. */
+.moin-walk {
+  position: relative;
+  container-type: inline-size;
+  margin: 16px 0 8px;
+}
+.moin-walk img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: var(--photo-shadow);
+}
+.moin-walk-spot {
+  position: absolute;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #2b2620;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* Бумага бирки меньше кнопки: нажимать удобно, а картинку бирка закрывает мало. */
+.moin-walk-spot::before {
+  content: "";
+  position: absolute;
+  inset: 6px 4px;
+  z-index: -1;
+  border-radius: 2px;
+  background: rgb(251 248 241 / 92%);
+  box-shadow: 0 1px 2px rgb(43 38 32 / 35%);
+}
+.moin-walk-spot[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 2px var(--accent), 0 1px 2px rgb(43 38 32 / 35%);
+}
+/* На узкой картинке бумага бирки мельче, а место для нажатия прежнее: иначе семь бирок закрывают полкартинки. */
+@container (max-width: 480px) {
+  .moin-walk-spot {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  .moin-walk-spot::before {
+    inset: 10px 2px;
+  }
+}
+.moin-rest-comic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+@media (max-width: 640px) {
+  .moin-rest-comic {
+    grid-template-columns: 1fr;
+  }
+}
+.moin-rest-radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 12px 0;
+}
+.moin-rest .moin-play-next {
+  margin-top: 20px;
+}
+
 /* Новые мини-игры (A1-PLOT.md, «Новые мини-игры»). */
 .moin-notes {
   margin: 0 0 14px;

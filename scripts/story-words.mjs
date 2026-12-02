@@ -9,6 +9,8 @@ import { phrases } from "../src/story/data.ts";
 import { flatNodes } from "../src/story/scene.ts";
 import { sceneChapters } from "../src/story/scenes/index.ts";
 import { SCENE_RULES } from "../src/story/scenes/rules.ts";
+import { RESTS } from "../src/story/scenes/rests.ts";
+import { restSpeech } from "../src/story/rest.ts";
 
 const chapter = Number(process.argv[2]);
 if (!sceneChapters[chapter - 1]) throw new Error("Укажите номер главы сцен: node scripts/story-words.mjs 5");
@@ -66,3 +68,11 @@ for (const beat of sceneChapters[chapter - 1].beats)
     }
   }
 console.log(`\nРассказ и улики с незнакомыми словами: ${narration}.`);
+// Передышки главы: у реплик есть перевод, но и там новые слова — редкость.
+const ids = new Set(sceneChapters[chapter - 1].beats.map((b) => b.id));
+for (const rest of RESTS.filter((r) => ids.has(r.after)))
+  for (const line of restSpeech(rest)) {
+    const strange = [...new Set(words(line.de).filter((w) => w.length > 1 && !familiar(w)))];
+    if (strange.length) console.log(`передышка ${rest.after} (${line.who}): ${strange.join(", ")} — ${line.de.slice(0, 120)}`);
+  }
+

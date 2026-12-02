@@ -403,6 +403,18 @@ export type Beat = {
   challenge: Challenge;
   success: string;
 };
+/** Реплика передышки: кто говорит, его голос — тот же, что в сценах, немецкий текст и перевод. */
+export type RestLine = { who: string; voice: string; de: string; ru: string };
+/**
+ * Передышка между сценами: страница без заданий — посмотреть, послушать и почитать (src/story/rest.ts). after —
+ * сцена, за которой она стоит. Вид страницы — одна из четырёх: прогулка по картинке, комикс, радио, доска объявлений.
+ */
+export type Rest = { after: string; title: string; intro: string } & (
+  | { kind: "walk"; picture: string; alt: string; spots: { de: string; note: string; x: number; y: number }[] }
+  | { kind: "comic"; panels: (RestLine & { picture: string; alt: string })[] }
+  | { kind: "radio"; picture: string; alt: string; lines: RestLine[] }
+  | { kind: "board"; picture: string; alt: string; notes: RestLine[] }
+);
 export type Episode = {
   id: string;
   title: string;
