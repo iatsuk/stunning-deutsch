@@ -7,7 +7,6 @@ import { ChallengeView } from "./ChallengeView";
 import { ChapterTree } from "./ChapterTree";
 import { phrases } from "./data";
 import { mnemonic } from "./mnemonics";
-import { turnPage } from "./motion";
 import { beatPhrases, initialAnswer, isCorrect } from "./logic";
 import { migrate, sceneAt, toIds, toKeys, type Layout } from "./progress";
 import pastLayouts from "./scene-layouts.json";
@@ -394,14 +393,12 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
 
   function go(at: number) {
     stopAudio();
-    // Наверх — сразу и до снимка: уходит верх старой страницы, а плавная прокрутка сайта попала бы в снимок.
+    setPracticing(false);
+    setReviewing(null);
+    setPanel(undefined);
+    setSave((s) => ({ ...s, at }));
+    // Новая сцена открывается сразу сверху: плавная прокрутка через всю страницу только отвлекает.
     window.scrollTo({ top: 0, behavior: "instant" });
-    turnPage(() => {
-      setPracticing(false);
-      setReviewing(null);
-      setPanel(undefined);
-      setSave((s) => ({ ...s, at }));
-    });
   }
   function rich(text: string, seen?: Set<string>) {
     const parts = text.split(/(\{[\w-]+\})/g);
@@ -616,21 +613,19 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
                 onClick={() => {
                   // Сбрасывается только эта глава: пройденные сцены других глав остаются.
                   stopAudio();
-                  window.scrollTo({ top: 0, behavior: "instant" });
-                  turnPage(() => {
-                    setPracticing(false);
-                    setPanel(undefined);
-                    setSave((s) => ({
-                      ...s,
-                      at: first,
-                      drafts: Object.fromEntries(
-                        Object.entries(s.drafts).filter(
-                          ([id]) => !chapter.beats.some((b) => b.id === id),
-                        ),
+                  setPracticing(false);
+                  setPanel(undefined);
+                  setSave((s) => ({
+                    ...s,
+                    at: first,
+                    drafts: Object.fromEntries(
+                      Object.entries(s.drafts).filter(
+                        ([id]) => !chapter.beats.some((b) => b.id === id),
                       ),
-                      passed: s.passed.filter((id) => !chapter.beats.some((b) => b.id === id)),
-                    }));
-                  });
+                    ),
+                    passed: s.passed.filter((id) => !chapter.beats.some((b) => b.id === id)),
+                  }));
+                  window.scrollTo({ top: 0, behavior: "instant" });
                 }}
               >
                 Начать главу заново

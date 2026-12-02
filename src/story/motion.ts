@@ -1,35 +1,8 @@
-// Движение на странице курса. Где игрок просит меньше движения или браузер не умеет, правка просто
+// Движение в играх курса. Где игрок просит меньше движения или браузер не умеет, правка просто
 // применяется: анимация не должна ни задерживать, ни терять нажатие.
 import { flushSync } from "react-dom";
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-let turning: ViewTransition | undefined;
-
-/**
- * Перелистывает страницу блокнота: старая страница уходит вверх, под ней — новая, пружина стоит на месте.
- * Это переход вида: браузер снимает старую страницу картинкой. Он может оборвать переход до правки
- * (например, если вкладку скрыли), и тогда правка применяется здесь.
- */
-export function turnPage(update: () => void) {
-  if (still() || !("startViewTransition" in document) || document.visibilityState !== "visible") return update();
-  let done = false;
-  const apply = () => {
-    if (done) return;
-    done = true;
-    flushSync(update);
-  };
-  // Имена странице и пружине дают стили только на время листания: в остальное время страница — обычная.
-  document.documentElement.dataset.move = "page";
-  const turn = document.startViewTransition(apply);
-  turning = turn;
-  turn.ready.catch(apply);
-  // Второе листание обрывает первое: конец первого не должен снять имена второго.
-  turn.finished.finally(() => {
-    if (turning === turn) delete document.documentElement.dataset.move;
-  });
-}
-
 
 /**
  * Ведёт полоску из запаса в ячейку и обратно (приём FLIP): помнит, где стояли элементы с `data-fly`,
