@@ -314,7 +314,7 @@ export function decipher(c: Pick<Cipher, "code" | "shift">): string {
 }
 export const cipherNorm = (text: string) => text.trim().toUpperCase().replace(/\s+/g, " ");
 
-/** Первая улика, которая не сходится при заполненной таблице: для подсказки после ошибки. */
+/** Первая улика, которая не сходится на заполненной доске: для подсказки после ошибки. */
 export function gridBroken(c: Grid, value: Record<string, string | number>): GridClue | undefined {
   const rowOf = (term: string) => {
     if (c.people.includes(term)) return c.people.indexOf(term);
