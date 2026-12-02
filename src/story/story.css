@@ -2537,6 +2537,19 @@ html:has(.moin-drawer[open]) {
 .moin-suspect-slots [data-ready] {
   border-color: var(--accent);
 }
+/* Рисунок предмета на карточке — светлая бумага в обеих темах, как все рисунки игр. */
+.moin-thing {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  margin: -4px 8px -4px -4px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.moin-suspect-slots span:has(.moin-thing) {
+  display: flex;
+  align-items: center;
+}
 /* Колонки таблицы — по ширине целых слов: сцена разрешает рвать слово где угодно, и без этого таблица
    сжимала дни недели до одной буквы в строке. */
 .moin-planner {

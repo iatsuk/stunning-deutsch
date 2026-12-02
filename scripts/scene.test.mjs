@@ -7,6 +7,7 @@ import { reviewSources } from "../src/story/review.ts";
 import { anweisung, answerSlots, arrange, flatNodes, flow, keyOf, lookOrder, nodeAt, outcomeOf, requiredKeys, sceneKeys, shownWords, spot, typedRight, worldAfter } from "../src/story/scene.ts";
 import { RACE_STAKES } from "../src/story/build.ts";
 import { face } from "../src/story/faces.ts";
+import { THINGS, thing } from "../src/story/things.ts";
 import { tapeOf } from "../src/story/tape.ts";
 import { MNEMONICS } from "../src/story/mnemonics.ts";
 import { applyEffects, holds, TRACKS } from "../src/story/world.ts";
@@ -430,6 +431,17 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
   }
   // По карте «Алгоритма» идёт портрет: у идущего он должен быть.
   for (const c of boards) if (c.kind === "algo") assert.ok(face(c.who, ""), c.who);
+  // Рисунки предметов лёгкие; на доске улик у одного места все значения с рисунком или все без, лишних рисунков нет.
+  for (const file of Object.values(THINGS)) {
+    const pic = new URL(`../public/story-img/things/${file}.webp`, import.meta.url);
+    assert.ok(existsSync(pic) && statSync(pic).size < 30_000, file);
+  }
+  const gridCols = allScenes
+    .flatMap((beat) => flatNodes(nodes(beat)))
+    .flatMap((n) => (n.t === "game" && n.c.kind === "grid" ? n.c.cols : []));
+  for (const col of gridCols) assert.ok(col.values.every((v) => thing(v)) || col.values.every((v) => !thing(v)), col.id);
+  const pictured = new Set(gridCols.flatMap((col) => col.values));
+  for (const key of Object.keys(THINGS)) assert.ok(pictured.has(key), `рисунок без значения: ${key}`);
   // Каждая сцена открывается картинкой: она задаёт место и героев до первой реплики.
   for (const beat of allScenes) assert.equal(nodes(beat)[0].t, "pic", beat.id);
 });

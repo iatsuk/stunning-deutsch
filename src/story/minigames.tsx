@@ -11,6 +11,7 @@ import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gri
 import { answerOf, excludes } from "./twenty";
 import { sound } from "./sfx";
 import { tapeOf } from "./tape";
+import { thing } from "./things";
 import type { Answer, ComicPanel, Move, PortraitPart, SpringRound, TreeNode, TreeSlot } from "./types";
 
 // Мини-игры управляются нажатием и с клавиатуры, а ошибка только даёт подсказку.
@@ -241,6 +242,7 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
                   const mine = held?.col === col.id && held.value === v;
                   return (
                     <button type="button" key={v} className="moin-slip" lang="de" disabled={disabled} aria-pressed={mine} onClick={() => setHeld(mine ? null : { col: col.id, value: v })}>
+                      <Thing de={v} />
                       {v}
                     </button>
                   );
@@ -283,7 +285,12 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
                       onClick={() => tapSlot(person, col.id)}
                     >
                       <small lang="de">{col.label}</small>
-                      {v && <span lang="de">{v}</span>}
+                      {v && (
+                        <span lang="de">
+                          <Thing de={String(v)} />
+                          {v}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -294,6 +301,12 @@ export function Grid({ c, value, disabled, change }: Game<"grid">) {
       </div>
     </>
   );
+}
+
+/** Рисунок предмета рядом со словом карточки, если он есть. */
+function Thing({ de }: { de: string }) {
+  const pic = thing(de);
+  return pic ? <img className="moin-thing" src={`${import.meta.env.BASE_URL}${pic}`} alt="" width={40} height={40} loading="lazy" /> : null;
 }
 
 /** «Найди противоречие»: в двух показаниях отметить слова, которые не сходятся. */
