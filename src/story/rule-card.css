@@ -42,6 +42,12 @@
   overflow-wrap: normal;
   word-break: normal;
 }
+/* Колонки схемы предложения бывают уже подписи: «Середина» и «Конец» переносятся по слогам, а не рвутся,
+   и без разрядки слог «нец» помещается в самую узкую колонку. */
+.moin-rule-card .slabel-short {
+  hyphens: auto;
+  letter-spacing: 0;
+}
 .moin-rule-card > :not(summary) {
   margin: 0 14px 14px;
 }

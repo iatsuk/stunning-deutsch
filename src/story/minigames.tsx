@@ -1398,7 +1398,7 @@ export function Contrast({ c, value, seed, disabled, change, win, miss }: Game<"
           <div key={bay.id} className="moin-contrast-bay">
             <button type="button" className="moin-zone" lang="de" disabled={disabled} onClick={() => tap(bay.id)}>
               {bay.label}
-              {bay.sub && <small>{bay.sub}</small>}
+              {bay.sub && <small lang="ru">{bay.sub}</small>}
             </button>
             <ul lang="de">
               {done
