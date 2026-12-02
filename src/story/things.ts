@@ -10,6 +10,15 @@ export const THINGS: Record<string, string> = {
   "mit dem Auto": "auto",
   "zu Fuß": "zu-fuss",
   "mit dem Bus": "bus",
+  "der Strandball": "strandball",
+  "das Foto": "foto",
+  "der Teebeutel": "teebeutel",
+  "der Anhänger": "anhaenger",
+  "der Kassenbon": "kassenbon",
+  "das Schild": "schild",
+  "die Gitarre": "gitarre",
+  "die Blumen": "blumen",
+  "die Tasche": "tasche",
 };
 
 /** Рисунок к значению: путь от корня сайта или ничего, если рисунка нет. */

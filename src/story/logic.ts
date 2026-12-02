@@ -1130,7 +1130,7 @@ export function validateChallenge(
       const items = c.items.map((i) => i.id);
       const spots = c.spots.map((s) => s.id);
       return (
-        Boolean(c.title) &&
+        Boolean(c.title && c.picture) &&
         c.notes.length >= 2 &&
         c.notes.every((n) => Boolean(n.de && n.ru)) &&
         c.items.length >= 3 &&
@@ -1138,7 +1138,7 @@ export function validateChallenge(
         new Set(items).size === items.length &&
         new Set(spots).size === spots.length &&
         Object.keys(c.answer).length === c.items.length &&
-        c.items.every((i) => Boolean(i.de && i.ru && i.icon) && spots.includes(c.answer[i.id])) &&
+        c.items.every((i) => Boolean(i.de && i.ru) && spots.includes(c.answer[i.id])) &&
         new Set(Object.values(c.answer)).size === c.items.length
       );
     }

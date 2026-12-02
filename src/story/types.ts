@@ -285,11 +285,15 @@ export type Challenge =
     }
   /** «Пружина порядка слов»: вставить триггер и переставить вытолкнутый глагол / приставку. */
   | { kind: "spring"; rounds: SpringRound[] }
-  /** «Расставь вещи по плану»: по заметкам положить предметы в слоты на схеме комнаты. */
+  /**
+   * «Расставь вещи по плану»: по заметкам положить предметы на места плана комнаты. Мебель нарисована на
+   * рисунке; места лежат поверх него в координатах 320 × 200, предметы — рисунки из `src/story/things.ts`.
+   */
   | {
       kind: "room";
       title: string;
-      furniture: { x: number; y: number; w: number; h: number; label: string }[];
+      /** Рисунок плана в public/story-img/. */
+      picture: string;
       spots: RoomSpot[];
       items: RoomItem[];
       notes: { de: string; ru: string }[];
@@ -346,7 +350,7 @@ export type SpringRound = {
   why: string;
 };
 export type RoomSpot = { id: string; x: number; y: number; label: string };
-export type RoomItem = { id: string; icon: string; de: string; ru: string };
+export type RoomItem = { id: string; de: string; ru: string };
 export type TailRound = { word: string; parts: string[]; ru: string };
 export type BudgetItem = { id: string; de: string; ru: string; price: number; max: number; tags: string[] };
 export type BudgetRule =

@@ -229,13 +229,7 @@ const lager: SceneNode[] = [
     c: {
       kind: "room",
       title: "Keller · Das Lager",
-      furniture: [
-        { x: 110, y: 70, w: 100, h: 46, label: "Tisch" },
-        { x: 24, y: 24, w: 66, h: 90, label: "Schrank" },
-        { x: 240, y: 120, w: 54, h: 46, label: "Stuhl" },
-        { x: 230, y: 20, w: 68, h: 36, label: "Fenster" },
-        { x: 24, y: 144, w: 72, h: 38, label: "Kiste" },
-      ],
+      picture: "room-08.webp",
       spots: [
         { id: "table", x: 160, y: 92, label: "auf dem Tisch" },
         { id: "cabinet", x: 57, y: 69, label: "im Schrank" },
@@ -244,11 +238,11 @@ const lager: SceneNode[] = [
         { id: "crate", x: 60, y: 163, label: "in der Kiste" },
       ],
       items: [
-        { id: "ball", icon: "🏐", de: "der Strandball", ru: "пляжный мяч" },
-        { id: "foto", icon: "🖼️", de: "das Foto", ru: "край фото" },
-        { id: "tee", icon: "🫖", de: "der Teebeutel", ru: "пакетик чая" },
-        { id: "tag", icon: "🏷️", de: "der Anhänger", ru: "бирка" },
-        { id: "bon", icon: "🧾", de: "der Kassenbon", ru: "чек" },
+        { id: "ball", de: "der Strandball", ru: "пляжный мяч" },
+        { id: "foto", de: "das Foto", ru: "край фото" },
+        { id: "tee", de: "der Teebeutel", ru: "пакетик чая" },
+        { id: "tag", de: "der Anhänger", ru: "бирка" },
+        { id: "bon", de: "der Kassenbon", ru: "чек" },
       ],
       notes: [
         { de: "Der Strandball liegt auf dem Tisch.", ru: "Пляжный мяч лежит на столе." },

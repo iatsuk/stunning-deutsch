@@ -291,12 +291,7 @@ const lesen: SceneNode[] = [
     c: {
       kind: "room",
       title: "Зал клуба перед праздником",
-      furniture: [
-        { x: 105, y: 10, w: 110, h: 30, label: "Bühne" },
-        { x: 10, y: 74, w: 42, h: 68, label: "Fenster" },
-        { x: 268, y: 80, w: 42, h: 68, label: "Tür" },
-        { x: 116, y: 84, w: 88, h: 46, label: "Tisch" },
-      ],
+      picture: "room-13.webp",
       spots: [
         { id: "vor_buehne", x: 160, y: 58, label: "vor der Bühne" },
         { id: "am_fenster", x: 64, y: 110, label: "am Fenster" },
@@ -305,11 +300,11 @@ const lesen: SceneNode[] = [
         { id: "vor_tisch", x: 160, y: 164, label: "vor dem Tisch" },
       ],
       items: [
-        { id: "schild", icon: "🪧", de: "das Schild", ru: "табличка" },
-        { id: "kuchen", icon: "🎂", de: "der Kuchen", ru: "торт" },
-        { id: "gitarre", icon: "🎸", de: "die Gitarre", ru: "гитара" },
-        { id: "blumen", icon: "💐", de: "die Blumen", ru: "цветы" },
-        { id: "tasche", icon: "👜", de: "die Tasche", ru: "сумка" },
+        { id: "schild", de: "das Schild", ru: "табличка" },
+        { id: "kuchen", de: "der Kuchen", ru: "торт" },
+        { id: "gitarre", de: "die Gitarre", ru: "гитара" },
+        { id: "blumen", de: "die Blumen", ru: "цветы" },
+        { id: "tasche", de: "die Tasche", ru: "сумка" },
       ],
       notes: [
         { de: "Das Schild hängt an der Tür.", ru: "Табличка висит у двери." },

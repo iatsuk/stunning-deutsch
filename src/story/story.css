@@ -2554,14 +2554,14 @@ html:has(.moin-drawer[open]) {
 .moin-suspect-slots [data-ready] {
   border-color: var(--accent);
 }
-/* Рисунок предмета на карточке — светлая бумага в обеих темах, как все рисунки игр. */
+/* Рисунок предмета — стикер с белой каймой: тушь читается и на тёмной карточке, и на полу комнаты. */
 .moin-thing {
   display: inline-block;
   width: 40px;
   height: 40px;
   margin: -4px 8px -4px -4px;
-  border-radius: 3px;
   vertical-align: middle;
+  filter: drop-shadow(0 1px 1.5px rgb(43 38 32 / 40%));
 }
 .moin-suspect-slots span:has(.moin-thing) {
   display: flex;
@@ -2974,53 +2974,78 @@ html:has(.moin-drawer[open]) {
   color: inherit;
   cursor: pointer;
 }
+/* «Вещи по плану»: рисунок комнаты, поверх — места. Рисунок светлый в обеих темах, поэтому бирки мест
+   постоянных цветов, как ярлыки плана «Wer war wo?». Пустое место — только бирка, чтобы не закрывать мебель. */
 .moin-room {
+  container-type: inline-size;
   position: relative;
   width: 100%;
   max-width: 420px;
   aspect-ratio: 320 / 200;
   margin: 10px 0;
+  border-radius: 2px;
+  box-shadow: var(--photo-shadow);
 }
-.moin-room svg {
-  display: block;
+.moin-room > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-}
-.moin-room-wall {
-  fill: var(--panel-2);
-  stroke: var(--line-strong);
-  stroke-width: 2;
-}
-.moin-room-box {
-  fill: var(--panel);
-  stroke: var(--line-strong);
-  stroke-width: 1.5;
-}
-.moin-room-label {
-  fill: var(--muted);
-  font-size: 11px;
-  font-family: var(--serif);
+  border-radius: 2px;
 }
 .moin-room-spot {
   position: absolute;
   transform: translate(-50%, -50%);
   display: grid;
   justify-items: center;
-  gap: 1px;
-  min-width: 56px;
-  padding: 4px 6px;
-  color: inherit;
+  align-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2b2620;
   font: inherit;
-  font-size: 11px;
   cursor: pointer;
 }
-.moin-room-spot[data-filled] {
-  border-style: solid;
-  border-color: var(--ok);
+/* Места стоят в 50 единицах плана друг от друга: на телефоне это 35 px, поэтому предмет и бирка
+   уменьшаются вместе с планом. */
+.moin-room-spot small {
+  max-width: clamp(56px, 19cqw, 76px);
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgb(251 248 241 / 90%);
+  box-shadow: 0 1px 2px rgb(43 38 32 / 30%);
+  font-size: clamp(9.5px, 2.6cqw, 10.5px);
+  line-height: 1.15;
+  text-align: center;
+  /* Сцена разрешает рвать слово где угодно; бирка переносит фразу только по пробелам. */
+  overflow-wrap: normal;
 }
-.moin-room-spot span {
-  font-size: 16px;
-  line-height: 1;
+.moin-room-spot .moin-thing {
+  width: clamp(22px, 7cqw, 30px);
+  height: clamp(22px, 7cqw, 30px);
+  margin: 0 0 -2px;
+}
+.moin-room-spot:not(:disabled):hover small {
+  background: #fffdf8;
+}
+.moin-room-spot[data-filled] small {
+  max-width: none;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1.5px #3f7a4a, 0 1px 2px rgb(43 38 32 / 30%);
+}
+.moin-room-spot[data-wrong] small {
+  background: #f6dcdf;
+  box-shadow: 0 0 0 2px #b3263a;
+}
+.moin-room-spot:disabled {
+  cursor: default;
+}
+.moin-tiles .moin-thing {
+  width: 28px;
+  height: 28px;
+  margin: -6px 6px -6px -4px;
 }
 /* «Wer war wo?»: рисунок плана, поверх — прозрачные клетки ровной сеткой. Стены и мебель — на рисунке. */
 .moin-plan {

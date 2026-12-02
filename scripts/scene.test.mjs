@@ -419,11 +419,11 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
     assert.ok(statSync(file).size < 260_000, `${p.pic}: ${statSync(file).size}`);
   }
   assert.equal(new Set(panels.map((p) => p.pic)).size, panels.length);
-  // Рисунки досок «Wer war wo?» и карт «Алгоритма» лежат там же; WebP легче JPEG при той же отчётливости.
+  // Рисунки досок «Wer war wo?», карт «Алгоритма» и комнат «Вещей по плану» лежат там же; WebP легче JPEG при той же отчётливости.
   const boards = allScenes
     .flatMap((beat) => flatNodes(nodes(beat)))
-    .flatMap((n) => (n.t === "game" && (n.c.kind === "plan" || n.c.kind === "algo") ? [n.c] : []));
-  assert.ok(boards.length >= 5, `${boards.length}`);
+    .flatMap((n) => (n.t === "game" && (n.c.kind === "plan" || n.c.kind === "algo" || n.c.kind === "room") ? [n.c] : []));
+  assert.ok(boards.length >= 7, `${boards.length}`);
   for (const { picture: pic } of boards) {
     const file = new URL(`../public/story-img/${pic}`, import.meta.url);
     assert.ok(existsSync(file), pic);
@@ -432,7 +432,8 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
   }
   // По карте «Алгоритма» идёт портрет: у идущего он должен быть.
   for (const c of boards) if (c.kind === "algo") assert.ok(face(c.who, ""), c.who);
-  // Рисунки предметов лёгкие; на доске улик у одного места все значения с рисунком или все без, лишних рисунков нет.
+  // Рисунки предметов лёгкие; на доске улик у одного места все значения с рисунком или все без; у каждого предмета
+  // «Вещей по плану» рисунок есть; лишних рисунков нет.
   for (const file of Object.values(THINGS)) {
     const pic = new URL(`../public/story-img/things/${file}.webp`, import.meta.url);
     assert.ok(existsSync(pic) && statSync(pic).size < 30_000, file);
@@ -441,7 +442,11 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
     .flatMap((beat) => flatNodes(nodes(beat)))
     .flatMap((n) => (n.t === "game" && n.c.kind === "grid" ? n.c.cols : []));
   for (const col of gridCols) assert.ok(col.values.every((v) => thing(v)) || col.values.every((v) => !thing(v)), col.id);
-  const pictured = new Set(gridCols.flatMap((col) => col.values));
+  const roomItems = allScenes
+    .flatMap((beat) => flatNodes(nodes(beat)))
+    .flatMap((n) => (n.t === "game" && n.c.kind === "room" ? n.c.items.map((i) => i.de) : []));
+  for (const de of roomItems) assert.ok(thing(de), `предмет без рисунка: ${de}`);
+  const pictured = new Set([...gridCols.flatMap((col) => col.values), ...roomItems]);
   for (const key of Object.keys(THINGS)) assert.ok(pictured.has(key), `рисунок без значения: ${key}`);
   // У каждой монеты «Кассы» есть лёгкий рисунок и размер, лишних монет нет.
   const coinValues = new Set(
@@ -803,16 +808,16 @@ test("word-order, room, torn-note and the other puzzle games validate, check ans
   const room = {
     kind: "room",
     title: "Стол клуба",
-    furniture: [{ x: 20, y: 20, w: 120, h: 60, label: "Tisch" }],
+    picture: "room-test.webp",
     spots: [
       { id: "a", x: 60, y: 50, label: "на столе" },
       { id: "b", x: 140, y: 120, label: "у двери" },
       { id: "c", x: 240, y: 120, label: "у окна" },
     ],
     items: [
-      { id: "cup", icon: "☕", de: "die Tasse", ru: "чашка" },
-      { id: "bag", icon: "👜", de: "die Tasche", ru: "сумка" },
-      { id: "key", icon: "🔑", de: "der Schlüssel", ru: "ключ" },
+      { id: "cup", de: "die Tasse", ru: "чашка" },
+      { id: "bag", de: "die Tasche", ru: "сумка" },
+      { id: "key", de: "der Schlüssel", ru: "ключ" },
     ],
     notes: [
       { de: "Die Tasse steht auf dem Tisch.", ru: "Чашка стоит на столе." },

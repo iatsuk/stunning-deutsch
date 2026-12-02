@@ -1115,17 +1115,7 @@ export function Room({ c, value, disabled, checked, change }: Game<"room">) {
         ))}
       </ul>
       <div className="moin-room">
-        <svg viewBox="0 0 320 200" aria-label={c.title}>
-          <rect x="4" y="4" width="312" height="192" rx="6" className="moin-room-wall" />
-          {c.furniture.map((f, i) => (
-            <g key={i}>
-              <rect x={f.x} y={f.y} width={f.w} height={f.h} rx="4" className="moin-room-box" />
-              <text x={f.x + f.w / 2} y={f.y + f.h / 2 + 4} textAnchor="middle" className="moin-room-label">
-                {f.label}
-              </text>
-            </g>
-          ))}
-        </svg>
+        <img src={`${import.meta.env.BASE_URL}story-img/${c.picture}`} alt={c.title} width={840} height={525} loading="lazy" />
         {c.spots.map((s) => {
           const item = c.items.find((i) => record[i.id] === s.id);
           return (
@@ -1133,21 +1123,15 @@ export function Room({ c, value, disabled, checked, change }: Game<"room">) {
               type="button"
               key={s.id}
               disabled={disabled}
-              className="moin-room-spot moin-zone"
+              className="moin-room-spot"
               style={{ left: `${(s.x / 320) * 100}%`, top: `${(s.y / 200) * 100}%` }}
               data-filled={Boolean(item) || undefined}
               data-wrong={(checked && item && c.answer[item.id] !== s.id) || undefined}
               aria-label={item ? `${s.label}: ${item.de}` : s.label}
               onClick={() => tapSpot(s.id)}
             >
-              {item ? (
-                <>
-                  <span>{item.icon}</span>
-                  <small lang="de">{nounBare(item.de)}</small>
-                </>
-              ) : (
-                <small>{s.label}</small>
-              )}
+              {item && <Thing de={item.de} />}
+              <small lang="de">{item ? nounBare(item.de) : s.label}</small>
             </button>
           );
         })}
@@ -1174,7 +1158,8 @@ export function Room({ c, value, disabled, checked, change }: Game<"room">) {
                 }
               }}
             >
-              {item.icon} <span lang="de">{item.de}</span>
+              <Thing de={item.de} />
+              <span lang="de">{item.de}</span>
             </button>
           );
         })}
