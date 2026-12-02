@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { playAll, say } from "../hooks";
 import { preis } from "../lib/german";
 import { shuffle } from "../lib/shuffle";
@@ -6,7 +6,7 @@ import { PlayButton } from "../markup";
 import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { Face, Garment } from "./drawings";
 import { Gendered, Note, RouteMap, useQueue, walkAngle, type Game } from "./games";
-import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, MOVES, NARRATOR, placeKey, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk } from "./logic";
+import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk } from "./logic";
 import { answerOf, excludes } from "./twenty";
 import { sound } from "./sfx";
 import type { Answer, ComicPanel, Move, PortraitPart, SpringRound, TreeNode, TreeSlot } from "./types";
@@ -1053,6 +1053,85 @@ export function Room({ c, value, disabled, checked, change }: Game<"room">) {
         })}
       </div>
       <p className="moin-count">Выберите предмет и нажмите место на плане.</p>
+    </>
+  );
+}
+
+export function Plan({ c, value, disabled, checked, change }: Game<"plan">) {
+  const record = asRecord(value);
+  const [held, setHeld] = useState<string | null>(null);
+  const occupied = new Map(c.people.flatMap((person) =>
+    typeof record[person] === "string" ? [[record[person], person] as const] : [],
+  ));
+  const taken = [...occupied.keys()].map((cell) => cell.split(",").map(Number));
+  const broken = checked && !isCorrect(c, value) ? planBroken(c, record) : undefined;
+  const labeled = new Set<string>();
+
+  function tapCell(cell: string, person?: string) {
+    if (person) {
+      const next = { ...record };
+      delete next[person];
+      change(next);
+    } else if (held) {
+      change({ ...record, [held]: cell });
+    }
+    setHeld(null);
+  }
+
+  return (
+    <>
+      <ul className="moin-notes">
+        {c.clues.map((clue, i) => <Gloss key={i} de={clue.de} ru={clue.ru} />)}
+      </ul>
+      <div className="moin-tiles">
+        {c.people.map((person) => (
+          <button
+            type="button"
+            key={person}
+            className="moin-slip"
+            lang="de"
+            disabled={disabled}
+            aria-pressed={held === person}
+            data-used={Boolean(record[person]) || undefined}
+            onClick={() => setHeld(held === person ? null : person)}
+          >
+            {person}
+          </button>
+        ))}
+      </div>
+      <div className="moin-plan" style={{ "--n": c.map.length } as CSSProperties}>
+        {c.map.flatMap((row, r) => row.split("").map((room, col) => {
+          const cell = planCell(r, col);
+          const person = occupied.get(cell);
+          const furniture = c.furniture[cell];
+          const label = !labeled.has(room);
+          labeled.add(room);
+          const walls = [
+            r > 0 && c.map[r - 1][col] !== room && "top",
+            col > 0 && row[col - 1] !== room && "left",
+            r + 1 < c.map.length && c.map[r + 1][col] !== room && "bottom",
+            col + 1 < row.length && row[col + 1] !== room && "right",
+          ].filter(Boolean).join(" ");
+          const wrong = broken && ("cells" in broken ? broken.cells.includes(cell) : record[broken.who] === cell);
+          return (
+            <button
+              type="button"
+              key={cell}
+              className="moin-plan-cell"
+              disabled={disabled || Boolean(furniture)}
+              data-wall={walls || undefined}
+              data-taken={taken.some(([y, x]) => y === r || x === col) || undefined}
+              data-wrong={wrong || undefined}
+              aria-label={[`Ряд ${r + 1}`, `столбец ${col + 1}`, c.rooms[room], person, furniture].filter(Boolean).join(", ")}
+              onClick={() => tapCell(cell, person)}
+            >
+              {label && <small lang="de">{c.rooms[room]}</small>}
+              {furniture && <span lang="de">{furniture}</span>}
+              {person && <span className="moin-slip" lang="de">{person}</span>}
+            </button>
+          );
+        }))}
+      </div>
     </>
   );
 }

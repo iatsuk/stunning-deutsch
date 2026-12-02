@@ -51,11 +51,18 @@ const familiar = (w) =>
 let narration = 0;
 for (const beat of sceneChapters[chapter - 1].beats)
   for (const n of flatNodes(beat.challenge.nodes)) {
-    const text = n.t === "narr" ? n.text.replace(/\{[\w-]+\}/g, " ") : n.t === "clue" ? `${n.title} | ${n.text}` : n.t === "say" ? n.de : null;
-    if (!text) continue;
-    const strange = [...new Set(words(text).filter((w) => w.length > 1 && !familiar(w)))];
-    if (!strange.length) continue;
-    if (n.t !== "say") narration += 1;
-    console.log(`${beat.id} ${n.t === "say" ? `say(${n.who})` : n.t}: ${strange.join(", ")} — ${text.slice(0, 120)}`);
+    const texts = n.t === "narr" ? [n.text.replace(/\{[\w-]+\}/g, " ")]
+      : n.t === "clue" ? [`${n.title} | ${n.text}`]
+      : n.t === "say" ? [n.de]
+      : n.t === "game" && n.c.kind === "plan" ? n.c.clues.map((clue) => clue.de)
+      : [];
+    for (const text of texts) {
+      if (!text) continue;
+      const strange = [...new Set(words(text).filter((w) => w.length > 1 && !familiar(w)))];
+      if (!strange.length) continue;
+      if (n.t !== "say") narration += 1;
+      const source = n.t === "say" ? `say(${n.who})` : n.t === "game" ? "plan" : n.t;
+      console.log(`${beat.id} ${source}: ${strange.join(", ")} — ${text.slice(0, 120)}`);
+    }
   }
 console.log(`\nРассказ и улики с незнакомыми словами: ${narration}.`);

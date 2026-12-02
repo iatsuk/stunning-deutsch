@@ -14,6 +14,7 @@ import type {
   LockRound,
   Move,
   Phrase,
+  PlanClue,
   PortraitPart,
   ProofSlot,
   RadioRound,
@@ -193,6 +194,7 @@ export const placeKey = (at: { x: number; y: number }) => `${at.x},${at.y}`;
 // ——— Новые мини-игры (A1-PLOT.md, «Новые мини-игры») ———
 
 type Grid = Extract<Challenge, { kind: "grid" }>;
+type Plan = Extract<Challenge, { kind: "plan" }>;
 type Planner = Extract<Challenge, { kind: "planner" }>;
 type Cipher = Extract<Challenge, { kind: "cipher" }>;
 
@@ -305,6 +307,65 @@ export function gridBroken(c: Grid, value: Record<string, string | number>): Gri
     const a = rowOf(clue.a),
       b = rowOf(clue.b);
     return a >= 0 && b >= 0 && (a === b) === Boolean(clue.not);
+  });
+}
+
+export const planCell = (row: number, col: number) => `${row},${col}`;
+
+const planPosition = (cell: string) => cell.split(",").map(Number);
+
+function planClueHolds(c: Plan, clue: PlanClue, cell: string | undefined): boolean {
+  if (!cell) return false;
+  const [row, col] = planPosition(cell);
+  const room = c.map[row]?.[col];
+  if (!room) return false;
+  if (clue.room !== undefined && (room === clue.room) === Boolean(clue.not)) return false;
+  if (clue.near === undefined) return true;
+  const furniture = Object.keys(c.furniture).find((key) => c.furniture[key] === clue.near);
+  if (furniture === undefined) return false;
+  const [furnitureRow, furnitureCol] = planPosition(furniture);
+  return c.map[furnitureRow]?.[furnitureCol] === room && Math.abs(row - furnitureRow) + Math.abs(col - furnitureCol) === 1;
+}
+
+/** Перестановки сразу дают по одному человеку в каждом ряду и столбце. */
+export function planSolutions(c: Plan, clues: PlanClue[], limit = Infinity): Record<string, string>[] {
+  const perms = permutations(c.people.map((_, i) => i));
+  const out: Record<string, string>[] = [];
+  for (const rows of perms) {
+    for (const cols of perms) {
+      if (out.length >= limit) return out;
+      const cells = c.people.map((_, i) => planCell(rows[i], cols[i]));
+      if (cells.some((cell) => Object.hasOwn(c.furniture, cell))) continue;
+      const value = Object.fromEntries(c.people.map((person, i) => [person, cells[i]]));
+      if (clues.every((clue) => planClueHolds(c, clue, value[clue.who]))) out.push(value);
+    }
+  }
+  return out;
+}
+
+/** Сначала проверяем расстановку: подсказка об улике полезна после проверки правил доски. */
+export function planBroken(
+  c: Plan,
+  value: Record<string, string | number>,
+): { message: string; cells: string[] } | PlanClue | undefined {
+  const cells = c.people.map((person) => value[person]).filter((cell) => typeof cell === "string");
+  const positions = cells.map(planPosition);
+  for (const [axis, label] of ["Ряд", "Столбец"].entries()) {
+    const repeated = positions.find((position, i) => positions.some((other, j) => j < i && other[axis] === position[axis]));
+    if (repeated) {
+      const index = repeated[axis];
+      return {
+        message: `${label} ${index + 1}: здесь может стоять только один человек.`,
+        cells: cells.filter((_, i) => positions[i][axis] === index),
+      };
+    }
+  }
+  const blocked = cells.find((cell) => Object.hasOwn(c.furniture, cell));
+  if (blocked !== undefined)
+    return { message: `На мебель встать нельзя: ${c.furniture[blocked]}.`, cells: [blocked] };
+  return c.clues.find((clue) => {
+    const cell = value[clue.who];
+    return typeof cell === "string" && cell && !planClueHolds(c, clue, cell);
   });
 }
 
@@ -549,6 +610,12 @@ export function isCorrect(
         value.length === challenge.rounds.length &&
         challenge.rounds.every((r, i) => [r.answer, ...(r.also ?? [])].some((expected) => value[i] === expected.join(" ")))
       );
+    case "plan":
+      return (
+        isRecord(value) &&
+        Object.keys(value).length === challenge.people.length &&
+        challenge.people.every((person) => Object.hasOwn(value, person) && value[person] === challenge.answer[person])
+      );
     case "room":
       return (
         isRecord(value) &&
@@ -712,6 +779,7 @@ export function solution(challenge: Challenge): Answer {
     case "spring":
       return challenge.rounds.map((r) => r.answer.join(" "));
     case "room":
+    case "plan":
       return challenge.answer;
     case "torn":
       return challenge.strips.map((s) => s.id);
@@ -812,6 +880,7 @@ export function initialAnswer(challenge: Challenge): Answer {
     case "budget":
       return Object.fromEntries(challenge.items.map((i) => [i.id, 0]));
     case "room":
+    case "plan":
     case "protocol":
     case "comic":
     case "retell":
@@ -971,6 +1040,13 @@ export function mistake(c: Challenge, value: Answer, hint: string): string {
         return "Заполните всю таблицу: у каждого по одному значению в каждом столбце.";
       const broken = gridBroken(c, record);
       return broken ? `Не сходится улика: «${broken.de}»` : hint;
+    }
+    case "plan": {
+      const placed = c.people.filter((person) => typeof record[person] === "string" && record[person]).length;
+      if (placed < c.people.length) return `Поставьте всех: ${placed} из ${c.people.length}.`;
+      const broken = planBroken(c, record);
+      if (!broken) return hint;
+      return "message" in broken ? broken.message : `Не сходится улика: «${broken.de}»`;
     }
     case "ads":
       return Object.keys(record).length < c.people.length
@@ -1368,6 +1444,28 @@ export function validateChallenge(
         all.length === 1 &&
         same(all[0], c.answer) &&
         c.clues.every((_, i) => gridSolutions(c, c.clues.filter((__, j) => j !== i), 2).length > 1)
+      );
+    }
+    case "plan": {
+      const n = c.people.length;
+      if (n < 2 || new Set(c.people).size !== n || c.map.length !== n || c.map.some((row) => typeof row !== "string" || row.length !== n)) return false;
+      const rooms = new Set(c.map.join("").split(""));
+      if (Object.keys(c.rooms).length !== rooms.size || [...rooms].some((room) => !Object.hasOwn(c.rooms, room) || !c.rooms[room])) return false;
+      const cells = new Set(c.map.flatMap((row, r) => row.split("").map((_, col) => planCell(r, col))));
+      const furniture = Object.values(c.furniture);
+      if (Object.keys(c.furniture).some((cell) => !cells.has(cell)) || new Set(furniture).size !== furniture.length) return false;
+      if (!c.clues.every((clue) =>
+        clue.de && clue.ru && c.people.includes(clue.who) &&
+        (clue.room !== undefined || clue.near !== undefined) &&
+        (clue.room === undefined || rooms.has(clue.room)) &&
+        (clue.near === undefined || furniture.includes(clue.near)),
+      )) return false;
+      const all = planSolutions(c, c.clues, 2);
+      return (
+        all.length === 1 &&
+        isCorrect(c, all[0]) &&
+        Object.keys(c.answer).length === n &&
+        c.clues.every((_, i) => planSolutions(c, c.clues.filter((__, j) => j !== i), 2).length > 1)
       );
     }
     case "compound":

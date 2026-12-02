@@ -6,7 +6,7 @@ import { sceneChapters } from "../src/story/scenes/index.ts";
 // Пройденная игра в истории сцены оставляет документ, если это документ мира истории или текст,
 // который игрок собрал из вариантов (src/story/documents.ts); остальные игры, а с ними формуляры и
 // письма, сворачиваются в «✓».
-const KEPT = ["spot", "gaps", "chat", "groupchat", "contra", "ads", "torn", "radio", "proofread", "cipher", "planner", "tree", "portrait", "room", "grid", "craft", "lift", "comic", "retell", "protocol"];
+const KEPT = ["spot", "gaps", "chat", "groupchat", "contra", "ads", "torn", "radio", "proofread", "cipher", "planner", "tree", "portrait", "room", "grid", "plan", "craft", "lift", "comic", "retell", "protocol"];
 
 /** Все игры курса, включая ветки развилок и варианты по состоянию мира. */
 function games() {

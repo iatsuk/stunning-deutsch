@@ -37,6 +37,7 @@ import {
   GroupChat,
   GullWord,
   Lift,
+  Plan,
   Planner,
   Portrait,
   Proofread,
@@ -156,6 +157,7 @@ export function ChallengeView({
       {c.kind === "algo" && <Algo c={c} {...game} />}
       {c.kind === "spring" && <Spring c={c} {...game} />}
       {c.kind === "room" && <Room c={c} {...game} />}
+      {c.kind === "plan" && <Plan c={c} {...game} />}
       {c.kind === "torn" && <Torn c={c} {...game} />}
       {c.kind === "contrast" && <Contrast c={c} {...game} />}
       {c.kind === "tail" && <Tail c={c} {...game} />}

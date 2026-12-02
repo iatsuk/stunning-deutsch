@@ -126,6 +126,7 @@ export function documents(c: Challenge): Doc[] {
     case "room":
       return [{ lines: c.notes.map((n) => line([plain(n.de)])) }];
     case "grid":
+    case "plan":
       return [{ lines: c.clues.map((clue) => line([plain(clue.de)])) }];
     case "craft":
       return [{ title: c.who, lines: c.steps.map((s) => line([plain(s.de)])) }];

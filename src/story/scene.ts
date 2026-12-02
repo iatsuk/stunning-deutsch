@@ -231,6 +231,7 @@ const BY_GAME: Record<string, string> = {
   weather: "Hören Sie den Wetterbericht. Wie ist das Wetter?",
   spring: "Bilden Sie einen Satz.",
   room: "Wo ist was? Lesen Sie und ordnen Sie zu.",
+  plan: "Wer war wo? Lesen Sie und ordnen Sie zu.",
   torn: "Ordnen Sie den Text.",
   contrast: "Was passt? Wählen Sie.",
   tail: "Finden Sie das letzte Wort und den Artikel.",

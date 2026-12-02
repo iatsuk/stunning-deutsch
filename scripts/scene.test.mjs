@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { phrases } from "../src/story/data.ts";
-import { compoundOf, craftKey, craftMiss, decipher, gridSolutions, initialAnswer, isCorrect, mistake, plannerFree, proofSegments, radioLine, retellSlots, slotOptions, solution, storyLines, tailCuts, validateChallenge, validateStory } from "../src/story/logic.ts";
+import { compoundOf, craftKey, craftMiss, decipher, gridSolutions, initialAnswer, isCorrect, mistake, plannerFree, planSolutions, proofSegments, radioLine, retellSlots, slotOptions, solution, storyLines, tailCuts, validateChallenge, validateStory } from "../src/story/logic.ts";
 import { reviewSources } from "../src/story/review.ts";
 import { anweisung, answerSlots, arrange, flatNodes, flow, keyOf, lookOrder, nodeAt, outcomeOf, requiredKeys, sceneKeys, shownWords, spot, typedRight, worldAfter } from "../src/story/scene.ts";
 import { RACE_STAKES } from "../src/story/build.ts";
@@ -717,7 +717,7 @@ test("a phrase after a German article or preposition reads without its own artic
 
 test("word-order, room, torn-note and the other puzzle games validate, check answers, explain mistakes and appear in chapters", async () => {
   const kinds = [
-    "spring", "room", "torn", "contrast", "tail", "protocol", "budget",
+    "spring", "room", "plan", "torn", "contrast", "tail", "protocol", "budget",
     "groupchat", "comic", "retell", "radio", "gullword", "proofread", "craft",
   ];
   const valid = validateChallenge;
@@ -763,6 +763,15 @@ test("word-order, room, torn-note and the other puzzle games validate, check ans
       { de: "Die Tasche liegt an der Tür.", ru: "Сумка лежит у двери." },
     ],
     answer: { cup: "a", bag: "b", key: "c" },
+  };
+  const plan = {
+    kind: "plan",
+    map: ["KK", "EE"],
+    rooms: { K: "am Kiosk", E: "im Erdgeschoss" },
+    furniture: { "0,0": "der Tisch" },
+    people: ["Greta", "Mateo"],
+    clues: [{ de: "Greta steht neben dem Tisch.", ru: "Грета стоит рядом со столом.", who: "Greta", near: "der Tisch" }],
+    answer: { Greta: "0,1", Mateo: "1,0" },
   };
   const torn = {
     kind: "torn",
@@ -925,7 +934,7 @@ test("word-order, room, torn-note and the other puzzle games validate, check ans
     ],
   };
 
-  const samples = [spring, room, torn, contrast, tail, protocol, budget, groupchat, comic, retell, radio, gullword, proofread, craft];
+  const samples = [spring, room, plan, torn, contrast, tail, protocol, budget, groupchat, comic, retell, radio, gullword, proofread, craft];
   for (const c of samples) {
     assert.ok(valid(c), `${c.kind}: должно проходить проверку`);
     assert.ok(!isCorrect(c, initialAnswer(c)), `${c.kind}: стартовый ответ не должен засчитываться`);
@@ -933,6 +942,13 @@ test("word-order, room, torn-note and the other puzzle games validate, check ans
     assert.ok(mistake(c, initialAnswer(c), "подсказка"), `${c.kind}: должно возвращать текст ошибки`);
   }
   assert.match(mistake(room, { cup: "b", bag: "a", key: "c" }, ""), /Не на месте/);
+  const acrossWall = { Greta: "1,0", Mateo: "0,1" };
+  assert.ok(!isCorrect(plan, acrossWall));
+  assert.match(mistake(plan, { Greta: "0,1" }, ""), /Поставьте всех: 1 из 2/);
+  assert.match(mistake(plan, { Greta: "0,1", Mateo: "0,0" }, ""), /Ряд 1/);
+  assert.match(mistake(plan, { Greta: "0,0", Mateo: "1,0" }, ""), /Столбец 1/);
+  assert.match(mistake(plan, { Greta: "0,0", Mateo: "1,1" }, ""), /На мебель.*der Tisch/);
+  assert.match(mistake(plan, acrossWall, ""), /Не сходится улика:.*Greta steht neben dem Tisch/);
   assert.match(mistake(torn, ["4", "2", "3", "1"], ""), /первая полоска/);
   assert.match(mistake(protocol, { f: "rot", w: "in der Werkstatt", o: "dem Club" }, ""), /цвет/);
   assert.match(mistake(budget, { tea: 1, cola: 1 }, ""), /Без сладкого/);
@@ -960,6 +976,9 @@ test("word-order, room, torn-note and the other puzzle games validate, check ans
   assert.ok(heard.some((l) => l.voice === "Reed" && l.text === retell.quote));
 
   // Невалидные варианты отсекаются validateChallenge
+  assert.equal(planSolutions(plan, []).length, 2);
+  assert.ok(!valid({ ...plan, clues: [] }), "без улики решений два");
+  assert.ok(!valid({ ...plan, clues: [...plan.clues, { de: "Mateo ist im Erdgeschoss.", ru: "Матео на первом этаже.", who: "Mateo", room: "E" }] }), "лишняя улика");
   assert.ok(!valid({ ...craft, steps: [craft.steps[0], { ...craft.steps[1], take: { brot: 1 } }] }));
   assert.ok(!valid({ ...craft, shelf: craft.shelf.slice(0, 4) }), "без двух лишних вещей на полке игрок только считает");
   assert.ok(!valid({ ...spring, rounds: [{ ...spring.rounds[0], start: ["wrong"] }, spring.rounds[1]] }));

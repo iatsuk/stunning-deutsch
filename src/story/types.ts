@@ -176,6 +176,19 @@ export type Challenge =
       /** «человек|столбец» → значение. */
       answer: Record<string, string>;
     }
+  /**
+   * «Wer war wo?» на плане: по уликам поставить людей в клетки плана. В каждом ряду и столбце — один
+   * человек, на мебель встать нельзя; «рядом» — соседняя по стороне клетка той же комнаты.
+   */
+  | {
+      kind: "plan";
+      map: string[];
+      rooms: Record<string, string>;
+      furniture: Record<string, string>;
+      people: string[];
+      clues: PlanClue[];
+      answer: Record<string, string>;
+    }
   /** «Склейка»: собрать сложное слово из частей и выбрать артикль — по последней части. */
   | { kind: "compound"; rounds: { word: string; parts: string[]; ru: string }[]; extra: string[] }
   /** «Найди противоречие»: в двух показаниях отметить слова, которые не сходятся. Id слова — «текст:строка:слово». */
@@ -367,6 +380,7 @@ export type PortraitPart = "size" | "age" | "top" | "colour" | "says";
  * «столбец:значение»: { a: "Nils", b: "stadt:Kiel", not: true } — «Nils kommt nicht aus Kiel».
  */
 export type GridClue = { de: string; ru: string; a: string; b: string; not?: true };
+export type PlanClue = { de: string; ru: string; who: string; room?: string; not?: true; near?: string };
 export type Beat = {
   id: string;
   title: string;
