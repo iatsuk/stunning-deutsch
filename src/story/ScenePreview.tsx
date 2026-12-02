@@ -21,12 +21,13 @@ import { flatNodes, germanBefore, keyOf, nodeAt, sceneRules, shownWords, worldAf
 import { RuleCard } from "./RuleCard";
 import { Drawer } from "./Drawer";
 import { NotebookEdge } from "./NotebookEdge";
+import { Desk } from "./Desk";
 import { VOICE_KEY, voiceOn } from "./sfx";
 import { DARK_QUERY, readChoice, resolveTheme, saveChoice, systemDark, type ThemeChoice } from "./theme";
 import { caseNotes, dossier } from "./casebook";
 import { CaseNotes, Dossier, Newspaper, NoteList, Postcards } from "./CaseView";
 import { newspaper } from "./newspaper";
-import { openPostcards } from "./postcards";
+import { deskCards, openPostcards } from "./postcards";
 import { sceneChapters } from "./scenes";
 import { WARMUPS } from "./scenes/warmups";
 import type { Answer, Mark, SceneNode } from "./types";
@@ -317,7 +318,9 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
   const now = worldBefore(scenes.length);
   // Блокнот и инвентарь собираются из пройденных узлов всех сцен.
   const notes = caseNotes(chapters, save.drafts);
-  const paperOut = chapters[PAPER_CHAPTER - 1].beats.every((_, k) => solved(firstOf(PAPER_CHAPTER - 1) + k));
+  // Пройденные главы — все их сцены решены: за них приходят открытки, после главы 12 выходит газета.
+  const finished = chapters.flatMap((c, k) => (c.beats.every((_, j) => solved(firstOf(k) + j)) ? [k + 1] : []));
+  const paperOut = finished.includes(PAPER_CHAPTER);
   const activeTab: NotebookTab = tab === "paper" && !paperOut ? "chapter" : tab;
   const gains = notes.find((g) => g.chapter === ci + 1)?.notes ?? [];
 
@@ -477,6 +480,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
       />
       <main className="moin-page" data-theme={theme}>
         <h1 className="moin-hidden-label">Дело о пропавшем Moin</h1>
+        <Desk cards={deskCards(finished)} />
         {transfer && <TransferImport code={transfer} here={save} onAccept={acceptTransfer} onCancel={leaveTransfer} />}
         <section className="moin-scene" aria-label={beat.title}>
           <NotebookEdge />
@@ -649,7 +653,7 @@ export function ScenePreview({ training = false, transfer }: { training?: boolea
               </div>
               {activeTab === "case" && <CaseNotes groups={notes} chapters={chapters} />}
               {activeTab === "dossier" && <Dossier heroes={dossier(chapters, save.drafts)} />}
-              {activeTab === "postcards" && <Postcards cards={openPostcards(scenes.filter((_, i) => solved(i)).map((b) => b.id))} />}
+              {activeTab === "postcards" && <Postcards cards={openPostcards(finished)} />}
               {activeTab === "paper" && <Newspaper headlines={newspaper(now)} learned={longTerm(save.cards, SCENE_INTERVALS)} />}
               {activeTab === "chapter" && (
                 <>

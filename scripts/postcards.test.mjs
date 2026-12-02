@@ -4,35 +4,48 @@ import test from "node:test";
 import { phrases } from "../src/story/data.ts";
 import { audioKey, spoken } from "../src/story/logic.ts";
 import { cardHeight, wrapLines } from "../src/story/postcardImage.ts";
-import { openPostcards, POSTCARDS, postcardPictures } from "../src/story/postcards.ts";
+import { deskCards, openPostcards, POSTCARDS, postcardPictures } from "../src/story/postcards.ts";
 import { sceneChapters } from "../src/story/scenes/index.ts";
 
-// Открытки о Германии: открываются после своей сцены, а их немецкое слово можно послушать.
+// Открытки о Германии: награда за главу, их немецкое слово можно послушать, а полученные лежат на столе.
 const words = JSON.parse(readFileSync(new URL("../src/generated/a1-words.json", import.meta.url), "utf8"));
 const recordings = JSON.parse(readFileSync(new URL("../src/generated/story-audio.json", import.meta.url), "utf8"));
-const beats = new Map(sceneChapters.flatMap((c) => c.beats).map((b) => [b.id, b]));
 const recorded = (de) => {
   if (words[de]) return Boolean(words[de].audio);
   const p = Object.values(phrases).find((x) => x.de === de);
   return Boolean(p && recordings[audioKey(spoken(p))]);
 };
 
-test("every postcard has its own id, a recorded word and a scene that mentions it", () => {
+test("every postcard has its own id, a recorded word and a chapter that mentions it", () => {
   assert.equal(new Set(POSTCARDS.map((c) => c.id)).size, POSTCARDS.length);
   for (const card of POSTCARDS) {
     assert.ok(recorded(card.de), `${card.id}: у слова ${card.de} нет записи`);
-    const beat = beats.get(card.scene);
-    assert.ok(beat, `${card.id}: нет сцены ${card.scene}`);
+    const chapter = sceneChapters[card.chapter - 1];
+    assert.ok(chapter, `${card.id}: нет главы ${card.chapter}`);
     const word = card.de.replace(/^(der|die|das) /, "").replace(/[!?.]$/, "");
-    const text = JSON.stringify(beat);
-    assert.ok(text.includes(word) || text.includes(card.title), `${card.id}: сцена ${card.scene} не упоминает ${word}`);
+    const text = JSON.stringify(chapter);
+    assert.ok(text.includes(word) || text.includes(card.title), `${card.id}: глава ${card.chapter} не упоминает ${word}`);
   }
 });
 
-test("a postcard opens once its scene is passed, in story order", () => {
+test("every chapter brings a postcard, all of them once the chapter is finished, in story order", () => {
   assert.deepEqual(openPostcards([]), []);
-  const opened = openPostcards(["06-s1", "01-s1"]).map((c) => c.id);
+  for (let n = 1; n <= sceneChapters.length; n++) assert.ok(openPostcards([n]).length > 0, `глава ${n} без открытки`);
+  const opened = openPostcards([6, 1]).map((c) => c.id);
   assert.deepEqual(opened, ["moin", "kieler-woche", "fischbroetchen", "halb", "feierabend", "sonntag"]);
+});
+
+test("every postcard keeps its own place on the desk, and the last finished chapter lies in colour", () => {
+  const all = deskCards(sceneChapters.map((_, i) => i + 1));
+  assert.equal(all.length, POSTCARDS.length);
+  for (const { card, place } of all) {
+    assert.ok(place, `${card.id}: нет места на столе`);
+    assert.ok(place.x >= 0 && place.x <= 1 && place.y >= -0.1 && place.y <= 1.1 && Math.abs(place.turn) <= 10, card.id);
+  }
+  const placeOf = (finished, id) => deskCards(finished).find((c) => c.card.id === id).place;
+  assert.deepEqual(placeOf([5], "pfand"), placeOf([3, 5], "pfand"));
+  const fresh = deskCards([1, 2]).filter((c) => c.fresh).map((c) => c.card.id);
+  assert.deepEqual(fresh, ["sie", "handy"]);
 });
 
 test("every postcard has its picture, a thumbnail and a description", () => {

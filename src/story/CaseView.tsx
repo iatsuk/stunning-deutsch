@@ -75,7 +75,7 @@ export function Postcards({ cards }: { cards: Postcard[] }) {
     <>
       <p>
         Открыток: {cards.length} из {POSTCARDS.length}.{" "}
-        {cards.length < POSTCARDS.length && "Новые придут с главами."}
+        {cards.length < POSTCARDS.length && "Новые приходят в конце каждой главы."}
       </p>
       <ul className="moin-postcards">
         {POSTCARDS.map((card) =>

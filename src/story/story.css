@@ -41,6 +41,8 @@ html:has(.moin-page) {
   --fine-line: #39404a;
   --reply: #2b3441;
   --reply-edge: #404d5e;
+  --desk-filter: grayscale(1) brightness(0.55);
+  --desk-opacity: 0.24;
   --nb-1: #13151a;
   --nb-2: #22262d;
   --nb-3: #50535a;
@@ -137,6 +139,8 @@ html:has(.moin-page[data-theme="light"]) {
   --fine-line: #e2dacf;
   --reply: #e9edf0;
   --reply-edge: #d2dbe1;
+  --desk-filter: grayscale(1) sepia(0.3) contrast(0.9) brightness(1.05);
+  --desk-opacity: 0.34;
   --nb-1: #8c8172;
   --nb-2: #b2a898;
   --nb-3: #fffdf7;
@@ -1599,6 +1603,59 @@ select.moin-field {
 }
 .moin-notebook-group small {
   color: var(--muted);
+}
+/* Стол за листом: открытки пройденных глав лежат внахлёст и уходят за края экрана. Слой ниже всего:
+   фон body перенесён на холст, поэтому слой с z-index -1 лежит над цветом страницы, но под шапкой сайта,
+   листом и подвалом. Столу нужны поля по бокам листа, на узком экране его нет: скрытые картинки с
+   loading="lazy" и не загружаются. */
+.moin-desk {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .moin-desk {
+    /* Открытка растёт с экраном: на большом мониторе маленькие открытки не завалили бы стол и к главе 13. */
+    --card-w: max(240px, 16vw);
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+.moin-desk img {
+  /* Ход открытки по полю: от 70 px за краем экрана до края листа (половина листа 380 px, рамка 16 px). */
+  --field: max(0px, 50% - 326px - var(--card-w));
+  position: absolute;
+  /* По высоте — от 30 px над экраном до 20 px под ним; открытка с рамкой выше картинки на 30 px. */
+  top: calc(var(--y) * (100% + 20px - var(--card-w) * 2 / 3) - 30px);
+  width: var(--card-w);
+  height: calc(var(--card-w) * 2 / 3);
+  object-fit: cover;
+  border: 8px solid var(--page);
+  border-bottom-width: 22px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 22%);
+  transform: rotate(var(--turn));
+}
+/* Куча приглушается одним слоем: внутри него открытки непрозрачны и закрывают друг друга. */
+.moin-desk-pile {
+  position: absolute;
+  inset: 0;
+  filter: var(--desk-filter);
+  opacity: var(--desk-opacity);
+}
+.moin-desk .is-left {
+  left: calc(var(--x) * var(--field) - 70px);
+}
+.moin-desk .is-right {
+  right: calc(var(--x) * var(--field) - 70px);
+}
+/* Подвал сайта прокручивается над столом: без своего фона его ссылки легли бы на открытки. Фон —
+   полосой во всю ширину экрана, иначе прямоугольник подвала резал бы кучу открыток посередине. */
+html:has(.moin-page) .footer {
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
 }
 /* Открытки о Германии: стопка в блокноте и открытая карточка поверх страницы. */
 .moin-postcards {
