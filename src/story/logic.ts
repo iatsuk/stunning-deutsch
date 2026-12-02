@@ -166,8 +166,9 @@ const STEPS = [
   [0, 1],
   [-1, 0],
 ];
-const inside = (route: Route, at: Position) =>
+const inside = (route: Pick<Route, "width" | "height">, at: { x: number; y: number }) =>
   at.x >= 0 && at.y >= 0 && at.x < route.width && at.y < route.height;
+const open = (route: Route, at: Position) => inside(route, at) && !route.closed?.[placeKey(at)];
 /** links и rechts сначала поворачивают идущего, затем он проходит квартал. */
 function step(at: Position, move: Move): Position {
   const turn = move === "links" ? 3 : move === "rechts" ? 1 : 0;
@@ -178,18 +179,25 @@ function step(at: Position, move: Move): Position {
     heading,
   };
 }
-/** Все точки пути от старта; ход за край схемы не засчитывается. */
+/** Все точки пути от старта; ход за край схемы или на закрытый перекрёсток не засчитывается. */
 export function walk(route: Route, moves: string[]): Position[] {
   const path = [route.start];
   for (const move of moves) {
     if (!MOVES.includes(move as Move)) break;
     const next = step(path[path.length - 1], move as Move);
-    if (!inside(route, next)) break;
+    if (!open(route, next)) break;
     path.push(next);
   }
   return path;
 }
 export const placeKey = (at: { x: number; y: number }) => `${at.x},${at.y}`;
+/** Где оборвалась программа: номер шага и подпись закрытого перекрёстка, если шаг вёл туда, а не за край. */
+export function walkBlock(route: Route, moves: string[]): { step: number; closed?: string } | undefined {
+  const path = walk(route, moves);
+  if (path.length > moves.length) return undefined;
+  const next = step(path[path.length - 1], moves[path.length - 1] as Move);
+  return { step: path.length, closed: route.closed?.[placeKey(next)] };
+}
 
 // ——— Новые мини-игры (A1-PLOT.md, «Новые мини-игры») ———
 
@@ -1062,8 +1070,9 @@ export function mistake(c: Challenge, value: Answer, hint: string): string {
       return typeof value === "string" && value.trim() ? hint : "Впишите расшифровку.";
     case "algo": {
       if (!list.length) return "Соберите программу из карточек.";
+      const block = walkBlock(c, list);
+      if (block) return block.closed ? `Шаг ${block.step}: туда нельзя — ${block.closed}.` : `Шаг ${block.step} уводит за край схемы.`;
       const path = walk(c, list);
-      if (path.length < list.length + 1) return `Шаг ${path.length} уводит за край схемы.`;
       const end = c.places[placeKey(path.at(-1)!)];
       return `Программа приводит ${end ? `к месту ${end}` : "на пустой перекрёсток"}, а нужно — ${c.places[c.goal]}.`;
     }
@@ -1361,6 +1370,11 @@ export function validateChallenge(
       return (
         Boolean(c.picture && c.who) &&
         c.goal in c.places &&
+        // Закрытый перекрёсток подписан сам: не место, не старт и внутри схемы.
+        Object.entries(c.closed ?? {}).every(([key, label]) => {
+          const [x, y] = key.split(",").map(Number);
+          return Boolean(label) && !(key in c.places) && key !== placeKey(c.start) && inside(c, { x, y });
+        }) &&
         walk(c, c.moves).length === c.moves.length + 1 &&
         placeKey(walk(c, c.moves).at(-1)!) === c.goal &&
         (c.max === undefined || c.moves.length <= c.max)

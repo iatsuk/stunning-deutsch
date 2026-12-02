@@ -361,6 +361,8 @@ const lesen: SceneNode[] = [
       height: 3,
       start: { x: 0, y: 2, heading: 0 },
       places: { "0,2": "der Bahnhof", "1,1": "die Ampel", "0,0": "der Park", "2,0": "der Club" },
+      // Kiellinie — правая улица: грузовику на неё нельзя, клуб стоит на её северном углу.
+      closed: { "2,1": "Lkw verboten", "2,2": "Lkw verboten" },
       goal: "2,0",
       moves: ["geradeaus", "rechts", "links", "rechts"],
       max: 6,

@@ -7,7 +7,7 @@ import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { Face, Garment } from "./drawings";
 import { face } from "./faces";
 import { Gendered, Note, useQueue, type Game } from "./games";
-import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk } from "./logic";
+import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk, walkBlock } from "./logic";
 import { answerOf, excludes } from "./twenty";
 import { sound } from "./sfx";
 import type { Answer, ComicPanel, Move, PortraitPart, SpringRound, TreeNode, TreeSlot } from "./types";
@@ -786,7 +786,7 @@ function RouteMap({ c, path, angle }: { c: Game<"algo">["c"]; path: { x: number;
       <image href={`${import.meta.env.BASE_URL}story-img/${c.picture}`} width={size(c.width)} height={size(c.height)} />
       <polyline className="moin-walked-halo" points={line} />
       <polyline className="moin-walked" points={line} />
-      {Object.entries(c.places).map(([key, place]) => {
+      {Object.entries({ ...c.places, ...c.closed }).map(([key, place]) => {
         const [x, y] = key.split(",").map(Number);
         // Соседние места одного ряда подписаны по разные стороны перекрёстка, чтобы подписи не наезжали друг на
         // друга; у крайних столбцов подпись прижата к своему краю карты, чтобы её не обрезало.
@@ -849,12 +849,16 @@ export function Algo({ c, value, disabled, change }: Game<"algo">) {
   const at = path[steps];
   const done = shown !== null && steps >= path.length - 1;
   const place = c.places[placeKey(at)];
+  const block = walkBlock(c, program);
+  const closed = [...new Set(Object.values(c.closed ?? {}))];
   const status = !done
     ? shown === null
-      ? `Цель — ${c.places[c.goal]}. Соберите программу и нажмите «Пуск».`
+      ? `Цель — ${c.places[c.goal]}.${closed.length ? ` Закрыто: ${closed.join(", ")}.` : ""} Соберите программу и нажмите «Пуск».`
       : "Идём по программе…"
-    : path.length < program.length + 1
-      ? `Шаг ${path.length} уводит за край схемы: дальше дороги нет.`
+    : block
+      ? block.closed
+        ? `Шаг ${block.step}: туда нельзя — ${block.closed}.`
+        : `Шаг ${block.step} уводит за край схемы: дальше дороги нет.`
       : placeKey(at) === c.goal
         ? `Hier ist ${place}. Дошли!`
         : `Стоп: ${place ?? "eine Kreuzung"}. Это не цель.`;

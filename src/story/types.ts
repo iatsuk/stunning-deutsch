@@ -239,7 +239,8 @@ export type Challenge =
    * «Алгоритм»: собрать из карточек программу (*Gehen Sie geradeaus.*) и нажать «Пуск»: идущий
    * проходит её по карте. Засчитывается результат — программа доводит до цели; moves — один верный
    * путь, max — сколько карточек помещается в программу. picture — рисунок квартала в
-   * public/story-img, who — говорящий, чей портрет идёт по карте.
+   * public/story-img, who — говорящий, чей портрет идёт по карте. closed — перекрёстки, куда идущему
+   * нельзя (лужа, запрет для грузовика), с подписью на карте: программа обрывается перед ними, как у края.
    */
   | {
       kind: "algo";
@@ -249,6 +250,7 @@ export type Challenge =
       height: number;
       start: { x: number; y: number; heading: number };
       places: Record<string, string>;
+      closed?: Record<string, string>;
       goal: string;
       moves: Move[];
       max?: number;

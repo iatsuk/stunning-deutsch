@@ -48,13 +48,13 @@
 | Perfekt с sein | закреплено | 28 · 4 · 22 · 10 | есть | [09-s4](src/story/scenes/09.ts#L607) [11-s2](src/story/scenes/11.ts#L313) [12-s1](src/story/scenes/12.ts#L37) [12-s2](src/story/scenes/12.ts#L231) [12-s3](src/story/scenes/12.ts#L35) |
 | Präteritum war и hatte | закреплено | 30 · 7 · 18 · 12 | есть | [06-s3](src/story/scenes/06.ts#L448) [08-s6](src/story/scenes/08.ts#L852) [09-s1](src/story/scenes/09.ts#L68) [09-i1](src/story/scenes/09.ts#L335) [10-s5](src/story/scenes/10.ts#L566) [11-i1](src/story/scenes/11.ts#L186) |
 | möchten | закреплено | 22 · 5 · 15 · 13 | есть | [04-s1](src/story/scenes/04.ts#L54) [04-s2](src/story/scenes/04.ts#L185) [04-s5](src/story/scenes/04.ts#L612) [04-s6](src/story/scenes/04.ts#L758) [04-c1](src/story/scenes/04.ts#L954) [08-s1](src/story/scenes/08.ts#L106) |
-| Ich hätte gern …, Ich würde gern … как готовые выражения | закреплено | 8 · 4 · 5 · 3 | есть | [04-s4](src/story/scenes/04.ts#L504) [07-s5](src/story/scenes/07.ts#L705) [12-s3](src/story/scenes/12.ts#L356) [13-s4](src/story/scenes/13.ts#L487) |
+| Ich hätte gern …, Ich würde gern … как готовые выражения | закреплено | 8 · 4 · 5 · 3 | есть | [04-s4](src/story/scenes/04.ts#L504) [07-s5](src/story/scenes/07.ts#L705) [12-s3](src/story/scenes/12.ts#L357) [13-s4](src/story/scenes/13.ts#L489) |
 | können | закреплено | 41 · 5 · 26 · 19 | есть | [07-s1](src/story/scenes/07.ts#L42) [07-s2](src/story/scenes/07.ts#L211) |
 | wollen | закреплено | 31 · 5 · 16 · 11 | есть | [07-s1](src/story/scenes/07.ts#L47) [07-s2](src/story/scenes/07.ts#L225) [07-s3](src/story/scenes/07.ts#L360) |
 | müssen | закреплено | 16 · 4 · 8 · 3 | есть | [08-s4](src/story/scenes/08.ts#L591) [10-s1](src/story/scenes/10.ts#L86) [10-s3](src/story/scenes/10.ts#L305) [10-s4](src/story/scenes/10.ts#L501) [10-s5](src/story/scenes/10.ts#L601) [10-s6](src/story/scenes/10.ts#L747) |
 | dürfen | закреплено | 30 · 5 · 17 · 7 | есть | [09-s2](src/story/scenes/09.ts#L281) [10-s1](src/story/scenes/10.ts#L86) [10-s2](src/story/scenes/10.ts#L201) [10-s3](src/story/scenes/10.ts#L285) [10-s4](src/story/scenes/10.ts#L31) |
 | sollen | закреплено | 23 · 4 · 16 · 13 | есть | [10-s4](src/story/scenes/10.ts#L32) [10-s5](src/story/scenes/10.ts#L567) [10-s6](src/story/scenes/10.ts#L33) [11-s2](src/story/scenes/11.ts#L354) |
-| mögen | закреплено | 12 · 4 · 4 · 5 | есть | [07-s3](src/story/scenes/07.ts#L471) [07-s4](src/story/scenes/07.ts#L554) [08-s1](src/story/scenes/08.ts#L106) [12-s3](src/story/scenes/12.ts#L405) [12-s6](src/story/scenes/12.ts#L877) [13-s5](src/story/scenes/13.ts#L615) |
+| mögen | закреплено | 12 · 4 · 4 · 5 | есть | [07-s3](src/story/scenes/07.ts#L471) [07-s4](src/story/scenes/07.ts#L554) [08-s1](src/story/scenes/08.ts#L106) [12-s3](src/story/scenes/12.ts#L406) [12-s6](src/story/scenes/12.ts#L878) [13-s5](src/story/scenes/13.ts#L617) |
 | Модальный глагол и инфинитив в конце | закреплено | 81 · 8 · 46 · 33 | есть | [04-s6](src/story/scenes/04.ts#L758) [07-s1](src/story/scenes/07.ts#L47) [07-s2](src/story/scenes/07.ts#L225) [07-s3](src/story/scenes/07.ts#L360) [07-s4](src/story/scenes/07.ts#L568) [07-s5](src/story/scenes/07.ts#L705) |
 | Повелительное наклонение на Sie | закреплено | 407 · 12 · 391 · 218 | есть | [02-s1](src/story/scenes/02.ts#L33) [02-s2](src/story/scenes/02.ts#L148) [02-s3](src/story/scenes/02.ts#L303) |
 | Повелительное наклонение на du | закреплено | 67 · 11 · 30 · 46 | есть | [02-s3](src/story/scenes/02.ts#L438) [02-s4](src/story/scenes/02.ts#L557) [03-s6](src/story/scenes/03.ts#L813) [05-s1](src/story/scenes/05.ts#L90) [05-s3](src/story/scenes/05.ts#L320) [05-s6](src/story/scenes/05.ts#L781) |
@@ -69,9 +69,9 @@
 | Вопрос да/нет и ответ ja / nein / doch | закреплено | 86 · 13 · 63 · 29 | есть | [01-s6](src/story/scenes/01.ts#L709) [02-s1](src/story/scenes/02.ts#L53) [02-s3](src/story/scenes/02.ts#L288) [02-i1](src/story/scenes/02.ts#L477) [02-s4](src/story/scenes/02.ts#L497) [02-s5](src/story/scenes/02.ts#L661) |
 | nicht и kein | закреплено | 330 · 13 · 151 · 147 | есть | [01-s1](src/story/scenes/01.ts#L148) [01-s3](src/story/scenes/01.ts#L223) [01-s5](src/story/scenes/01.ts#L577) [02-s2](src/story/scenes/02.ts#L264) [02-s4](src/story/scenes/02.ts#L583) [02-s5](src/story/scenes/02.ts#L661) |
 | und, oder, aber | закреплено | 537 · 13 · 371 · 344 | есть | [01-s3](src/story/scenes/01.ts#L223) [01-i1](src/story/scenes/01.ts#L391) [01-s4](src/story/scenes/01.ts#L418) [01-s6](src/story/scenes/01.ts#L659) [02-s1](src/story/scenes/02.ts#L33) [02-s2](src/story/scenes/02.ts#L148) |
-| denn как союз причины | закреплено | 11 · 6 · 5 · 7 | есть | [07-s1](src/story/scenes/07.ts#L66) [07-s2](src/story/scenes/07.ts#L225) [08-s6](src/story/scenes/08.ts#L766) [09-s2](src/story/scenes/09.ts#L235) [10-s4](src/story/scenes/10.ts#L447) [12-s4](src/story/scenes/12.ts#L665) |
+| denn как союз причины | закреплено | 11 · 6 · 5 · 7 | есть | [07-s1](src/story/scenes/07.ts#L66) [07-s2](src/story/scenes/07.ts#L225) [08-s6](src/story/scenes/08.ts#L766) [09-s2](src/story/scenes/09.ts#L235) [10-s4](src/story/scenes/10.ts#L447) [12-s4](src/story/scenes/12.ts#L666) |
 | dann | закреплено | 41 · 8 · 13 · 24 | есть | [06-s3](src/story/scenes/06.ts#L303) [06-s5](src/story/scenes/06.ts#L720) [06-s6](src/story/scenes/06.ts#L846) [07-s2](src/story/scenes/07.ts#L335) [07-s4](src/story/scenes/07.ts#L664) [08-s1](src/story/scenes/08.ts#L128) |
-| wenn (понимание) | закреплено | 6 · 4 · 2 · 4 | есть | [10-s4](src/story/scenes/10.ts#L511) [11-s5](src/story/scenes/11.ts#L758) [12-s2](src/story/scenes/12.ts#L236) [13-s6](src/story/scenes/13.ts#L757) |
+| wenn (понимание) | закреплено | 6 · 4 · 2 · 4 | есть | [10-s4](src/story/scenes/10.ts#L511) [11-s5](src/story/scenes/11.ts#L758) [12-s2](src/story/scenes/12.ts#L236) [13-s6](src/story/scenes/13.ts#L759) |
 | es gibt | закреплено | 13 · 6 · 4 · 8 | есть | [05-s2](src/story/scenes/05.ts#L212) [07-s1](src/story/scenes/07.ts#L41) [07-s3](src/story/scenes/07.ts#L372) [07-s4](src/story/scenes/07.ts#L592) [08-s1](src/story/scenes/08.ts#L91) [09-s1](src/story/scenes/09.ts#L90) |
 
 ### Существительное и артикль
@@ -85,7 +85,7 @@
 | Чей? Имя + s (Annas Bruder) | закреплено | 25 · 10 · 14 · 10 | есть | [01-s2](src/story/scenes/01.ts#L189) [01-s5](src/story/scenes/01.ts#L539) [02-s1](src/story/scenes/02.ts#L121) [03-s1](src/story/scenes/03.ts#L66) [03-s3](src/story/scenes/03.ts#L299) [03-s4](src/story/scenes/03.ts#L501) |
 | Сложные слова: род по последней части | закреплено | 260 · 13 · 153 · 115 | есть | [01-s1](src/story/scenes/01.ts#L83) [02-s1](src/story/scenes/02.ts#L85) [02-s2](src/story/scenes/02.ts#L138) [02-s3](src/story/scenes/02.ts#L303) [02-s6](src/story/scenes/02.ts#L743) [03-s3](src/story/scenes/03.ts#L281) |
 | Женский род на -in | закреплено | 54 · 8 · 36 · 33 | есть | [03-s3](src/story/scenes/03.ts#L413) [03-s4](src/story/scenes/03.ts#L476) [03-s5](src/story/scenes/03.ts#L634) [04-s6](src/story/scenes/04.ts#L1072) [06-s2](src/story/scenes/06.ts#L572) |
-| dieser, diese, dieses | закреплено | 8 · 6 · 4 · 5 | есть | [05-i1](src/story/scenes/05.ts#L480) [08-s3](src/story/scenes/08.ts#L501) [09-s2](src/story/scenes/09.ts#L183) [10-s2](src/story/scenes/10.ts#L201) [11-s2](src/story/scenes/11.ts#L313) [13-s5](src/story/scenes/13.ts#L615) |
+| dieser, diese, dieses | закреплено | 8 · 6 · 4 · 5 | есть | [05-i1](src/story/scenes/05.ts#L480) [08-s3](src/story/scenes/08.ts#L501) [09-s2](src/story/scenes/09.ts#L183) [10-s2](src/story/scenes/10.ts#L201) [11-s2](src/story/scenes/11.ts#L313) [13-s5](src/story/scenes/13.ts#L617) |
 | Притяжательные mein, dein, sein, ihr, unser, euer, Ihr | закреплено | 136 · 13 · 72 · 86 | есть | [01-s1](src/story/scenes/01.ts#L123) [01-i1](src/story/scenes/01.ts#L386) [02-s2](src/story/scenes/02.ts#L211) [02-s3](src/story/scenes/02.ts#L438) [02-s6](src/story/scenes/02.ts#L743) [03-s1](src/story/scenes/03.ts#L45) |
 | welcher, welche, welches | закреплено | 38 · 13 · 32 · 17 | есть | [01-s3](src/story/scenes/01.ts#L223) [02-s2](src/story/scenes/02.ts#L211) [02-s3](src/story/scenes/02.ts#L299) [02-s6](src/story/scenes/02.ts#L766) [03-s4](src/story/scenes/03.ts#L541) [04-s4](src/story/scenes/04.ts#L571) |
 
@@ -97,8 +97,8 @@
 | Местоимения в дательном (mir, dir, ihm, Ihnen) | закреплено | 31 · 9 · 15 · 16 | есть | [01-s1](src/story/scenes/01.ts#L76) [01-s3](src/story/scenes/01.ts#L223) [06-i1](src/story/scenes/06.ts#L525) [06-s5](src/story/scenes/06.ts#L739) [06-s6](src/story/scenes/06.ts#L846) [07-s3](src/story/scenes/07.ts#L485) |
 | Глаголы с дательным (gehören, gefallen, helfen, danken, geben) | закреплено | 26 · 9 · 12 · 16 | есть | [04-i1](src/story/scenes/04.ts#L454) [06-i1](src/story/scenes/06.ts#L532) [06-s5](src/story/scenes/06.ts#L1061) [06-s6](src/story/scenes/06.ts#L878) [07-s3](src/story/scenes/07.ts#L484) [07-s5](src/story/scenes/07.ts#L735) |
 | sich, uns (Wir sehen uns) | закреплено | 28 · 13 · 22 · 24 | есть | [01-s6](src/story/scenes/01.ts#L668) [02-s6](src/story/scenes/02.ts#L743) [03-s6](src/story/scenes/03.ts#L844) [04-s6](src/story/scenes/04.ts#L832) [04-c1](src/story/scenes/04.ts#L954) [05-s6](src/story/scenes/05.ts#L826) |
-| Вопросы wen? и wem? | закреплено | 8 · 5 · 3 · 5 | есть | [08-s2](src/story/scenes/08.ts#L187) [09-s6](src/story/scenes/09.ts#L882) [10-s3](src/story/scenes/10.ts#L281) [12-s3](src/story/scenes/12.ts#L344) [13-s6](src/story/scenes/13.ts#L739) |
-| man | закреплено | 15 · 5 · 5 · 6 | есть | [07-s1](src/story/scenes/07.ts#L42) [09-s2](src/story/scenes/09.ts#L176) [10-s2](src/story/scenes/10.ts#L201) [12-s2](src/story/scenes/12.ts#L237) [12-s3](src/story/scenes/12.ts#L331) [12-s6](src/story/scenes/12.ts#L1048) |
+| Вопросы wen? и wem? | закреплено | 8 · 5 · 3 · 5 | есть | [08-s2](src/story/scenes/08.ts#L187) [09-s6](src/story/scenes/09.ts#L882) [10-s3](src/story/scenes/10.ts#L281) [12-s3](src/story/scenes/12.ts#L345) [13-s6](src/story/scenes/13.ts#L741) |
+| man | закреплено | 15 · 5 · 5 · 6 | есть | [07-s1](src/story/scenes/07.ts#L42) [09-s2](src/story/scenes/09.ts#L176) [10-s2](src/story/scenes/10.ts#L201) [12-s2](src/story/scenes/12.ts#L237) [12-s3](src/story/scenes/12.ts#L332) [12-s6](src/story/scenes/12.ts#L1049) |
 | etwas, nichts, alles, mehr | закреплено | 93 · 12 · 34 · 51 | есть | [01-s2](src/story/scenes/01.ts#L168) [03-s3](src/story/scenes/03.ts#L281) [04-s2](src/story/scenes/04.ts#L258) [04-s3](src/story/scenes/04.ts#L340) [04-s4](src/story/scenes/04.ts#L547) [04-s5](src/story/scenes/04.ts#L616) |
 
 ### Прилагательное и числа
@@ -117,9 +117,9 @@
 | Правило | Статус | Числа | Объяснение | Где |
 |---|---|---|---|---|
 | um, am, im, von … bis во времени | закреплено | 186 · 10 · 94 · 80 | есть | [04-c1](src/story/scenes/04.ts#L892) [05-s6](src/story/scenes/05.ts#L856) [06-s1](src/story/scenes/06.ts#L39) [06-s2](src/story/scenes/06.ts#L199) |
-| ab и für во времени (ab Montag, für zwei Wochen) | закреплено | 13 · 5 · 8 · 3 | есть | [08-s3](src/story/scenes/08.ts#L432) [09-s2](src/story/scenes/09.ts#L179) [10-s3](src/story/scenes/10.ts#L282) [10-s4](src/story/scenes/10.ts#L522) [12-s3](src/story/scenes/12.ts#L341) [12-s5](src/story/scenes/12.ts#L767) |
-| nach и vor во времени (nach dem Essen) | закреплено | 12 · 5 · 7 · 6 | есть | [08-s6](src/story/scenes/08.ts#L746) [09-s2](src/story/scenes/09.ts#L179) [10-s3](src/story/scenes/10.ts#L282) [10-s4](src/story/scenes/10.ts#L522) [12-s4](src/story/scenes/12.ts#L639) [12-s6](src/story/scenes/12.ts#L912) |
-| über (über zwanzig Minuten) | закреплено | 8 · 4 · 5 · 4 | есть | [09-s2](src/story/scenes/09.ts#L179) [10-s3](src/story/scenes/10.ts#L281) [10-s4](src/story/scenes/10.ts#L523) [12-s3](src/story/scenes/12.ts#L405) [13-s2](src/story/scenes/13.ts#L210) |
+| ab и für во времени (ab Montag, für zwei Wochen) | закреплено | 13 · 5 · 8 · 3 | есть | [08-s3](src/story/scenes/08.ts#L432) [09-s2](src/story/scenes/09.ts#L179) [10-s3](src/story/scenes/10.ts#L282) [10-s4](src/story/scenes/10.ts#L522) [12-s3](src/story/scenes/12.ts#L342) [12-s5](src/story/scenes/12.ts#L768) |
+| nach и vor во времени (nach dem Essen) | закреплено | 12 · 5 · 7 · 6 | есть | [08-s6](src/story/scenes/08.ts#L746) [09-s2](src/story/scenes/09.ts#L179) [10-s3](src/story/scenes/10.ts#L282) [10-s4](src/story/scenes/10.ts#L522) [12-s4](src/story/scenes/12.ts#L640) [12-s6](src/story/scenes/12.ts#L913) |
+| über (über zwanzig Minuten) | закреплено | 8 · 4 · 5 · 4 | есть | [09-s2](src/story/scenes/09.ts#L179) [10-s3](src/story/scenes/10.ts#L281) [10-s4](src/story/scenes/10.ts#L523) [12-s3](src/story/scenes/12.ts#L406) [13-s2](src/story/scenes/13.ts#L210) |
 | nach Hause / zu Hause | закреплено | 20 · 5 · 12 · 6 | есть | [07-s2](src/story/scenes/07.ts#L189) [09-s5](src/story/scenes/09.ts#L796) [09-s6](src/story/scenes/09.ts#L881) [10-s4](src/story/scenes/10.ts#L32) [12-s1](src/story/scenes/12.ts#L157) |
 | in, an, auf + винительный для направления (in die Stadt) | закреплено | 53 · 10 · 25 · 21 | есть | [03-s4](src/story/scenes/03.ts#L529) [04-s2](src/story/scenes/04.ts#L290) [04-s5](src/story/scenes/04.ts#L626) [06-s2](src/story/scenes/06.ts#L241) [06-s5](src/story/scenes/06.ts#L743) [06-s6](src/story/scenes/06.ts#L962) |
 | unter | закреплено | 12 · 4 · 7 · 5 | есть | [04-s3](src/story/scenes/04.ts#L340) [04-s6](src/story/scenes/04.ts#L803) [04-c1](src/story/scenes/04.ts#L954) [08-s2](src/story/scenes/08.ts#L209) [08-s6](src/story/scenes/08.ts#L852) [09-s2](src/story/scenes/09.ts#L293) |
@@ -130,11 +130,11 @@
 | Правило | Статус | Числа | Объяснение | Где |
 |---|---|---|---|---|
 | Существительные на -ung | закреплено | 161 · 12 · 86 · 72 | есть | [02-s2](src/story/scenes/02.ts#L138) [02-s3](src/story/scenes/02.ts#L303) [02-s5](src/story/scenes/02.ts#L725) [04-s2](src/story/scenes/04.ts#L237) [04-s3](src/story/scenes/04.ts#L340) [04-s4](src/story/scenes/04.ts#L550) |
-| Прилагательные с un-, -los, -bar | закреплено | 8 · 5 · 5 · 6 | есть | [08-s6](src/story/scenes/08.ts#L1086) [09-s2](src/story/scenes/09.ts#L1026) [09-s4](src/story/scenes/09.ts#L607) [11-s1](src/story/scenes/11.ts#L84) [12-s4](src/story/scenes/12.ts#L666) [13-s6](src/story/scenes/13.ts#L715) |
+| Прилагательные с un-, -los, -bar | закреплено | 8 · 5 · 5 · 6 | есть | [08-s6](src/story/scenes/08.ts#L1086) [09-s2](src/story/scenes/09.ts#L1026) [09-s4](src/story/scenes/09.ts#L607) [11-s1](src/story/scenes/11.ts#L84) [12-s4](src/story/scenes/12.ts#L667) [13-s6](src/story/scenes/13.ts#L717) |
 | hellblau, dunkelblau | закреплено | 38 · 7 · 15 · 3 | есть | [05-s2](src/story/scenes/05.ts#L268) [05-s3](src/story/scenes/05.ts#L320) [05-s5](src/story/scenes/05.ts#L639) [05-s6](src/story/scenes/05.ts#L775) [06-s2](src/story/scenes/06.ts#L229) [06-i1](src/story/scenes/06.ts#L521) |
-| Причастие как прилагательное (geöffnet, geschlossen) | закреплено | 9 · 6 · 6 · 5 | есть | [06-s3](src/story/scenes/06.ts#L314) [08-s4](src/story/scenes/08.ts#L591) [10-s5](src/story/scenes/10.ts#L587) [12-s3](src/story/scenes/12.ts#L405) [09-разминка](src/story/scenes/warmups.ts#L119) [11-разминка](src/story/scenes/warmups.ts#L87) |
+| Причастие как прилагательное (geöffnet, geschlossen) | закреплено | 9 · 6 · 6 · 5 | есть | [06-s3](src/story/scenes/06.ts#L314) [08-s4](src/story/scenes/08.ts#L591) [10-s5](src/story/scenes/10.ts#L587) [12-s3](src/story/scenes/12.ts#L406) [09-разминка](src/story/scenes/warmups.ts#L119) [11-разминка](src/story/scenes/warmups.ts#L87) |
 | Погода с es (Es regnet) | закреплено | 31 · 7 · 11 · 8 | есть | [05-s1](src/story/scenes/05.ts#L40) [06-i1](src/story/scenes/06.ts#L509) [06-s6](src/story/scenes/06.ts#L866) [08-s6](src/story/scenes/08.ts#L780) [09-s1](src/story/scenes/09.ts#L45) [09-i1](src/story/scenes/09.ts#L349) |
-| Ich habe …schmerzen, … tut weh | закреплено | 18 · 4 · 10 · 12 | есть | [10-s1](src/story/scenes/10.ts#L42) [10-s2](src/story/scenes/10.ts#L151) [10-s3](src/story/scenes/10.ts#L381) [10-s6](src/story/scenes/10.ts#L753) [11-s3](src/story/scenes/11.ts#L399) [12-s3](src/story/scenes/12.ts#L405) |
+| Ich habe …schmerzen, … tut weh | закреплено | 18 · 4 · 10 · 12 | есть | [10-s1](src/story/scenes/10.ts#L42) [10-s2](src/story/scenes/10.ts#L151) [10-s3](src/story/scenes/10.ts#L381) [10-s6](src/story/scenes/10.ts#L753) [11-s3](src/story/scenes/11.ts#L399) [12-s3](src/story/scenes/12.ts#L406) |
 
 ## Слова: нет
 
@@ -156,99 +156,99 @@
 
 | Слово | Откуда | Числа | Где в новой версии | Уроки |
 |---|---|---|---|---|
-| der Abflug (от fliegen) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L268) [13-s2](src/story/scenes/13.ts#L792) | — |
-| die Abreise | 12 | 2 · 1 · 1 · 1 | [12-s3](src/story/scenes/12.ts#L405) | [12](content/a1/12-reisen.yaml#L112) |
-| die Anreise ↻ | 12 | 4 · 2 · 3 · 3 | [12-s3](src/story/scenes/12.ts#L405) [12-s6](src/story/scenes/12.ts#L1068) [13-s6](src/story/scenes/13.ts#L838) | [12](content/a1/12-reisen.yaml#L111) |
-| der Anschluss ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L405) [13-s6](src/story/scenes/13.ts#L838) | — |
-| der Arbeitsplatz ↻ | экз. | 3 · 3 · 2 · 2 | [11-s1](src/story/scenes/11.ts#L155) [12-s6](src/story/scenes/12.ts#L1194) [13-s2](src/story/scenes/13.ts#L792) | — |
-| der Bogen ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L769) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | — |
-| das Datum ↻ | 12, экз. | 3 · 2 · 3 · 1 | [12-s3](src/story/scenes/12.ts#L405) [13-s6](src/story/scenes/13.ts#L838) | [12](content/a1/12-reisen.yaml#L130) |
-| das Doppelzimmer ↻ | 12, экз. | 3 · 2 · 3 · 1 | [12-s3](src/story/scenes/12.ts#L405) [13-s6](src/story/scenes/13.ts#L838) | [12](content/a1/12-reisen.yaml#L106) |
-| der Drucker (от drucken) ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | — |
-| das Einzelzimmer ↻ | 12, экз. | 11 · 2 · 8 · 4 | [12-s1](src/story/scenes/12.ts#L193) [12-s3](src/story/scenes/12.ts#L356) [13-s3](src/story/scenes/13.ts#L334) [13-s4](src/story/scenes/13.ts#L471) | [12](content/a1/12-reisen.yaml#L36) |
-| die Ferien ↻ | 12 | 2 · 2 · 2 · 2 | [12-s6](src/story/scenes/12.ts#L1016) [13-s3](src/story/scenes/13.ts#L801) | [12](content/a1/12-reisen.yaml#L148) |
-| der Flughafen ↻ | 12, экз. | 3 · 2 · 3 · 3 | [12-s1](src/story/scenes/12.ts#L193) [12-s2](src/story/scenes/12.ts#L317) [13-s6](src/story/scenes/13.ts#L838) | [12](content/a1/12-reisen.yaml#L94) |
-| der Friseur ↻ | 11 | 3 · 3 · 3 · 3 | [11-s1](src/story/scenes/11.ts#L158) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | [11](content/a1/11-arbeit.yaml#L101) |
-| das Gepäck ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L405) [13-s6](src/story/scenes/13.ts#L838) | — |
-| die Halbpension ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L405) [13-s6](src/story/scenes/13.ts#L838) | — |
-| das Hotel ↻ | 12, экз. | 22 · 2 · 13 · 6 | [12-s1](src/story/scenes/12.ts#L34) [12-s2](src/story/scenes/12.ts#L285) [12-s3](src/story/scenes/12.ts#L331) | [12](content/a1/12-reisen.yaml#L26) |
-| der Informatiker ↻ | 11 | 3 · 3 · 3 · 3 | [11-s1](src/story/scenes/11.ts#L158) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | [11](content/a1/11-arbeit.yaml#L103) |
-| der Ingenieur ↻ | 11 | 3 · 3 · 3 · 3 | [11-s1](src/story/scenes/11.ts#L158) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | [11](content/a1/11-arbeit.yaml#L100) |
-| die Jahreszeit ↻ | 12 | 2 · 2 · 2 · 2 | [12-s2](src/story/scenes/12.ts#L317) [13-s2](src/story/scenes/13.ts#L792) | [12](content/a1/12-reisen.yaml#L130) |
-| der Job ↻ | экз. | 3 · 3 · 2 · 2 | [11-s1](src/story/scenes/11.ts#L86) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | — |
-| der Koffer ↻ | 12, экз. | 8 · 2 · 6 · 5 | [12-s1](src/story/scenes/12.ts#L112) [12-s2](src/story/scenes/12.ts#L317) [12-s3](src/story/scenes/12.ts#L331) [12-s6](src/story/scenes/12.ts#L1016) [13-s2](src/story/scenes/13.ts#L792) | [12](content/a1/12-reisen.yaml#L99) |
-| der Kugelschreiber ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | — |
-| das Lied | экз. | 11 · 2 · 5 · 4 | [11-s3](src/story/scenes/11.ts#L399) [11-s5](src/story/scenes/11.ts#L797) [13-s1](src/story/scenes/13.ts#L38) [13-s6](src/story/scenes/13.ts#L726) | — |
-| die Papiere ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L770) [12-s3](src/story/scenes/12.ts#L1167) [13-s6](src/story/scenes/13.ts#L838) | — |
-| das Praktikum ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L86) [12-s5](src/story/scenes/12.ts#L1185) | — |
-| der Regenschirm ↻ | 12 | 7 · 2 · 7 · 4 | [12-s1](src/story/scenes/12.ts#L54) [12-s5](src/story/scenes/12.ts#L725) [12-s6](src/story/scenes/12.ts#L1068) [13-s2](src/story/scenes/13.ts#L792) | [12](content/a1/12-reisen.yaml#L70) |
-| die Reise (от reisen) ↻ | 12, экз. | 7 · 2 · 4 · 5 | [12-s2](src/story/scenes/12.ts#L317) [12-s6](src/story/scenes/12.ts#L1016) [13-s6](src/story/scenes/13.ts#L739) | [12](content/a1/12-reisen.yaml#L1) |
-| das Reisebüro (от reisen) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L247) [13-s2](src/story/scenes/13.ts#L792) | — |
-| der Reiseführer (от reisen) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L247) [13-s5](src/story/scenes/13.ts#L829) | — |
-| die Rezeption | экз. | 1 · 1 · 0 · 0 | [12-s3](src/story/scenes/12.ts#L331) | — |
-| das Studium ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L86) [12-s5](src/story/scenes/12.ts#L1185) | — |
-| die Verspätung ↻ | 12 | 12 · 2 · 6 · 7 | [12-s2](src/story/scenes/12.ts#L248) [12-s3](src/story/scenes/12.ts#L35) [12-s6](src/story/scenes/12.ts#L1068) [13-s2](src/story/scenes/13.ts#L27) | [09](content/a1/09-stadt.yaml#L215) [12](content/a1/12-reisen.yaml#L48) |
-| die Welt ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L247) [13-s5](src/story/scenes/13.ts#L829) | — |
-| der Wind | экз. | 4 · 1 · 2 · 3 | [12-s1](src/story/scenes/12.ts#L84) [12-s2](src/story/scenes/12.ts#L237) [12-s5](src/story/scenes/12.ts#L725) | [12](content/a1/12-reisen.yaml#L338) |
-| der Zoll ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L1048) [13-s2](src/story/scenes/13.ts#L167) | — |
+| der Abflug (от fliegen) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L268) [13-s2](src/story/scenes/13.ts#L794) | — |
+| die Abreise | 12 | 2 · 1 · 1 · 1 | [12-s3](src/story/scenes/12.ts#L406) | [12](content/a1/12-reisen.yaml#L112) |
+| die Anreise ↻ | 12 | 4 · 2 · 3 · 3 | [12-s3](src/story/scenes/12.ts#L406) [12-s6](src/story/scenes/12.ts#L1069) [13-s6](src/story/scenes/13.ts#L840) | [12](content/a1/12-reisen.yaml#L111) |
+| der Anschluss ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L406) [13-s6](src/story/scenes/13.ts#L840) | — |
+| der Arbeitsplatz ↻ | экз. | 3 · 3 · 2 · 2 | [11-s1](src/story/scenes/11.ts#L155) [12-s6](src/story/scenes/12.ts#L1195) [13-s2](src/story/scenes/13.ts#L794) | — |
+| der Bogen ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L769) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | — |
+| das Datum ↻ | 12, экз. | 3 · 2 · 3 · 1 | [12-s3](src/story/scenes/12.ts#L406) [13-s6](src/story/scenes/13.ts#L840) | [12](content/a1/12-reisen.yaml#L130) |
+| das Doppelzimmer ↻ | 12, экз. | 3 · 2 · 3 · 1 | [12-s3](src/story/scenes/12.ts#L406) [13-s6](src/story/scenes/13.ts#L840) | [12](content/a1/12-reisen.yaml#L106) |
+| der Drucker (от drucken) ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | — |
+| das Einzelzimmer ↻ | 12, экз. | 11 · 2 · 8 · 4 | [12-s1](src/story/scenes/12.ts#L193) [12-s3](src/story/scenes/12.ts#L357) [13-s3](src/story/scenes/13.ts#L334) [13-s4](src/story/scenes/13.ts#L473) | [12](content/a1/12-reisen.yaml#L36) |
+| die Ferien ↻ | 12 | 2 · 2 · 2 · 2 | [12-s6](src/story/scenes/12.ts#L1017) [13-s3](src/story/scenes/13.ts#L803) | [12](content/a1/12-reisen.yaml#L148) |
+| der Flughafen ↻ | 12, экз. | 3 · 2 · 3 · 3 | [12-s1](src/story/scenes/12.ts#L193) [12-s2](src/story/scenes/12.ts#L318) [13-s6](src/story/scenes/13.ts#L840) | [12](content/a1/12-reisen.yaml#L94) |
+| der Friseur ↻ | 11 | 3 · 3 · 3 · 3 | [11-s1](src/story/scenes/11.ts#L158) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | [11](content/a1/11-arbeit.yaml#L101) |
+| das Gepäck ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L406) [13-s6](src/story/scenes/13.ts#L840) | — |
+| die Halbpension ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L406) [13-s6](src/story/scenes/13.ts#L840) | — |
+| das Hotel ↻ | 12, экз. | 22 · 2 · 13 · 6 | [12-s1](src/story/scenes/12.ts#L34) [12-s2](src/story/scenes/12.ts#L285) [12-s3](src/story/scenes/12.ts#L332) | [12](content/a1/12-reisen.yaml#L26) |
+| der Informatiker ↻ | 11 | 3 · 3 · 3 · 3 | [11-s1](src/story/scenes/11.ts#L158) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | [11](content/a1/11-arbeit.yaml#L103) |
+| der Ingenieur ↻ | 11 | 3 · 3 · 3 · 3 | [11-s1](src/story/scenes/11.ts#L158) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | [11](content/a1/11-arbeit.yaml#L100) |
+| die Jahreszeit ↻ | 12 | 2 · 2 · 2 · 2 | [12-s2](src/story/scenes/12.ts#L318) [13-s2](src/story/scenes/13.ts#L794) | [12](content/a1/12-reisen.yaml#L130) |
+| der Job ↻ | экз. | 3 · 3 · 2 · 2 | [11-s1](src/story/scenes/11.ts#L86) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | — |
+| der Koffer ↻ | 12, экз. | 8 · 2 · 6 · 5 | [12-s1](src/story/scenes/12.ts#L112) [12-s2](src/story/scenes/12.ts#L318) [12-s3](src/story/scenes/12.ts#L332) [12-s6](src/story/scenes/12.ts#L1017) [13-s2](src/story/scenes/13.ts#L794) | [12](content/a1/12-reisen.yaml#L99) |
+| der Kugelschreiber ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | — |
+| das Lied | экз. | 11 · 2 · 5 · 4 | [11-s3](src/story/scenes/11.ts#L399) [11-s5](src/story/scenes/11.ts#L797) [13-s1](src/story/scenes/13.ts#L38) [13-s6](src/story/scenes/13.ts#L728) | — |
+| die Papiere ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L770) [12-s3](src/story/scenes/12.ts#L1168) [13-s6](src/story/scenes/13.ts#L840) | — |
+| das Praktikum ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L86) [12-s5](src/story/scenes/12.ts#L1186) | — |
+| der Regenschirm ↻ | 12 | 7 · 2 · 7 · 4 | [12-s1](src/story/scenes/12.ts#L54) [12-s5](src/story/scenes/12.ts#L726) [12-s6](src/story/scenes/12.ts#L1069) [13-s2](src/story/scenes/13.ts#L794) | [12](content/a1/12-reisen.yaml#L70) |
+| die Reise (от reisen) ↻ | 12, экз. | 7 · 2 · 4 · 5 | [12-s2](src/story/scenes/12.ts#L318) [12-s6](src/story/scenes/12.ts#L1017) [13-s6](src/story/scenes/13.ts#L741) | [12](content/a1/12-reisen.yaml#L1) |
+| das Reisebüro (от reisen) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L247) [13-s2](src/story/scenes/13.ts#L794) | — |
+| der Reiseführer (от reisen) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L247) [13-s5](src/story/scenes/13.ts#L831) | — |
+| die Rezeption | экз. | 1 · 1 · 0 · 0 | [12-s3](src/story/scenes/12.ts#L332) | — |
+| das Studium ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L86) [12-s5](src/story/scenes/12.ts#L1186) | — |
+| die Verspätung ↻ | 12 | 12 · 2 · 6 · 7 | [12-s2](src/story/scenes/12.ts#L248) [12-s3](src/story/scenes/12.ts#L35) [12-s6](src/story/scenes/12.ts#L1069) [13-s2](src/story/scenes/13.ts#L27) | [09](content/a1/09-stadt.yaml#L215) [12](content/a1/12-reisen.yaml#L48) |
+| die Welt ↻ | экз. | 2 · 2 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L247) [13-s5](src/story/scenes/13.ts#L831) | — |
+| der Wind | экз. | 4 · 1 · 2 · 3 | [12-s1](src/story/scenes/12.ts#L84) [12-s2](src/story/scenes/12.ts#L237) [12-s5](src/story/scenes/12.ts#L726) | [12](content/a1/12-reisen.yaml#L338) |
+| der Zoll ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L1049) [13-s2](src/story/scenes/13.ts#L167) | — |
 
 ### Глаголы (13)
 
 | Слово | Откуда | Числа | Где в новой версии | Уроки |
 |---|---|---|---|---|
-| abgeben ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L770) [12-s6](src/story/scenes/12.ts#L1194) [13-s2](src/story/scenes/13.ts#L792) | — |
-| anklicken ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s6](src/story/scenes/12.ts#L1194) [13-s2](src/story/scenes/13.ts#L792) | — |
-| ankommen | экз. | 2 · 1 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L305) | [12](content/a1/12-reisen.yaml#L48) |
-| bedeuten ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L813) [12-s6](src/story/scenes/12.ts#L1194) [13-s2](src/story/scenes/13.ts#L792) | [08](content/a1/08-wohnen.yaml#L42) |
-| benutzen ↻ | экз. | 3 · 3 · 2 · 2 | [11-s2](src/story/scenes/11.ts#L215) [12-s6](src/story/scenes/12.ts#L1194) [13-s2](src/story/scenes/13.ts#L792) | [09](content/a1/09-stadt.yaml#L236) |
+| abgeben ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L770) [12-s6](src/story/scenes/12.ts#L1195) [13-s2](src/story/scenes/13.ts#L794) | — |
+| anklicken ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s6](src/story/scenes/12.ts#L1195) [13-s2](src/story/scenes/13.ts#L794) | — |
+| ankommen | экз. | 2 · 1 · 1 · 1 | [12-s2](src/story/scenes/12.ts#L306) | [12](content/a1/12-reisen.yaml#L48) |
+| bedeuten ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L813) [12-s6](src/story/scenes/12.ts#L1195) [13-s2](src/story/scenes/13.ts#L794) | [08](content/a1/08-wohnen.yaml#L42) |
+| benutzen ↻ | экз. | 3 · 3 · 2 · 2 | [11-s2](src/story/scenes/11.ts#L215) [12-s6](src/story/scenes/12.ts#L1195) [13-s2](src/story/scenes/13.ts#L794) | [09](content/a1/09-stadt.yaml#L236) |
 | besuchen | экз. | 1 · 1 · 1 · 0 | [11-s2](src/story/scenes/11.ts#L313) | [07](content/a1/07-freizeit.yaml#L64) |
-| drucken ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | — |
-| freuen | экз. | 2 · 1 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L878) | — |
-| reisen | экз. | 7 · 2 · 4 · 5 | [12-s2](src/story/scenes/12.ts#L317) [12-s6](src/story/scenes/12.ts#L1016) [13-s6](src/story/scenes/13.ts#L739) | [12](content/a1/12-reisen.yaml#L1) |
-| reservieren | 12 | 6 · 2 · 3 · 1 | [11-s5](src/story/scenes/11.ts#L797) [12-s3](src/story/scenes/12.ts#L342) | [02](content/a1/02-zahlen.yaml#L770) [12](content/a1/12-reisen.yaml#L113) |
-| scheinen | экз. | 4 · 2 · 1 · 0 | [12-s5](src/story/scenes/12.ts#L747) [13-s1](src/story/scenes/13.ts#L37) | [12](content/a1/12-reisen.yaml#L68) |
-| übernachten ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L405) [13-s3](src/story/scenes/13.ts#L801) | — |
-| verdienen ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L86) [12-s5](src/story/scenes/12.ts#L1185) | — |
+| drucken ↻ | экз. | 3 · 3 · 2 · 2 | [11-s5](src/story/scenes/11.ts#L811) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | — |
+| freuen | экз. | 2 · 1 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L879) | — |
+| reisen | экз. | 7 · 2 · 4 · 5 | [12-s2](src/story/scenes/12.ts#L318) [12-s6](src/story/scenes/12.ts#L1017) [13-s6](src/story/scenes/13.ts#L741) | [12](content/a1/12-reisen.yaml#L1) |
+| reservieren | 12 | 6 · 2 · 3 · 1 | [11-s5](src/story/scenes/11.ts#L797) [12-s3](src/story/scenes/12.ts#L343) | [02](content/a1/02-zahlen.yaml#L770) [12](content/a1/12-reisen.yaml#L113) |
+| scheinen | экз. | 4 · 2 · 1 · 0 | [12-s5](src/story/scenes/12.ts#L748) [13-s1](src/story/scenes/13.ts#L37) | [12](content/a1/12-reisen.yaml#L68) |
+| übernachten ↻ | экз. | 3 · 2 · 2 · 1 | [12-s3](src/story/scenes/12.ts#L406) [13-s3](src/story/scenes/13.ts#L803) | — |
+| verdienen ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L86) [12-s5](src/story/scenes/12.ts#L1186) | — |
 
 ### Прилагательные и наречия (8)
 
 | Слово | Откуда | Числа | Где в новой версии | Уроки |
 |---|---|---|---|---|
 | arbeitslos | экз. | 1 · 1 · 0 · 1 | [11-s1](src/story/scenes/11.ts#L84) | — |
-| ausländisch (от das Ausland) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L893) [13-s3](src/story/scenes/13.ts#L801) | — |
-| fremd ↻ | экз. | 2 · 2 · 1 · 1 | [12-s5](src/story/scenes/12.ts#L835) [13-s6](src/story/scenes/13.ts#L838) | — |
-| kalt ↻ | 12 | 4 · 2 · 3 · 3 | [12-s1](src/story/scenes/12.ts#L50) [12-s4](src/story/scenes/12.ts#L634) [13-s3](src/story/scenes/13.ts#L801) | [08](content/a1/08-wohnen.yaml#L40) [12](content/a1/12-reisen.yaml#L66) |
-| kulturell ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L893) [13-s6](src/story/scenes/13.ts#L838) | — |
-| männlich (от der Mann) ↻ | экз. | 2 · 2 · 1 · 1 | [11-s5](src/story/scenes/11.ts#L769) [12-s5](src/story/scenes/12.ts#L1185) | — |
-| selbstständig ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L155) [12-s5](src/story/scenes/12.ts#L1185) | — |
-| weiblich ↻ | экз. | 2 · 2 · 1 · 1 | [11-s5](src/story/scenes/11.ts#L769) [12-s5](src/story/scenes/12.ts#L1185) | [11](content/a1/11-arbeit.yaml#L345) |
+| ausländisch (от das Ausland) ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L894) [13-s3](src/story/scenes/13.ts#L803) | — |
+| fremd ↻ | экз. | 2 · 2 · 1 · 1 | [12-s5](src/story/scenes/12.ts#L836) [13-s6](src/story/scenes/13.ts#L840) | — |
+| kalt ↻ | 12 | 4 · 2 · 3 · 3 | [12-s1](src/story/scenes/12.ts#L50) [12-s4](src/story/scenes/12.ts#L635) [13-s3](src/story/scenes/13.ts#L803) | [08](content/a1/08-wohnen.yaml#L40) [12](content/a1/12-reisen.yaml#L66) |
+| kulturell ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L894) [13-s6](src/story/scenes/13.ts#L840) | — |
+| männlich (от der Mann) ↻ | экз. | 2 · 2 · 1 · 1 | [11-s5](src/story/scenes/11.ts#L769) [12-s5](src/story/scenes/12.ts#L1186) | — |
+| selbstständig ↻ | экз. | 2 · 2 · 1 · 1 | [11-s1](src/story/scenes/11.ts#L155) [12-s5](src/story/scenes/12.ts#L1186) | — |
+| weiblich ↻ | экз. | 2 · 2 · 1 · 1 | [11-s5](src/story/scenes/11.ts#L769) [12-s5](src/story/scenes/12.ts#L1186) | [11](content/a1/11-arbeit.yaml#L345) |
 
 ### Выражения (7)
 
 | Слово | Откуда | Числа | Где в новой версии | Уроки |
 |---|---|---|---|---|
 | arbeiten als | 11 | 1 · 1 · 1 · 0 | [11-s6](src/story/scenes/11.ts#L865) | [11](content/a1/11-arbeit.yaml#L129) |
-| Die Sonne scheint. | 12 | 3 · 2 · 0 · 0 | [12-s5](src/story/scenes/12.ts#L747) [13-s1](src/story/scenes/13.ts#L37) | [12](content/a1/12-reisen.yaml#L68) |
-| Es schneit. ↻ | 12 | 2 · 2 · 2 · 2 | [12-s6](src/story/scenes/12.ts#L1016) [13-s3](src/story/scenes/13.ts#L801) | [12](content/a1/12-reisen.yaml#L121) |
-| Es sind 20 Grad. ↻ | 12 | 2 · 2 · 2 · 2 | [12-s6](src/story/scenes/12.ts#L1016) [13-s3](src/story/scenes/13.ts#L801) | [12](content/a1/12-reisen.yaml#L127) |
-| gestern Abend ↻ | 11 | 3 · 3 · 3 · 3 | [11-s6](src/story/scenes/11.ts#L883) [12-s2](src/story/scenes/12.ts#L1158) [13-s5](src/story/scenes/13.ts#L829) | [11](content/a1/11-arbeit.yaml#L48) |
-| letztes Jahr ↻ | 11 | 2 · 2 · 2 · 2 | [11-s6](src/story/scenes/11.ts#L883) [12-s5](src/story/scenes/12.ts#L1185) | [11](content/a1/11-arbeit.yaml#L139) |
+| Die Sonne scheint. | 12 | 3 · 2 · 0 · 0 | [12-s5](src/story/scenes/12.ts#L748) [13-s1](src/story/scenes/13.ts#L37) | [12](content/a1/12-reisen.yaml#L68) |
+| Es schneit. ↻ | 12 | 2 · 2 · 2 · 2 | [12-s6](src/story/scenes/12.ts#L1017) [13-s3](src/story/scenes/13.ts#L803) | [12](content/a1/12-reisen.yaml#L121) |
+| Es sind 20 Grad. ↻ | 12 | 2 · 2 · 2 · 2 | [12-s6](src/story/scenes/12.ts#L1017) [13-s3](src/story/scenes/13.ts#L803) | [12](content/a1/12-reisen.yaml#L127) |
+| gestern Abend ↻ | 11 | 3 · 3 · 3 · 3 | [11-s6](src/story/scenes/11.ts#L883) [12-s2](src/story/scenes/12.ts#L1159) [13-s5](src/story/scenes/13.ts#L831) | [11](content/a1/11-arbeit.yaml#L48) |
+| letztes Jahr ↻ | 11 | 2 · 2 · 2 · 2 | [11-s6](src/story/scenes/11.ts#L883) [12-s5](src/story/scenes/12.ts#L1186) | [11](content/a1/11-arbeit.yaml#L139) |
 | noch nicht | 11 | 2 · 1 · 1 · 2 | [12-s1](src/story/scenes/12.ts#L82) | [11](content/a1/11-arbeit.yaml#L44) |
 
 ### Числа, время, цвета и другие группы (10)
 
 | Слово | Откуда | Числа | Где в новой версии | Уроки |
 |---|---|---|---|---|
-| der Deutsche ↻ | экз. | 2 · 2 · 1 · 1 | [12-s5](src/story/scenes/12.ts#L835) [13-s2](src/story/scenes/13.ts#L792) | — |
-| der Europäer ↻ | экз. | 2 · 2 · 1 · 1 | [12-s5](src/story/scenes/12.ts#L835) [13-s2](src/story/scenes/13.ts#L792) | — |
-| europäisch ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L893) [13-s3](src/story/scenes/13.ts#L801) | — |
-| der Frühling ↻ | 12, экз. | 2 · 2 · 2 · 2 | [12-s2](src/story/scenes/12.ts#L317) [13-s2](src/story/scenes/13.ts#L792) | [12](content/a1/12-reisen.yaml#L135) |
-| das Grad | экз. | 6 · 2 · 4 · 5 | [12-s1](src/story/scenes/12.ts#L84) [12-s3](src/story/scenes/12.ts#L405) [12-s4](src/story/scenes/12.ts#L634) [12-s6](src/story/scenes/12.ts#L1016) [13-s3](src/story/scenes/13.ts#L801) | [12](content/a1/12-reisen.yaml#L68) |
-| der Herbst ↻ | 12, экз. | 12 · 2 · 6 · 7 | [12-s1](src/story/scenes/12.ts#L50) [12-s4](src/story/scenes/12.ts#L614) [12-s6](src/story/scenes/12.ts#L1068) [13-s6](src/story/scenes/13.ts#L838) | [12](content/a1/12-reisen.yaml#L137) |
-| die Milliarde ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L1067) [13-s2](src/story/scenes/13.ts#L792) | — |
-| der Monat ↻ | 12, экз. | 2 · 2 · 2 · 2 | [12-s2](src/story/scenes/12.ts#L317) [13-s2](src/story/scenes/13.ts#L792) | [03](content/a1/03-familie.yaml#L229) [12](content/a1/12-reisen.yaml#L139) |
-| der Winter ↻ | 12, экз. | 4 · 2 · 4 · 3 | [12-s1](src/story/scenes/12.ts#L112) [12-s4](src/story/scenes/12.ts#L640) [12-s6](src/story/scenes/12.ts#L1016) [13-s2](src/story/scenes/13.ts#L792) | [05](content/a1/05-einkaufen.yaml#L224) [12](content/a1/12-reisen.yaml#L138) |
-| der Zentimeter ↻ | экз. | 2 · 2 · 1 · 1 | [11-s2](src/story/scenes/11.ts#L213) [12-s5](src/story/scenes/12.ts#L1185) | — |
+| der Deutsche ↻ | экз. | 2 · 2 · 1 · 1 | [12-s5](src/story/scenes/12.ts#L836) [13-s2](src/story/scenes/13.ts#L794) | — |
+| der Europäer ↻ | экз. | 2 · 2 · 1 · 1 | [12-s5](src/story/scenes/12.ts#L836) [13-s2](src/story/scenes/13.ts#L794) | — |
+| europäisch ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L894) [13-s3](src/story/scenes/13.ts#L803) | — |
+| der Frühling ↻ | 12, экз. | 2 · 2 · 2 · 2 | [12-s2](src/story/scenes/12.ts#L318) [13-s2](src/story/scenes/13.ts#L794) | [12](content/a1/12-reisen.yaml#L135) |
+| das Grad | экз. | 6 · 2 · 4 · 5 | [12-s1](src/story/scenes/12.ts#L84) [12-s3](src/story/scenes/12.ts#L406) [12-s4](src/story/scenes/12.ts#L635) [12-s6](src/story/scenes/12.ts#L1017) [13-s3](src/story/scenes/13.ts#L803) | [12](content/a1/12-reisen.yaml#L68) |
+| der Herbst ↻ | 12, экз. | 12 · 2 · 6 · 7 | [12-s1](src/story/scenes/12.ts#L50) [12-s4](src/story/scenes/12.ts#L615) [12-s6](src/story/scenes/12.ts#L1069) [13-s6](src/story/scenes/13.ts#L840) | [12](content/a1/12-reisen.yaml#L137) |
+| die Milliarde ↻ | экз. | 2 · 2 · 1 · 1 | [12-s6](src/story/scenes/12.ts#L1068) [13-s2](src/story/scenes/13.ts#L794) | — |
+| der Monat ↻ | 12, экз. | 2 · 2 · 2 · 2 | [12-s2](src/story/scenes/12.ts#L318) [13-s2](src/story/scenes/13.ts#L794) | [03](content/a1/03-familie.yaml#L229) [12](content/a1/12-reisen.yaml#L139) |
+| der Winter ↻ | 12, экз. | 4 · 2 · 4 · 3 | [12-s1](src/story/scenes/12.ts#L112) [12-s4](src/story/scenes/12.ts#L641) [12-s6](src/story/scenes/12.ts#L1017) [13-s2](src/story/scenes/13.ts#L794) | [05](content/a1/05-einkaufen.yaml#L224) [12](content/a1/12-reisen.yaml#L138) |
+| der Zentimeter ↻ | экз. | 2 · 2 · 1 · 1 | [11-s2](src/story/scenes/11.ts#L213) [12-s5](src/story/scenes/12.ts#L1186) | — |
 
 ## Слова: закреплено
 

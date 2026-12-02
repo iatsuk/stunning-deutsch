@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { phrases } from "../src/story/data.ts";
-import { compoundOf, craftKey, craftMiss, decipher, gridSolutions, initialAnswer, isCorrect, mistake, plannerFree, planSolutions, proofSegments, radioLine, retellSlots, slotOptions, solution, storyLines, tailCuts, validateChallenge, validateStory } from "../src/story/logic.ts";
+import { compoundOf, craftKey, craftMiss, decipher, gridSolutions, initialAnswer, isCorrect, mistake, plannerFree, planSolutions, proofSegments, radioLine, retellSlots, slotOptions, solution, storyLines, tailCuts, validateChallenge, validateStory, walkBlock } from "../src/story/logic.ts";
 import { reviewSources } from "../src/story/review.ts";
 import { anweisung, answerSlots, arrange, flatNodes, flow, keyOf, lookOrder, nodeAt, outcomeOf, requiredKeys, sceneKeys, shownWords, spot, typedRight, worldAfter } from "../src/story/scene.ts";
 import { RACE_STAKES } from "../src/story/build.ts";
@@ -719,6 +719,17 @@ test("new mini-games check the answer, and their puzzles have exactly one way ou
   assert.ok(!isCorrect(algo, ["geradeaus", "links"]));
   assert.match(mistake(algo, ["geradeaus", "links"], ""), /перекрёсток.*die Post/);
   assert.match(mistake(algo, ["rechts"], ""), /за край/);
+  // Закрытый перекрёсток обрывает программу, как край: другой путь больше не годится, разбор называет причину.
+  const closed = { ...algo, closed: { "2,1": "die Baustelle" } };
+  assert.ok(valid(closed) && isCorrect(closed, algo.moves));
+  assert.ok(!isCorrect(closed, ["geradeaus", "geradeaus", "links"]));
+  assert.match(mistake(closed, ["geradeaus", "geradeaus", "links"], ""), /Шаг 2.*die Baustelle/);
+  assert.ok(!valid({ ...algo, closed: { "2,0": "x" } }) && !valid({ ...algo, closed: { "0,1": "x" } }), "цель и старт не закрываются");
+  assert.ok(!valid({ ...algo, closed: { "5,5": "x" } }) && !valid({ ...algo, closed: { "2,1": "" } }), "за краем и без подписи");
+  // В главах лужа (12) и запрет для грузовиков на Kiellinie (13) обрывают путь, который идёт через них.
+  const algoOf = (id) => flatNodes(nodes(allScenes.find((b) => b.id === id))).find((n) => n.t === "game" && n.c.kind === "algo").c;
+  assert.equal(walkBlock(algoOf("12-s2"), ["geradeaus", "geradeaus", "rechts"])?.closed, "die Pfütze");
+  assert.equal(walkBlock(algoOf("13-s3"), ["rechts", "geradeaus"])?.closed, "Lkw verboten");
   assert.ok(!valid({ ...algo, max: 2 }), "решение длиннее, чем помещается карточек");
   for (const c of [grid, planner, glue, lift, sounds, contra, ads, tree, portrait, spy, algo]) assert.ok(!isCorrect(c, initialAnswer(c)), c.kind);
 });
