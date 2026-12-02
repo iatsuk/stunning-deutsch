@@ -16,6 +16,7 @@ import { sceneChapter1 } from "../src/story/scenes/01.ts";
 import { GERMAN_TARGET, sceneChapters } from "../src/story/scenes/index.ts";
 import { SCENE_RULES } from "../src/story/scenes/rules.ts";
 import { RETURNS, WARMUPS } from "../src/story/scenes/warmups.ts";
+import { RESTS } from "../src/story/scenes/rests.ts";
 import { reviewTwenty, twenty } from "../src/story/twenty.ts";
 import { found } from "./a1-index.mjs";
 
@@ -40,6 +41,21 @@ test("the scene prototype is valid, voiced and needs every node", () => {
   const voiced = new Set(storyLines(sceneChapters, {}).map((l) => `${l.voice}|${l.text}`));
   const audio = JSON.parse(readFileSync(new URL("../src/generated/story-audio.json", import.meta.url)));
   for (const key of voiced) assert.ok(audio[key], `нет записи: ${key}`);
+});
+
+test("every character speaks with one voice in all scenes, games and rest breaks", () => {
+  // Объявления читают разные дикторы, поэтому у «Durchsage» голосов больше одного.
+  const voices = new Map();
+  const walk = (o) => {
+    if (!o || typeof o !== "object") return;
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (typeof o.who === "string" && typeof o.voice === "string") voices.set(o.who, new Set([...(voices.get(o.who) ?? []), o.voice]));
+    Object.values(o).forEach(walk);
+  };
+  walk(allScenes);
+  walk(RESTS);
+  const mixed = [...voices].filter(([who, set]) => set.size > 1 && who !== "Durchsage").map(([who, set]) => `${who}: ${[...set]}`);
+  assert.deepEqual(mixed, []);
 });
 
 test("a scene is mostly the player's actions, not reading", () => {

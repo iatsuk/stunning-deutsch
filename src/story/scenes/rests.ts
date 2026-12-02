@@ -90,7 +90,7 @@ export const RESTS: Rest[] = [
       { who: "Mateo", voice: "Reed", de: "Brot für alle! Das ist KEIN Kuchen.", ru: "Хлеб для всех! Это НЕ пирог." },
       { who: "Elif", voice: "Flo", de: "Brot für alle? Bitte nicht für die Möwen!", ru: "Хлеб для всех? Пожалуйста, только не для чаек!" },
       { who: "Frau Petersen", voice: "Sandy", de: "Im Büro: kein Kaffee, kein Kuchen, keine Hunde!", ru: "В офисе: никакого кофе, никакого пирога, никаких собак!" },
-      { who: "Nils", voice: "Eddy", de: "Mateo!!! Einen Kaffee, bitte!!! Zimmer zwölf!!!", ru: "Матео!!! Кофе, пожалуйста!!! Комната двенадцать!!!" },
+      { who: "Nils", voice: "Reed", de: "Mateo!!! Einen Kaffee, bitte!!! Zimmer zwölf!!!", ru: "Матео!!! Кофе, пожалуйста!!! Комната двенадцать!!!" },
       { who: "Dana", voice: "Anna", de: "Diagnose: zu viel Kaffee. Nils, bitte Wasser!", ru: "Диагноз: слишком много кофе. Нильс, воду, пожалуйста!" },
     ],
   },
@@ -182,7 +182,7 @@ export const RESTS: Rest[] = [
       { who: "Herr Jensen", de: "Ruhig. Moin.", ru: "Тихо. Привет." },
       { who: "Herr Wulff", voice: "Eddy", de: "Bitte keine Fahrräder im Treppenhaus!", ru: "Пожалуйста, никаких велосипедов на лестнице!" },
       { who: "Elif", voice: "Flo", de: "Balkon mit Möwen – super! Aber zu teuer.", ru: "Балкон с чайками — супер! Но слишком дорого." },
-      { who: "Nils", voice: "Eddy", de: "Wer hat ein Zimmer für Opa??? Nur zwei Nächte!!!", ru: "У кого есть комната для дедушки??? Всего на две ночи!!!" },
+      { who: "Nils", voice: "Reed", de: "Wer hat ein Zimmer für Opa??? Nur zwei Nächte!!!", ru: "У кого есть комната для дедушки??? Всего на две ночи!!!" },
     ],
   },
   {

@@ -434,7 +434,7 @@ const guestbook: SceneNode[] = [
   {
     t: "say",
     who: "Nils",
-    voice: "Eddy",
+    voice: "Reed",
     de: "Hallo! Hier ist Nils, Nils Hansen aus Hamburg! Ich habe jetzt Pause. Bitte Ihre Nummer und Ihre Frage! Tschüss! Nein: Auf Wiederhören!",
     ru: "Привет! Это Нильс, Нильс Хансен из Гамбурга! У меня сейчас перерыв. Пожалуйста, ваш номер и ваш вопрос! Пока! Нет: до свидания!",
     learn: ["Auf Wiederhören!"],
