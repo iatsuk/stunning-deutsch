@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02",
+  "scope": "A recording whose unstressed last syllable was swallowed, heard by the author in the chapter 4 waiter chat: re-voiced with another seed under the same file name",
+  "model": "k2-fsa/OmniVoice",
+  "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+  "detector": "by ear; tails.py and Whisper both passed the old recording. Measured afterwards: voiced frames (zero-crossing rate below 0.15, level above -40 dB) after the last fricative frame of ch",
+  "candidatesPerPhrase": 8,
+  "asr": "openai/whisper-large-v3",
+  "files": [
+    {
+      "file": "0d2e64cb1c5d.m4a",
+      "text": "Und ein Stück Kuchen?",
+      "voice": "Eddy",
+      "seed": 21550415,
+      "heard": "Und ein Stück Kuchen?",
+      "found": "Kuchen sounded like Kuch: 40 ms of voice at -33.8 dB after ch; the chosen take has 260 ms at -20.2 dB"
+    }
+  ],
+  "note": "All 8 candidates were recognised correctly and passed tails.py. Three of them swallowed the -en like the old recording (50-80 ms at -27 to -32 dB). The same measure over the 292 story recordings ending in -en ranked the old recording 4th; the recordings above it end in a voiced fade that the zero-crossing test reads as a fricative, not in a cut. Automated checks do not replace listening."
+}
