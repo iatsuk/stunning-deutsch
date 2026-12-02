@@ -93,6 +93,7 @@ html:has(.moin-page) .moin-source {
   --faint: #685f53;
   --accent: #7a5810;
   --accent-soft: rgb(201 150 42 / 0.16);
+  --accent-tint: rgb(201 150 42 / 0.06);
   --accent-line: rgb(122 88 16 / 0.45);
   --accent-fill: #f2c14e;
   --der: #235780;

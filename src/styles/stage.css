@@ -488,7 +488,7 @@ li[data-focus] > .word {
 
 .slot[data-slot="1"],
 .slot[data-slot="3"] {
-  background: rgb(242 193 78 / 0.05);
+  background: var(--accent-tint);
 }
 
 .slot[data-empty] {
@@ -512,7 +512,7 @@ li[data-focus] > .word {
 
 .tile[data-verb] {
   border-color: var(--accent-line);
-  background: rgb(242 193 78 / 0.14);
+  background: var(--accent-soft);
 }
 
 .tile.punct {
