@@ -291,6 +291,8 @@ const weg: SceneNode[] = [
     hint: "Хауке смотрит вверх, на север. links и rechts — повернуть и пройти квартал.",
     c: {
       kind: "algo",
+      picture: "algo-12.webp",
+      who: "Hauke",
       width: 3,
       height: 3,
       start: { x: 0, y: 2, heading: 0 },

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { playAll, say } from "../hooks";
 import { preis } from "../lib/german";
 import { shuffle } from "../lib/shuffle";
@@ -6,7 +6,7 @@ import { PlayButton } from "../markup";
 import { nounAudio, storyAudio, wordInfo } from "./audio";
 import { Face, Garment } from "./drawings";
 import { face } from "./faces";
-import { Gendered, Note, RouteMap, useQueue, walkAngle, type Game } from "./games";
+import { Gendered, Note, useQueue, type Game } from "./games";
 import { budgetCheck, compoundOf, craftKey, craftMiss, decipher, floorLabel, gridKey, isCorrect, MOVES, NARRATOR, placeKey, planBroken, planCell, plannerWho, proofSegments, pronounOf, protocolSlots, radioLine, retellSlots, slotOptions, springRight, tailCuts, treeSlots, twentyState, walk } from "./logic";
 import { answerOf, excludes } from "./twenty";
 import { sound } from "./sfx";
@@ -767,7 +767,61 @@ export const COMMAND: Record<Move, string> = {
   rechts: "Gehen Sie rechts.",
 };
 
-/** «Алгоритм»: программа из карточек, «Пуск» — Хауке проходит её шаг за шагом. */
+const CELL = 110;
+const EDGE = 70;
+const point = (n: number) => EDGE + n * CELL;
+
+/**
+ * Карта «Алгоритма»: рисунок квартала, поверх — пройденный путь, подписи мест и фишка идущего.
+ * Рисунок подогнан так, что середины улиц проходят через узлы EDGE + i·CELL (A1-ART.md, «Рисунки игр»).
+ */
+function RouteMap({ c, path, angle }: { c: Game<"algo">["c"]; path: { x: number; y: number }[]; angle: number }) {
+  const at = path[path.length - 1];
+  const clip = useId();
+  const portrait = face(c.who, "");
+  const size = (count: number) => (count - 1) * CELL + EDGE * 2;
+  const line = path.map((p) => `${point(p.x)},${point(p.y)}`).join(" ");
+  return (
+    <svg className="moin-route" viewBox={`0 0 ${size(c.width)} ${size(c.height)}`} role="img" aria-label="Схема квартала с вашим положением">
+      <image href={`${import.meta.env.BASE_URL}story-img/${c.picture}`} width={size(c.width)} height={size(c.height)} />
+      <polyline className="moin-walked-halo" points={line} />
+      <polyline className="moin-walked" points={line} />
+      {Object.entries(c.places).map(([key, place]) => {
+        const [x, y] = key.split(",").map(Number);
+        // Соседние места одного ряда подписаны по разные стороны перекрёстка, чтобы подписи не наезжали друг на
+        // друга; у крайних столбцов подпись прижата к своему краю карты, чтобы её не обрезало.
+        const edge = x === 0 ? -1 : x === c.width - 1 ? 1 : 0;
+        return (
+          <text
+            key={key}
+            x={point(x) + edge * (EDGE - 8)}
+            y={point(y) + (x % 2 ? -36 : 46)}
+            textAnchor={(["start", "middle", "end"] as const)[edge + 1]}
+            lang="de"
+            data-goal={key === c.goal || undefined}
+          >
+            {place}
+          </text>
+        );
+      })}
+      <g className="moin-walker" style={{ transform: `translate(${point(at.x)}px, ${point(at.y)}px)` }}>
+        <g className="moin-walker-body">
+          <path className="moin-walker-heading" d="M0 -29 L7 -20 L-7 -20 Z" style={{ transform: `rotate(${angle}deg)` }} />
+          <clipPath id={clip}>
+            <circle r="16" />
+          </clipPath>
+          <circle className="moin-walker-ring" r="18" />
+          {portrait && <image href={`${import.meta.env.BASE_URL}${portrait}`} x="-16" y="-16" width="32" height="32" clipPath={`url(#${clip})`} />}
+        </g>
+      </g>
+    </svg>
+  );
+}
+/** Угол копится, чтобы указатель поворачивал коротким путём, а не через весь круг. */
+const walkAngle = (heading: number, moves: string[]) =>
+  moves.reduce((sum, move) => sum + (move === "links" ? -90 : move === "rechts" ? 90 : 0), heading * 90);
+
+/** «Алгоритм»: программа из карточек, «Пуск» — идущий проходит её шаг за шагом. */
 export function Algo({ c, value, disabled, change }: Game<"algo">) {
   const program = asList(value) as Move[];
   const path = walk(c, program);
@@ -798,15 +852,15 @@ export function Algo({ c, value, disabled, change }: Game<"algo">) {
   const status = !done
     ? shown === null
       ? `Цель — ${c.places[c.goal]}. Соберите программу и нажмите «Пуск».`
-      : "Хауке идёт…"
+      : "Идём по программе…"
     : path.length < program.length + 1
-      ? `Шаг ${path.length} уводит за край схемы: Хауке остановился.`
+      ? `Шаг ${path.length} уводит за край схемы: дальше дороги нет.`
       : placeKey(at) === c.goal
-        ? `Hier ist ${place}. Хауке дошёл!`
-        : `Хауке стоит: ${place ?? "eine Kreuzung"}. Это не цель.`;
+        ? `Hier ist ${place}. Дошли!`
+        : `Стоп: ${place ?? "eine Kreuzung"}. Это не цель.`;
   return (
     <div className="moin-walk">
-      <RouteMap c={c} path={path.slice(0, steps + 1)} angle={walkAngle(c.start.heading, program.slice(0, steps))} reveal />
+      <RouteMap c={c} path={path.slice(0, steps + 1)} angle={walkAngle(c.start.heading, program.slice(0, steps))} />
       <p className="moin-count" role="status">
         {status}
       </p>

@@ -22,7 +22,6 @@ import {
   lockKey,
   lockStart,
   PARTNER,
-  placeKey,
 } from "./logic";
 import { lockCard, PLURALS } from "./memory";
 import { sound } from "./sfx";
@@ -648,54 +647,6 @@ export function ClockGame({ c, value, disabled, change }: Game<"clock">) {
     </div>
   );
 }
-const CELL = 110;
-const EDGE = 56;
-const point = (n: number) => EDGE + n * CELL;
-
-type Plan = Extract<Challenge, { kind: "algo" }>;
-/** Схема квартала: улицы, пройденный путь, места и идущий. reveal — места подписаны сразу. */
-export function RouteMap({ c, path, angle, reveal }: { c: Plan; path: { x: number; y: number }[]; angle: number; reveal?: boolean }) {
-  const at = path[path.length - 1];
-  const visited = new Set(path.map(placeKey));
-  const xs = Array.from({ length: c.width }, (_, x) => x);
-  const ys = Array.from({ length: c.height }, (_, y) => y);
-  const size = (count: number) => (count - 1) * CELL + EDGE * 2;
-  return (
-    <svg viewBox={`0 0 ${size(c.width)} ${size(c.height)}`} role="img" aria-label="Схема квартала с вашим положением">
-      {ys.map((y) => (
-        <line key={`y${y}`} className="moin-street" x1={point(0)} x2={point(c.width - 1)} y1={point(y)} y2={point(y)} />
-      ))}
-      {xs.map((x) => (
-        <line key={`x${x}`} className="moin-street" y1={point(0)} y2={point(c.height - 1)} x1={point(x)} x2={point(x)} />
-      ))}
-      <polyline className="moin-walked" points={path.map((p) => `${point(p.x)},${point(p.y)}`).join(" ")} />
-      {Object.entries(c.places).map(([key, place]) => {
-        const [x, y] = key.split(",").map(Number);
-        return reveal || visited.has(key) ? (
-          <text key={key} x={point(x)} y={point(y) + 34} lang="de" data-goal={(reveal && key === c.goal) || undefined}>
-            {place}
-          </text>
-        ) : (
-          <g key={key} className="moin-unknown">
-            <circle cx={point(x)} cy={point(y)} r="11" />
-            <text x={point(x)} y={point(y) + 5}>
-              ?
-            </text>
-          </g>
-        );
-      })}
-      <path
-        className="moin-walker"
-        d="M0 -14 L11 11 L0 5 L-11 11 Z"
-        style={{ transform: `translate(${point(at.x)}px, ${point(at.y)}px) rotate(${angle}deg)` }}
-      />
-    </svg>
-  );
-}
-/** Угол копится, чтобы стрелка поворачивала коротким путём, а не через весь круг. */
-export const walkAngle = (heading: number, moves: string[]) =>
-  moves.reduce((sum, move) => sum + (move === "links" ? -90 : move === "rechts" ? 90 : 0), heading * 90);
-
 const coinLabel = (coin: number) =>
   coin >= 100 ? `${coin / 100} €` : `${coin} ct`;
 

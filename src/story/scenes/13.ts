@@ -355,6 +355,8 @@ const lesen: SceneNode[] = [
     hint: "Каждая команда — шаг: geradeaus, links или rechts.",
     c: {
       kind: "algo",
+      picture: "algo-13.webp",
+      who: "Der Fahrer",
       width: 3,
       height: 3,
       start: { x: 0, y: 2, heading: 0 },

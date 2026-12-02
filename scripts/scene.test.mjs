@@ -6,6 +6,7 @@ import { compoundOf, craftKey, craftMiss, decipher, gridSolutions, initialAnswer
 import { reviewSources } from "../src/story/review.ts";
 import { anweisung, answerSlots, arrange, flatNodes, flow, keyOf, lookOrder, nodeAt, outcomeOf, requiredKeys, sceneKeys, shownWords, spot, typedRight, worldAfter } from "../src/story/scene.ts";
 import { RACE_STAKES } from "../src/story/build.ts";
+import { face } from "../src/story/faces.ts";
 import { tapeOf } from "../src/story/tape.ts";
 import { MNEMONICS } from "../src/story/mnemonics.ts";
 import { applyEffects, holds, TRACKS } from "../src/story/world.ts";
@@ -416,17 +417,19 @@ test("every scene picture exists, is a compressed JPEG and stands before a node"
     assert.ok(statSync(file).size < 260_000, `${p.pic}: ${statSync(file).size}`);
   }
   assert.equal(new Set(panels.map((p) => p.pic)).size, panels.length);
-  // Рисунки досок «Wer war wo?» лежат там же; WebP легче JPEG при той же отчётливости.
-  const plans = allScenes
+  // Рисунки досок «Wer war wo?» и карт «Алгоритма» лежат там же; WebP легче JPEG при той же отчётливости.
+  const boards = allScenes
     .flatMap((beat) => flatNodes(nodes(beat)))
-    .flatMap((n) => (n.t === "game" && n.c.kind === "plan" ? [n.c.picture] : []));
-  assert.ok(plans.length >= 2, `${plans.length}`);
-  for (const pic of plans) {
+    .flatMap((n) => (n.t === "game" && (n.c.kind === "plan" || n.c.kind === "algo") ? [n.c] : []));
+  assert.ok(boards.length >= 5, `${boards.length}`);
+  for (const { picture: pic } of boards) {
     const file = new URL(`../public/story-img/${pic}`, import.meta.url);
     assert.ok(existsSync(file), pic);
     assert.match(pic, /\.webp$/);
     assert.ok(statSync(file).size < 260_000, `${pic}: ${statSync(file).size}`);
   }
+  // По карте «Алгоритма» идёт портрет: у идущего он должен быть.
+  for (const c of boards) if (c.kind === "algo") assert.ok(face(c.who, ""), c.who);
   // Каждая сцена открывается картинкой: она задаёт место и героев до первой реплики.
   for (const beat of allScenes) assert.equal(nodes(beat)[0].t, "pic", beat.id);
 });
@@ -709,8 +712,9 @@ test("new mini-games check the answer, and their puzzles have exactly one way ou
   assert.ok(!valid({ ...spy, rounds: [{ de: "Sie ist gelb!", ru: "x", pronoun: "sie", colour: "gelb", answer: "die Jacke" }, spy.rounds[0]] }), "gelb один — местоимение не нужно");
   assert.ok(!valid({ ...spy, items: [...spy.items, { de: "das Hemd", colour: "rot" }] }), "две вещи под одну загадку");
   // «Алгоритм»: засчитывается любая программа, которая доводит до цели в пределах карточек.
-  const algo = { kind: "algo", width: 3, height: 2, start: { x: 0, y: 1, heading: 1 }, places: { "0,1": "Café", "2,0": "die Post" }, goal: "2,0", moves: ["geradeaus", "links", "rechts"], max: 4 };
+  const algo = { kind: "algo", picture: "algo-test.webp", who: "Hauke", width: 3, height: 2, start: { x: 0, y: 1, heading: 1 }, places: { "0,1": "Café", "2,0": "die Post" }, goal: "2,0", moves: ["geradeaus", "links", "rechts"], max: 4 };
   assert.ok(valid(algo));
+  assert.ok(!valid({ ...algo, picture: "" }), "карта без рисунка");
   assert.ok(isCorrect(algo, ["geradeaus", "geradeaus", "links"]), "другой путь к той же цели");
   assert.ok(!isCorrect(algo, ["geradeaus", "links"]));
   assert.match(mistake(algo, ["geradeaus", "links"], ""), /перекрёсток.*die Post/);

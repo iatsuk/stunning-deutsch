@@ -25,6 +25,7 @@ export const FACES: { who: string; file: string; moods: ("neutral" | Mood)[] }[]
   { who: "Herr Wulff", file: "wulff", moods: ALL },
   { who: "Opa Hansen", file: "opa", moods: ALL },
   { who: "Greta", file: "greta", moods: ALL },
+  { who: "Der Fahrer", file: "fahrer", moods: ["neutral"] },
 ];
 
 /** «Mateo am Telefon» и «Nils, Nachricht» — тот же герой. */

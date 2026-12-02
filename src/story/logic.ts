@@ -1359,6 +1359,7 @@ export function validateChallenge(
       );
     case "algo":
       return (
+        Boolean(c.picture && c.who) &&
         c.goal in c.places &&
         walk(c, c.moves).length === c.moves.length + 1 &&
         placeKey(walk(c, c.moves).at(-1)!) === c.goal &&

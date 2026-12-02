@@ -675,6 +675,8 @@ const cafe: SceneNode[] = [
     hint: "Хауке смотрит вправо. links и rechts — повернуть и пройти квартал. Мастерская — за почтой.",
     c: {
       kind: "algo",
+      picture: "algo-09.webp",
+      who: "Hauke",
       width: 4,
       height: 3,
       start: { x: 0, y: 2, heading: 1 },

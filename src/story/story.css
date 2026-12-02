@@ -867,46 +867,66 @@ select.moin-field {
   font-size: 15px;
   cursor: pointer;
 }
-.moin-walk svg {
+/* Карта «Алгоритма» — рисунок, светлый в обеих темах: поэтому путь, подписи и фишка красятся постоянными цветами. */
+.moin-route {
   display: block;
   width: 100%;
-  max-width: 360px;
+  max-width: 480px;
   margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: var(--photo-shadow);
 }
-.moin-street {
-  stroke: var(--line-strong);
-  stroke-width: 12;
-  stroke-linecap: round;
-}
-.moin-walked {
+.moin-walked,
+.moin-walked-halo {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.moin-walker {
-  fill: var(--accent);
-  stroke: var(--bg);
-  stroke-width: 2;
-  transition: transform 0.25s;
+.moin-walked-halo {
+  stroke: rgb(251 248 241 / 70%);
+  stroke-width: 12;
 }
-.moin-walk text {
-  fill: var(--text);
-  stroke: var(--panel);
-  stroke-width: 4px;
+/* Пройденный путь — пунктир из точек, как маршрут, проложенный карандашом по карте. */
+.moin-walked {
+  stroke: #b3263a;
+  stroke-width: 7;
+  stroke-dasharray: 0 13;
+}
+.moin-route text {
+  fill: #2b2620;
+  stroke: rgb(251 248 241 / 92%);
+  stroke-width: 5px;
   paint-order: stroke;
   font-family: var(--serif);
   font-size: 13px;
-  text-anchor: middle;
+  font-weight: 600;
 }
-.moin-unknown circle {
-  fill: var(--panel-2);
-  stroke: var(--line-strong);
+.moin-route text[data-goal] {
+  fill: #b3263a;
 }
-.moin-unknown text {
-  stroke: none;
-  fill: var(--muted);
+.moin-walker,
+.moin-walker-heading {
+  transition: transform 0.25s;
+}
+.moin-walker {
+  filter: drop-shadow(0 2px 2px rgb(43 38 32 / 45%));
+}
+.moin-walker-ring {
+  fill: #fbf8f1;
+}
+.moin-walker-heading {
+  fill: #b3263a;
+  stroke: #fbf8f1;
+  stroke-width: 2;
+}
+/* На телефоне карта уже 240 px: подписи и фишка в единицах схемы крупнее, иначе их не прочесть. */
+@media (max-width: 480px) {
+  .moin-route text {
+    font-size: 19px;
+  }
+  .moin-walker-body {
+    transform: scale(1.35);
+  }
 }
 .moin-walk-moves {
   display: grid;
@@ -968,7 +988,8 @@ select.moin-field {
   min-width: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .moin-walker {
+  .moin-walker,
+  .moin-walker-heading {
     transition: none;
   }
 }
@@ -2693,11 +2714,7 @@ html:has(.moin-drawer[open]) {
   margin: 2px 0 0 10px;
   color: var(--muted);
 }
-/* «Алгоритм»: программа из карточек; цель подписана на схеме, шаг, который идёт сейчас, выделен. */
-.moin-walk text[data-goal] {
-  fill: var(--accent);
-  font-weight: 600;
-}
+/* «Алгоритм»: программа из карточек; шаг, который идёт сейчас, выделен. */
 .moin-program {
   display: grid;
   gap: 4px;
