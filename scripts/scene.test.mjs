@@ -610,7 +610,7 @@ test("mnemonics belong to lesson words or story phrases", () => {
 
 test("new mini-games check the answer, and their puzzles have exactly one way out", () => {
   const valid = (c) => validateChallenge(c, new Set(), phrases);
-  // «Wer war wo?»: решатель находит единственную раскладку, а лишняя улика делает сетку негодной.
+  // Логическая сетка: решатель находит единственную раскладку, а лишняя улика делает сетку негодной.
   const grid = {
     kind: "grid",
     people: ["Greta", "Herr Wulff", "Herr Jensen"],

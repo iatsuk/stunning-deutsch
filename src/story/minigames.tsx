@@ -201,7 +201,7 @@ export function Lift({ c, value, disabled, change, win, miss }: Game<"lift">) {
   );
 }
 
-/** «Wer war wo?» и варианты: по уликам раздать людям значения столбцов. */
+/** Логическая сетка («Кто откуда», «Чьё это?» и другие): по уликам раздать людям значения столбцов. */
 export function Grid({ c, value, disabled, change }: Game<"grid">) {
   const record = asRecord(value);
   function set(person: string, col: string, v: string) {

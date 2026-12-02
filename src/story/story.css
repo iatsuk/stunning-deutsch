@@ -2965,6 +2965,20 @@ html:has(.moin-drawer[open]) {
   font-size: 10px;
   line-height: 1.3;
 }
+/* На самых узких экранах клетка доски около 56 px: ярлыки и фишки мельче, чтобы не закрывать рисунок. */
+@media (max-width: 360px) {
+  .moin-plan-cell small,
+  .moin-plan-thing,
+  .moin-plan-token span {
+    font-size: 8.5px;
+  }
+  .moin-plan-token img,
+  .moin-plan-token b {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+}
 .moin-tiles button[data-placed] {
   opacity: 0.5;
 }
